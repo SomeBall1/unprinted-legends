@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
@@ -8,32 +8,93 @@
 <meta property="og:title" content="Unprinted Legends">
 <meta property="og:description" content="MTG legends that exist only in flavor text. Browse 200+ named Magic: The Gathering characters without a legendary card.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0a090d">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a090d'/%3E%3Cpath d='M32 8 L48 32 L32 56 L16 32 Z' fill='none' stroke='%23dfb563' stroke-width='3.5'/%3E%3Cpath d='M32 20 L40 32 L32 44 L24 32 Z' fill='%23dfb563'/%3E%3C/svg%3E">
+<meta name="theme-color" id="metaThemeColor" content="#f5efe3">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23171310'/%3E%3Cpath d='M32 8 L48 32 L32 56 L16 32 Z' fill='none' stroke='%23dfb563' stroke-width='3.5'/%3E%3Cpath d='M32 20 L40 32 L32 44 L24 32 Z' fill='%23dfb563'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  // Apply saved theme before first paint (default: Warm Parchment Light)
+  (function () {
+    try {
+      var saved = localStorage.getItem("ul_theme");
+      if (saved === "dark" || saved === "light") {
+        document.documentElement.setAttribute("data-theme", saved);
+        var m = document.getElementById("metaThemeColor");
+        if (m) m.setAttribute("content", saved === "dark" ? "#0b0a0e" : "#f5efe3");
+      }
+    } catch (_) {}
+  })();
+</script>
 <style>
-  :root {
-    --bg: #0a090d;
-    --bg-elev: #131118;
-    --bg-card: #1a1721;
-    --bg-hover: #231f2d;
-    --border: rgba(218, 178, 98, 0.22);
-    --border-soft: rgba(235, 222, 196, 0.09);
-    --gold: #d6ad5c;
-    --gold-bright: #f5d896;
-    --gold-dim: #8c6a2b;
-    --parchment: #efe7d6;
-    --text: #eee7da;
-    --text-muted: #b0a79a;
-    --text-dim: #7b7369;
-    --mana-glow: rgba(214, 173, 92, 0.16);
-    --mana-ring: rgba(214, 173, 92, 0.26);
-    --shadow: 0 20px 48px rgba(0, 0, 0, 0.72);
+  :root,
+  [data-theme="light"] {
+    --bg: #f1eadc;
+    --bg-bar: #f8f3e8;
+    --bg-elev: #faf6ed;
+    --bg-card: #efe7d8;
+    --bg-hover: #e7dcc8;
+    --bg-input: #ffffff;
+    --bg-chip: rgba(94, 70, 32, 0.06);
+    --bg-flavor: rgba(164, 120, 44, 0.08);
+    --bg-pos: rgba(164, 120, 44, 0.11);
+    --bg-pos-hover: rgba(164, 120, 44, 0.2);
+    --bg-backdrop: rgba(34, 26, 16, 0.45);
+    --border: rgba(124, 92, 38, 0.28);
+    --border-soft: rgba(74, 56, 30, 0.14);
+    --accent: #9a7026;
+    --accent-bright: #7c5616;
+    --accent-soft: rgba(154, 112, 38, 0.16);
+    --accent-dim: #b58d46;
+    --title-grad: linear-gradient(180deg, #7c5616 0%, #a57726 52%, #5c3d0c 100%);
+    --gem-grad: linear-gradient(135deg, #d8ab54 0%, #9a7026 58%, #5e3f0d 100%);
+    --text: #1f1a14;
+    --text-body: #342c24;
+    --text-muted: #665b4d;
+    --text-dim: #827667;
+    --mark-bg: rgba(196, 146, 52, 0.26);
+    --mark-text: #4d3308;
+    --card-bg: #e5dcc9;
+    --card-shadow: 0 12px 30px rgba(42, 30, 14, 0.28), 0 2px 8px rgba(42, 30, 14, 0.16);
+    --edge-color: #7c5616;
+    --edge-flash-bg: rgba(154, 112, 38, 0.2);
+    --danger-hover: #b82e2e;
     --font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
     --font-lore: 'Crimson Pro', Georgia, 'Times New Roman', serif;
     --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b0a0e;
+    --bg-bar: #100f15;
+    --bg-elev: #15131c;
+    --bg-card: #1c1925;
+    --bg-hover: #262232;
+    --bg-input: #0d0c11;
+    --bg-chip: rgba(239, 231, 214, 0.04);
+    --bg-flavor: rgba(214, 173, 92, 0.07);
+    --bg-pos: rgba(214, 173, 92, 0.1);
+    --bg-pos-hover: rgba(214, 173, 92, 0.18);
+    --bg-backdrop: rgba(4, 3, 7, 0.72);
+    --border: rgba(214, 173, 92, 0.24);
+    --border-soft: rgba(239, 231, 214, 0.09);
+    --accent: #d6ad5c;
+    --accent-bright: #f5d896;
+    --accent-soft: rgba(214, 173, 92, 0.16);
+    --accent-dim: #8c6a2b;
+    --title-grad: linear-gradient(180deg, #fbf0cd 0%, #e5be6d 56%, #b58735 100%);
+    --gem-grad: linear-gradient(135deg, #fbe8b0 0%, #d6ad5c 52%, #805d20 100%);
+    --text: #f0e9dc;
+    --text-body: #d6cec0;
+    --text-muted: #aba294;
+    --text-dim: #7b7369;
+    --mark-bg: rgba(214, 173, 92, 0.28);
+    --mark-text: #f7de9c;
+    --card-bg: #17141f;
+    --card-shadow: 0 18px 42px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.07);
+    --edge-color: #f5d896;
+    --edge-flash-bg: rgba(214, 173, 92, 0.22);
+    --danger-hover: #ff9c9c;
   }
 
   * {
@@ -66,22 +127,9 @@
     margin: 0 auto;
     position: relative;
     background: var(--bg);
-    isolation: isolate;
   }
 
-  /* Dynamic mana-colored ambient halo behind the card stage */
-  .mana-aura {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    background:
-      radial-gradient(ellipse 74% 52% at 50% 34%, var(--mana-glow) 0%, transparent 72%),
-      radial-gradient(circle at 50% 100%, rgba(214, 173, 92, 0.05), transparent 55%);
-    transition: background 0.55s ease;
-  }
-
-  /* ── Top Bar + Engraved Metallic Gold Hairline ──────────────────── */
+  /* ── Top Bar (Solid — Zero backdrop-filter thrash) ──────────────── */
   .topbar {
     flex: 0 0 auto;
     display: flex;
@@ -90,9 +138,7 @@
     gap: 10px;
     padding: max(8px, env(safe-area-inset-top)) 14px 8px 16px;
     min-height: 50px;
-    background: rgba(10, 9, 13, 0.9);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: var(--bg-bar);
     z-index: 20;
   }
 
@@ -105,25 +151,23 @@
   }
 
   .brand-gem {
-    width: 11px;
-    height: 11px;
+    width: 10px;
+    height: 10px;
     flex: 0 0 auto;
-    background: linear-gradient(135deg, #fbe8b0 0%, #d6ad5c 52%, #805d20 100%);
+    background: var(--gem-grad);
     transform: rotate(45deg);
-    box-shadow: 0 0 12px rgba(214, 173, 92, 0.5), inset 0 0 0 1px rgba(255, 250, 232, 0.45);
   }
 
   .brand-title {
     margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(1rem, 4vw, 1.22rem);
+    font-size: clamp(1rem, 4vw, 1.2rem);
     font-weight: 700;
-    letter-spacing: 0.065em;
-    background: linear-gradient(180deg, #fbf0cd 0%, #e5be6d 56%, #b58735 100%);
+    letter-spacing: 0.06em;
+    background: var(--title-grad);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    filter: drop-shadow(0 1px 6px rgba(214, 173, 92, 0.22));
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -141,24 +185,19 @@
     height: 36px;
     border-radius: 10px;
     border: 1px solid var(--border-soft);
-    background: rgba(239, 231, 214, 0.03);
-    color: var(--parchment);
+    background: var(--bg-chip);
+    color: var(--text);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
     padding: 0;
   }
 
   .icon-btn:hover, .icon-btn:active {
-    background: rgba(214, 173, 92, 0.14);
-    border-color: rgba(214, 173, 92, 0.42);
-    color: var(--gold-bright);
-  }
-
-  .icon-btn:active {
-    transform: scale(0.94);
+    background: var(--accent-soft);
+    border-color: var(--border);
+    color: var(--accent-bright);
   }
 
   .icon-btn svg {
@@ -171,23 +210,16 @@
     stroke-linejoin: round;
   }
 
-  .gold-hairline {
-    flex: 0 0 2px;
-    height: 2px;
+  /* ── WUBRG Color-Identity Hairline (3px — crisp, zero perf cost) ── */
+  .identity-hairline {
+    flex: 0 0 3px;
+    height: 3px;
     width: 100%;
-    background: linear-gradient(
-      90deg,
-      rgba(140, 106, 43, 0.32) 0%,
-      rgba(214, 173, 92, 0.85) 22%,
-      #fae7b0 50%,
-      rgba(214, 173, 92, 0.85) 78%,
-      rgba(140, 106, 43, 0.32) 100%
-    );
-    box-shadow: 0 1px 10px rgba(214, 173, 92, 0.28);
+    background: linear-gradient(90deg, #8c6a2b 0%, #d8b263 50%, #8c6a2b 100%);
     z-index: 20;
   }
 
-  /* ── Hero Full-Card Stage ───────────────────────────────────────── */
+  /* ── Rock-Solid Static Full-Card Stage ──────────────────────────── */
   .stage {
     flex: 1 1 auto;
     min-height: 0;
@@ -195,20 +227,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 12px 18px 8px;
+    padding: 12px 18px 10px;
     overflow: hidden;
     touch-action: pan-y;
     z-index: 5;
-  }
-
-  .card-track {
-    position: relative;
-    height: 100%;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    will-change: transform;
   }
 
   .card-frame {
@@ -219,12 +241,8 @@
     max-width: 100%;
     border-radius: 4.75% / 3.5%;
     overflow: hidden;
-    background: linear-gradient(160deg, #1a1721, #0d0b11);
-    box-shadow:
-      var(--shadow),
-      0 0 0 1px var(--mana-ring),
-      0 0 26px -6px var(--mana-glow);
-    transition: box-shadow 0.45s ease;
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -235,14 +253,8 @@
     height: 100%;
     object-fit: contain;
     display: block;
-    opacity: 0;
-    transition: opacity 0.2s ease;
     pointer-events: none;
     border-radius: 4.75% / 3.5%;
-  }
-
-  .card-img.loaded {
-    opacity: 1;
   }
 
   .card-skeleton {
@@ -255,21 +267,21 @@
     gap: 10px;
     padding: 20px;
     text-align: center;
-    background: linear-gradient(145deg, #17141e 0%, #0e0c13 100%);
-    transition: opacity 0.2s ease;
-  }
-
-  .card-skeleton.hidden {
+    background: var(--card-bg);
     opacity: 0;
     pointer-events: none;
   }
 
+  .card-skeleton.visible {
+    opacity: 1;
+  }
+
   .spinner {
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
-    border: 2.5px solid rgba(214, 173, 92, 0.2);
-    border-top-color: var(--gold);
+    border: 2.5px solid var(--border-soft);
+    border-top-color: var(--accent);
     animation: spin 0.75s linear infinite;
   }
 
@@ -279,13 +291,13 @@
 
   .skeleton-card-name {
     font-family: var(--font-display);
-    font-size: 0.96rem;
-    color: var(--gold);
+    font-size: 0.94rem;
+    color: var(--accent-bright);
     letter-spacing: 0.04em;
   }
 
   .skeleton-sub {
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     color: var(--text-dim);
   }
 
@@ -299,27 +311,21 @@
     gap: 5px;
     padding: 6px 12px;
     border-radius: 999px;
-    border: 1px solid rgba(214, 173, 92, 0.58);
-    background: rgba(12, 10, 16, 0.88);
-    color: var(--gold-bright);
+    border: 1px solid rgba(214, 173, 92, 0.6);
+    background: rgba(16, 14, 18, 0.88);
+    color: #f5d896;
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.02em;
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
   }
 
   .flip-btn.visible {
     display: inline-flex;
   }
 
-  .flip-btn:active {
-    transform: scale(0.95);
-  }
-
-  /* 15% Left / 15% Right Tap Edge Zones with Quiet Ghost Chevrons */
+  /* 15% Left / 15% Right Tap Edge Zones */
   .edge-zone {
     position: absolute;
     top: 0;
@@ -332,55 +338,48 @@
     z-index: 12;
   }
 
-  .edge-zone.left {
-    left: 0;
-  }
-
-  .edge-zone.right {
-    right: 0;
-  }
+  .edge-zone.left { left: 0; }
+  .edge-zone.right { right: 0; }
 
   .edge-glow {
     position: absolute;
     inset: 0;
     opacity: 0;
-    transition: opacity 0.22s ease-out;
+    transition: opacity 0.18s ease-out;
   }
 
   .edge-zone.left .edge-glow {
-    background: linear-gradient(90deg, rgba(214, 173, 92, 0.26), transparent);
+    background: linear-gradient(90deg, var(--edge-flash-bg), transparent);
   }
 
   .edge-zone.right .edge-glow {
-    background: linear-gradient(270deg, rgba(214, 173, 92, 0.26), transparent);
+    background: linear-gradient(270deg, var(--edge-flash-bg), transparent);
   }
 
   .edge-zone.active .edge-glow {
     opacity: 1;
-    transition: opacity 0.05s ease-in;
+    transition: opacity 0.04s ease-in;
   }
 
   .edge-chevron {
     position: relative;
-    color: var(--gold-bright);
-    font-size: 1.65rem;
+    color: var(--edge-color);
+    font-size: 1.6rem;
     font-weight: 400;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
-    opacity: 0.22;
-    transition: opacity 0.16s ease, transform 0.16s ease;
+    opacity: 0.26;
+    transition: opacity 0.14s ease;
   }
 
   .edge-zone.active .edge-chevron {
     opacity: 0.95;
-    transform: scale(1.16);
   }
 
-  /* ── Lore Panel Directly Under the Card (MPlantin Book Serif) ───── */
+  /* ── Lore Panel Directly Under the Card (Book Serif) ────────────── */
   .lore-panel {
     flex: 0 0 auto;
     padding: 10px 16px 8px;
-    background: linear-gradient(180deg, rgba(16, 14, 21, 0.74) 0%, rgba(15, 13, 20, 0.97) 26%);
-    border-top: 1px solid rgba(214, 173, 92, 0.16);
+    background: var(--bg-bar);
+    border-top: 1px solid var(--border-soft);
     display: flex;
     flex-direction: column;
     gap: 5px;
@@ -398,11 +397,11 @@
   .char-name {
     margin: 0;
     font-family: var(--font-lore);
-    font-size: clamp(1.14rem, 4.2vw, 1.32rem);
+    font-size: clamp(1.16rem, 4.2vw, 1.32rem);
     font-weight: 600;
-    color: var(--parchment);
+    color: var(--text);
     line-height: 1.2;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.005em;
     user-select: text;
     -webkit-user-select: text;
   }
@@ -420,7 +419,7 @@
 
   .multi-count {
     font-size: 0.72rem;
-    color: var(--gold);
+    color: var(--accent-bright);
     font-weight: 600;
     margin-right: 2px;
     font-variant-numeric: tabular-nums;
@@ -430,17 +429,15 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    border: 1px solid rgba(214, 173, 92, 0.52);
+    border: 1.5px solid var(--accent-dim);
     background: transparent;
     padding: 0;
     cursor: pointer;
-    transition: transform 0.15s ease, background 0.15s ease;
   }
 
   .dot-btn.active {
-    background: var(--gold-bright);
-    border-color: var(--gold-bright);
-    transform: scale(1.24);
+    background: var(--accent);
+    border-color: var(--accent);
   }
 
   .lore-scroll {
@@ -454,9 +451,9 @@
   .char-desc {
     margin: 0;
     font-family: var(--font-lore);
-    font-size: clamp(0.99rem, 3.6vw, 1.07rem);
+    font-size: clamp(1.01rem, 3.6vw, 1.08rem);
     line-height: 1.44;
-    color: #d7cfc2;
+    color: var(--text-body);
     user-select: text;
     -webkit-user-select: text;
   }
@@ -465,14 +462,14 @@
     display: none;
     margin-top: 8px;
     padding: 8px 11px;
-    border-left: 2px solid var(--gold-dim);
-    background: rgba(214, 173, 92, 0.07);
+    border-left: 2px solid var(--accent);
+    background: var(--bg-flavor);
     border-radius: 0 8px 8px 0;
     font-family: var(--font-lore);
-    font-size: 0.96rem;
+    font-size: 0.97rem;
     line-height: 1.42;
     font-style: italic;
-    color: #e6ddc9;
+    color: var(--text);
     white-space: pre-line;
     user-select: text;
     -webkit-user-select: text;
@@ -483,8 +480,8 @@
   }
 
   .flavor-box mark {
-    background: rgba(214, 173, 92, 0.28);
-    color: var(--gold-bright);
+    background: var(--mark-bg);
+    color: var(--mark-text);
     padding: 0 2px;
     border-radius: 3px;
   }
@@ -508,7 +505,7 @@
 
   .card-meta strong {
     color: var(--text-muted);
-    font-weight: 500;
+    font-weight: 600;
   }
 
   .utility-actions {
@@ -520,7 +517,7 @@
 
   .chip-btn {
     border: 1px solid var(--border-soft);
-    background: rgba(239, 231, 214, 0.03);
+    background: var(--bg-chip);
     color: var(--text-muted);
     border-radius: 7px;
     padding: 4px 8px;
@@ -531,13 +528,12 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    transition: all 0.14s ease;
   }
 
   .chip-btn:hover, .chip-btn.active {
-    border-color: rgba(214, 173, 92, 0.48);
-    background: rgba(214, 173, 92, 0.15);
-    color: var(--gold-bright);
+    border-color: var(--border);
+    background: var(--accent-soft);
+    color: var(--accent-bright);
   }
 
   /* ── Thumb-Zone Bottom Dock ─────────────────────────────────────── */
@@ -548,7 +544,7 @@
     align-items: center;
     gap: 8px;
     padding: 8px 14px max(10px, env(safe-area-inset-bottom));
-    background: rgba(10, 9, 13, 0.96);
+    background: var(--bg-bar);
     border-top: 1px solid var(--border-soft);
     z-index: 20;
   }
@@ -557,8 +553,8 @@
     height: 42px;
     border-radius: 11px;
     border: 1px solid var(--border-soft);
-    background: var(--bg-elev);
-    color: var(--parchment);
+    background: var(--bg-card);
+    color: var(--text);
     font-size: 0.86rem;
     font-weight: 600;
     cursor: pointer;
@@ -566,17 +562,15 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
   }
 
   .dock-nav:hover {
-    border-color: rgba(214, 173, 92, 0.4);
+    border-color: var(--border);
     background: var(--bg-hover);
   }
 
   .dock-nav:active {
-    transform: scale(0.97);
-    background: rgba(214, 173, 92, 0.16);
+    background: var(--accent-soft);
   }
 
   .dock-pos {
@@ -584,9 +578,9 @@
     min-width: 118px;
     padding: 0 14px;
     border-radius: 11px;
-    border: 1px solid rgba(214, 173, 92, 0.3);
-    background: rgba(214, 173, 92, 0.08);
-    color: var(--gold-bright);
+    border: 1px solid var(--border);
+    background: var(--bg-pos);
+    color: var(--accent-bright);
     font-size: 0.79rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
@@ -595,24 +589,20 @@
     align-items: center;
     justify-content: center;
     gap: 5px;
-    transition: background 0.14s ease, border-color 0.14s ease;
   }
 
   .dock-pos:hover {
-    background: rgba(214, 173, 92, 0.16);
-    border-color: rgba(214, 173, 92, 0.5);
+    background: var(--bg-pos-hover);
   }
 
   /* ── Drawers & Modals ───────────────────────────────────────────── */
   .backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(4, 3, 7, 0.74);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    background: var(--bg-backdrop);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.2s ease;
+    transition: opacity 0.18s ease;
     z-index: 50;
   }
 
@@ -629,9 +619,9 @@
     width: min(92vw, 420px);
     background: var(--bg-elev);
     border-left: 1px solid var(--border);
-    box-shadow: -12px 0 38px rgba(0, 0, 0, 0.7);
+    box-shadow: -10px 0 32px rgba(0, 0, 0, 0.25);
     transform: translateX(102%);
-    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     z-index: 60;
     display: flex;
     flex-direction: column;
@@ -657,7 +647,7 @@
     margin: 0;
     font-family: var(--font-display);
     font-size: 1rem;
-    color: var(--gold-bright);
+    color: var(--accent-bright);
     letter-spacing: 0.055em;
   }
 
@@ -674,6 +664,39 @@
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
     padding: 12px 16px 20px;
+  }
+
+  /* Theme Segmented Switch (Tucked inside Tools Drawer) */
+  .theme-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 4px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border-soft);
+  }
+
+  .theme-opt {
+    height: 36px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .theme-opt.active {
+    background: var(--bg-elev);
+    border-color: var(--border);
+    color: var(--accent-bright);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
   }
 
   /* Search Drawer Controls */
@@ -695,7 +718,7 @@
     height: 40px;
     border-radius: 10px;
     border: 1px solid var(--border-soft);
-    background: var(--bg);
+    background: var(--bg-input);
     color: var(--text);
     padding: 0 36px 0 12px;
     font-size: 0.9rem;
@@ -704,7 +727,7 @@
   }
 
   .search-input:focus {
-    border-color: rgba(214, 173, 92, 0.58);
+    border-color: var(--accent);
   }
 
   .search-clear {
@@ -742,7 +765,7 @@
 
   .filter-pill {
     border: 1px solid var(--border-soft);
-    background: rgba(239, 231, 214, 0.03);
+    background: var(--bg-chip);
     color: var(--text-muted);
     padding: 5px 10px;
     border-radius: 999px;
@@ -752,9 +775,9 @@
   }
 
   .filter-pill.active {
-    border-color: rgba(214, 173, 92, 0.55);
-    background: rgba(214, 173, 92, 0.16);
-    color: var(--gold-bright);
+    border-color: var(--border);
+    background: var(--accent-soft);
+    color: var(--accent-bright);
   }
 
   .result-count {
@@ -789,29 +812,28 @@
   }
 
   .az-btn.active {
-    border-color: var(--gold);
-    background: rgba(214, 173, 92, 0.18);
-    color: var(--gold-bright);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-bright);
   }
 
   .idx-item {
     padding: 10px 11px;
     border-radius: 10px;
     border: 1px solid var(--border-soft);
-    background: rgba(239, 231, 214, 0.02);
+    background: var(--bg-bar);
     margin-bottom: 8px;
     cursor: pointer;
-    transition: border-color 0.14s ease, background 0.14s ease;
   }
 
   .idx-item:hover {
-    border-color: rgba(214, 173, 92, 0.36);
-    background: rgba(214, 173, 92, 0.06);
+    border-color: var(--border);
+    background: var(--bg-card);
   }
 
   .idx-item.current {
-    border-color: rgba(214, 173, 92, 0.65);
-    background: rgba(214, 173, 92, 0.11);
+    border-color: var(--accent);
+    background: var(--accent-soft);
   }
 
   .idx-top {
@@ -823,21 +845,21 @@
 
   .idx-name {
     font-family: var(--font-lore);
-    font-size: 1rem;
+    font-size: 1.02rem;
     font-weight: 600;
-    color: var(--parchment);
+    color: var(--text);
   }
 
   .idx-badge {
     font-size: 0.7rem;
-    color: var(--gold);
+    color: var(--accent-bright);
     white-space: nowrap;
   }
 
   .idx-desc {
     margin: 3px 0 6px;
     font-family: var(--font-lore);
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     color: var(--text-muted);
     line-height: 1.35;
     display: -webkit-box;
@@ -856,31 +878,31 @@
     font-size: 0.71rem;
     padding: 3px 7px;
     border-radius: 6px;
-    background: rgba(239, 231, 214, 0.05);
+    background: var(--bg-chip);
     border: 1px solid var(--border-soft);
-    color: #ded5c3;
+    color: var(--text-body);
     cursor: pointer;
   }
 
   .idx-card-chip:hover {
-    border-color: var(--gold);
-    color: var(--gold-bright);
+    border-color: var(--accent);
+    color: var(--accent-bright);
   }
 
   /* Tools Drawer Sections */
   .tool-section {
-    margin-bottom: 16px;
+    margin-bottom: 14px;
     padding: 12px;
     border-radius: 12px;
     border: 1px solid var(--border-soft);
-    background: rgba(239, 231, 214, 0.02);
+    background: var(--bg-bar);
   }
 
   .tool-label {
     font-size: 0.71rem;
     text-transform: uppercase;
     letter-spacing: 0.09em;
-    color: var(--gold);
+    color: var(--accent-bright);
     font-weight: 600;
     margin: 0 0 8px;
   }
@@ -889,7 +911,7 @@
     height: 7px;
     width: 100%;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--border-soft);
     overflow: hidden;
     margin-bottom: 7px;
   }
@@ -897,7 +919,7 @@
   .cache-bar-fill {
     height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, var(--gold-dim), var(--gold-bright));
+    background: linear-gradient(90deg, var(--accent-dim), var(--accent));
     transition: width 0.25s ease;
   }
 
@@ -915,7 +937,7 @@
     border-radius: 10px;
     border: 1px solid var(--border-soft);
     background: var(--bg-card);
-    color: var(--parchment);
+    color: var(--text);
     font-size: 0.83rem;
     font-weight: 500;
     text-align: left;
@@ -926,7 +948,6 @@
     gap: 8px;
     margin-bottom: 8px;
     text-decoration: none;
-    transition: border-color 0.14s ease, background 0.14s ease;
   }
 
   .tool-btn:last-child {
@@ -934,13 +955,13 @@
   }
 
   .tool-btn:hover {
-    border-color: rgba(214, 173, 92, 0.45);
+    border-color: var(--border);
     background: var(--bg-hover);
   }
 
   .tool-btn.danger:hover {
-    border-color: rgba(235, 105, 105, 0.5);
-    color: #ff9c9c;
+    border-color: var(--danger-hover);
+    color: var(--danger-hover);
   }
 
   .chunk-list {
@@ -967,13 +988,13 @@
   }
 
   .chunk-row a {
-    color: var(--gold-bright);
+    color: var(--accent-bright);
     text-decoration: none;
     font-weight: 600;
   }
 
   .credit-footer {
-    margin-top: 18px;
+    margin-top: 16px;
     padding-top: 14px;
     border-top: 1px solid var(--border-soft);
     font-size: 0.74rem;
@@ -987,7 +1008,7 @@
   }
 
   .credit-footer a {
-    color: var(--gold);
+    color: var(--accent-bright);
     text-decoration: none;
   }
 
@@ -1028,8 +1049,8 @@
   table.archive-table th {
     text-align: left;
     padding: 10px 12px;
-    border-bottom: 1px solid var(--gold-dim);
-    color: var(--gold-bright);
+    border-bottom: 1px solid var(--accent-dim);
+    color: var(--accent-bright);
     font-family: var(--font-display);
     font-size: 0.8rem;
     letter-spacing: 0.04em;
@@ -1048,30 +1069,30 @@
   table.archive-table td:first-child,
   table.archive-table td:nth-child(2) {
     font-family: var(--font-lore);
-    font-size: 0.98rem;
+    font-size: 1rem;
   }
 
   table.archive-table tr:hover td {
-    background: rgba(214, 173, 92, 0.04);
+    background: var(--accent-soft);
   }
 
   .toast {
     position: fixed;
     left: 50%;
     bottom: 68px;
-    transform: translateX(-50%) translateY(10px);
-    background: rgba(22, 19, 28, 0.96);
-    border: 1px solid rgba(214, 173, 92, 0.48);
-    color: var(--gold-bright);
+    transform: translateX(-50%) translateY(8px);
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--accent-bright);
     padding: 8px 15px;
     border-radius: 999px;
     font-size: 0.78rem;
-    font-weight: 500;
+    font-weight: 600;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.18s ease, transform 0.18s ease;
+    transition: opacity 0.16s ease, transform 0.16s ease;
     z-index: 95;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
   }
 
   .toast.show {
@@ -1094,8 +1115,6 @@
 </head>
 <body>
 <div class="app" id="appRoot">
-  <div class="mana-aura" aria-hidden="true"></div>
-
   <!-- Slim Top Bar -->
   <header class="topbar">
     <div class="brand" id="brandBtn" title="MTG legends that exist only in flavor text.">
@@ -1116,16 +1135,16 @@
       <button class="icon-btn" id="openSearchBtn" aria-label="Search and index" title="Search / Jump (/)">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
       </button>
-      <button class="icon-btn" id="openToolsBtn" aria-label="Tools and info" title="Tools &amp; Credits">
+      <button class="icon-btn" id="openToolsBtn" aria-label="Tools and info" title="Tools, Theme &amp; Credits">
         <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
       </button>
     </div>
   </header>
 
-  <!-- Permanent Steady Metallic Gold Hairline -->
-  <div class="gold-hairline" aria-hidden="true"></div>
+  <!-- Crisp 3px WUBRG Color-Identity Hairline -->
+  <div class="identity-hairline" id="identityHairline" aria-hidden="true"></div>
 
-  <!-- Full-Card Swipe & 15% Edge-Tap Stage -->
+  <!-- Rock-Solid Static Full-Card Stage -->
   <main class="stage" id="stage">
     <div class="edge-zone left" id="edgeLeft" aria-hidden="true">
       <div class="edge-glow"></div>
@@ -1136,16 +1155,14 @@
       <span class="edge-chevron">&#8250;</span>
     </div>
 
-    <div class="card-track" id="cardTrack">
-      <div class="card-frame" id="cardFrame">
-        <div class="card-skeleton" id="cardSkeleton">
-          <div class="spinner"></div>
-          <div class="skeleton-card-name" id="skelName">Loading card…</div>
-          <div class="skeleton-sub">Fetching from Scryfall</div>
-        </div>
-        <img class="card-img" id="cardImg" alt="" decoding="async">
-        <button class="flip-btn" id="flipBtn" type="button" aria-label="Flip double-faced card">&#8635; Flip</button>
+    <div class="card-frame" id="cardFrame">
+      <div class="card-skeleton" id="cardSkeleton">
+        <div class="spinner"></div>
+        <div class="skeleton-card-name" id="skelName">Loading card…</div>
+        <div class="skeleton-sub">Fetching from Scryfall</div>
       </div>
+      <img class="card-img" id="cardImg" alt="" decoding="async">
+      <button class="flip-btn" id="flipBtn" type="button" aria-label="Flip double-faced card">&#8635; Flip</button>
     </div>
   </main>
 
@@ -1211,7 +1228,7 @@
   <div class="drawer-body" id="indexList"></div>
 </aside>
 
-<!-- Tools & Credits Drawer -->
+<!-- Tools, Theme & Credits Drawer -->
 <aside class="drawer" id="toolsDrawer" aria-label="Tools and Info">
   <div class="drawer-head">
     <div>
@@ -1224,6 +1241,14 @@
   </div>
 
   <div class="drawer-body">
+    <div class="tool-section">
+      <p class="tool-label">Appearance</p>
+      <div class="theme-switch" role="group" aria-label="Color theme">
+        <button class="theme-opt" id="themeLightBtn" type="button">&#9728; Parchment</button>
+        <button class="theme-opt" id="themeDarkBtn" type="button">&#9790; Obsidian</button>
+      </div>
+    </div>
+
     <div class="tool-section">
       <p class="tool-label">Scryfall Cache</p>
       <div class="cache-bar-bg"><div class="cache-bar-fill" id="cacheBarFill"></div></div>
@@ -1274,7 +1299,7 @@
     </div>
 
     <footer class="credit-footer">
-      <div><strong>List compiled by</strong> <a href="https://www.reddit.com/user/TerryTags/" target="_blank" rel="noopener noreferrer">u/TerryTags</a></div>
+      <div><strong>Initial list compiled by</strong> <a href="https://www.reddit.com/user/TerryTags/" target="_blank" rel="noopener noreferrer">u/TerryTags</a></div>
       <div><strong>Viewer by</strong> <a href="https://www.reddit.com/user/Crisis_Averted/" target="_blank" rel="noopener noreferrer">u/Crisis_Averted</a> &amp; Gemini</div>
       <div style="margin-top:6px;">Card data &amp; imagery via <a href="https://scryfall.com" target="_blank" rel="noopener noreferrer">Scryfall API</a>. Unofficial Fan Content; Magic: The Gathering is &copy; Wizards of the Coast.</div>
     </footer>
@@ -1312,7 +1337,7 @@
 (() => {
   "use strict";
 
-  const CHARACTERS = [{"n":"\"Brick Wall\" Balzano","d":"A rhox bodyguard.","c":["Security Rhox"]},{"n":"\"Doctor\" Zilky Grebbs","d":"A stitcher and \"doctor\".","c":["Rooftop Storm"]},{"n":"Aarsil the Blessed","d":"A regent of Bant who oversaw the unearthing of the Blade of Asha from the Twelve Trees of Valeron.","c":["Grizzled Leotau"]},{"n":"Abral, kithkin alchemist","d":"A kithkin alchemist on Shadowmoor who had some association with Whimwaders.","c":["Whimwader"]},{"n":"Admiral Scargruf","d":"An admiral in the Kavaron Memorial Navy.","c":["Devastating Onslaught"]},{"n":"Admiral Yelise","d":"Human woman and pirate admiral of the Azure Fleet.","c":["Azure Fleet Admiral","Crimson Fleet Commodore"]},{"n":"Adom Capashen, Benalish Commander","d":"A member of Clan Capashen during the Time Spiral Crisis.","c":["Even the Odds","Fury Sliver","Quilled Sliver","Spitting Sliver"]},{"n":"Adrasteia, Akroan Captain","d":"Named after one of the fates.","c":["Swift Response"]},{"n":"Adrian Adanto of Lujio","d":"A leader of the Legion of Dusk. Fort Adanto is named after him.","c":["Adanto Vanguard","Legion's Landing","Adanto, the First Fort","Regisaur Alpha"]},{"n":"Agmand Sarv, Azorius hussar","d":"The captain of the Lyev Column, the Azorius Senate's law enforcement branch. He was replaced by Dovin Baan.","c":["Krenko, Mob Boss","Martial Law"]},{"n":"Ailheen, Speaker of the Council","d":"A purist speaker who ordered the Elves of Deep Shadow banished.","c":["Elves of Deep Shadow"]},{"n":"Alante, Cleric of the Five Sacraments","d":"A vampire cleric of the Order of the Five Sacraments, a sect that favors trade with the Sun Empire over conquest.","c":["Bishop of Rebirth"]},{"n":"Alcarus, Selesnya archer","d":"An elven high priest and teacher at the Kasarna Training Grounds, whose family was killed in a Rakdos \"thrill-kill\" spree.","c":["Avenging Arrow","Sagittars' Volley","Skyline Predator"]},{"n":"Alene of Riverspan","d":"Villager of a new town built on the remains of a Phyrexian portal ship.","c":["Hinterland Harbor"]},{"n":"Alvaro, Dusk Legion researcher","d":"A Legion of Dusk member researching the mycoids.","c":["Thought Vessel"]},{"n":"Amautl, Knight of Atzokan","d":"Dinosaur knight of the Sun Empire.","c":["Bonded Horncrest"]},{"n":"Angus, survivor scout","d":"A survivor scout in the House.","c":["Shroudstomper","Sol Ring"]},{"n":"Antioxa, Drix elder","d":"A Drix elder.","c":["Radiant Summit","Vernal Fen"]},{"n":"Archangel Anthius","d":"After the damming of the River Toloron caused a lake to grow by Palmyra, Keepers of the Faith flocked to the city expecting the archangel Anthius to show up and cleanse the city of its sinners.","c":["Keepers of the Faith"]},{"n":"Arel, Unseen Whisperer","d":"In the new timeline she is a dissenter among the Atarka. She believes that the dragonlords are abusive tyrants and secretly searches for those who would oppose them.","c":["Berserkers' Onslaught","Embodiment of Spring","Highland Game","Lens of Clarity","Mindswipe","Trap Essence"]},{"n":"Argyle, Agency junior detective","d":"A junior member of the Ravnican Agency of Magicological Investigations.","c":["Kraul Whipcracker","Magnifying Glass"]},{"n":"Artinoq, Atzocan Archer","d":"A scout in the Emperor's Vanguard under the command of his father, Rouxil.","c":["Atzocan Archer"]},{"n":"Artonac, priest of Gix","d":"A priest in the Brotherhood of Gix during the Brothers' War who designed the Altar of Dementia.","c":["Altar of Dementia"]},{"n":"Ash Kronor, Keldon warlord","d":"A Keldon warlord.","c":["Tectonic Rift"]},{"n":"Askar, Temur scout","d":"A Temur scout killed by a dragon.","c":["Deceptive Frostkite"]},{"n":"Atiuru, Priest of the Verdant Sun","d":"Sun Empire priest of the Verdant Sun.","c":["Jungle Creeper"]},{"n":"Auntie Soot","d":"A boggart auntie from Shadowmoor. She wears an oil bowl atop her head, lighting a torch in it to begin her raids and continuing them until the torch burns out.","c":["Warren Torchmaster"]},{"n":"Aural, high cleric","d":"A batfolk cleric.","c":["Banishing Light"]},{"n":"Avaricta, Gitaxian Sective","d":"Avaricta oversees and directs the virologists and biomancers of the Progress Engine in charge of perfecting phyretic infection and its virulence.","c":["Blighted Agent","Corrupted Resolve"]},{"n":"Avenir the Petty","d":"An expert on revenge.","c":["Generous Gift"]},{"n":"Aznaph, Greenseeker","d":"A Yavimayan elf of post-apocalyptic Dominaria.","c":["Evil Eye of Urborg","Needlepeak Spider"]},{"n":"Baihir Torn-of-Ear (Dromoka mage)","d":"In the new timeline, an Ainok master mage of both the sunbringer and sandbringer traditions among the Dromoka. She was compleated by New Phyrexia's green-aligned Copper Host.","c":["Resupply","Self-Inflicted Wound","Tarkir Duneshaper"]},{"n":"Balur, Mardu warrior","d":"A Mardu Archer.","c":["Shocking Sharpshooter"]},{"n":"Bearand the Bold","d":"A character killed by kobolds.","c":["Crimson Kobolds"]},{"n":"Belko, owner of Titan's Keg tavern","d":"Owner and bartender of the Titan's Keg Tavern in Merrytown. Burned to death in the Tavern.","c":["Hammerfist Giant","Rain of Gore"]},{"n":"Bez, Pinnacle nature surveyor","d":"A nature surveyor for Pinnacle.","c":["Lashwhip Predator"]},{"n":"Big Ralph","d":"Author of a pioneer journal on Thunder Junction.","c":["Abraded Bluffs","Bristling Backwoods","Creosote Heath"]},{"n":"Bim, Lorehold mage-student","d":"A human Lorehold student.","c":["Serpentine Curve","Scrollshift"]},{"n":"Bishop Cawle of Elgaud","d":"Cleric in charge of the inquisitors of the Elgaud Grounds, serving the Lunarch Inquisition reluctantly. No match for Manfried Ulmach.","c":["Harvester of Souls"]},{"n":"Bo, Great Desert prospector","d":"A Great Desert Prospector, likely in the Jamuraan Great Desert.","c":["Galvanic Discharge"]},{"n":"Bodrick the Overconfident","d":"Killed by an Ohran Frostfang after mistaking it for a regular, cold-blooded snake.","c":["Ohran Frostfang"]},{"n":"Bolgon, Argivian surveyor","d":"An Argivian surveyor last seen entering a Sardian mine.","c":["Howling Mine"]},{"n":"Boyl Bucksalt, Storm Fleet swab","d":"A member of the Brazen Coalition.","c":["Highland Lake"]},{"n":"Brisco, river guide","d":"A rabbitfolk.","c":["High Stride"]},{"n":"Brygus the Brave","d":"A companion of a past Champion of the Sun. Killed by Tritons.","c":["Borderland Minotaur","Triton Shorethief"]},{"n":"Caliph Jan bin jan","d":"A Djinn, current Caliph of Wildfire.","c":["Emberwilde Caliph"]},{"n":"Calnan, Monoist assassin","d":"A Monoist assassin.","c":["Singularity Rupture","Tragic Trajectory"]},{"n":"Calydd, Kithkin Farmer","d":"A male kithkin farmer whose mind was studied by Jace Beleren while Etain stole a dream of a greater elemental.","c":["Cloudcrown Oak","Faebloom Trick","Mothdust Changeling","Needle Drop","Quill-Slinger Boggart"]},{"n":"Captain Brinely Rage","d":"A member of the Brazen Coalition.","c":["Run Aground","Strider Harness","Thundering Spineback"]},{"n":"Captain Mayav","d":"A captain in the Kavaron Memorial Navy.","c":["Invasive Maneuvers"]},{"n":"Captain Parrish","d":"A member of the Brazen Coalition and the captain of the Deadeye Fleet.","c":["Chart a Course"]},{"n":"Captain Velkarne","d":"A soldier who became a poet.","c":["Windborn Muse"]},{"n":"Cenna, ferry pilot","d":"A merrow.","c":["Riverguard's Reflexes"]},{"n":"Cevraya, Golgari shaman","d":"A leading Devkarin Elf in the Golgari Swarm. Passed over as matka by Izoni.","c":["Death's Presence","Fungal Rebirth","Gruesome Menagerie"]},{"n":"Chadir the Navigator","d":"A famous explorer who claimed to have traveled Zendikar \"twice over.\"","c":["Akoum Boulderfoot","Herald of Kozilek","Jagwasp Swarm"]},{"n":"Chagrach, Rakdos cursemage","d":"A Rakdos wizard.","c":["Nettling Curse"]},{"n":"Chakshi, Dawnchaser pilgrim","d":"One of the Dawnchaser Pilgrims.","c":["Sundial, Dawn Tyrant"]},{"n":"Chance Mulligan, wilderness guide","d":"A wilderness guide on Thunder Junction.","c":["Ambush Gigapede"]},{"n":"Chara Rebal","d":"An Oltec bat rider. Chararebal is a K'iche' Maya word meaning the track of a snake.","c":["Calamitous Cave-In"]},{"n":"Citamitzin, Sun Empire warrior","d":"A Sun Empire warrior.","c":["Scytheclaw Raptor"]},{"n":"Claire, batfolk astrologer","d":"A batfolk researcher of the Cosmos.","c":["Valley Flamecaller"]},{"n":"Colbo, Brazen Coalition surveyor","d":"A Brazen Coalition surveyor.","c":["Compass Gnome"]},{"n":"Commander Grozdan","d":"Aggressive minotaur commander of the Boros Kamen Fortress.","c":["Iron Bully"]},{"n":"Commander Yaszen of Boros","d":"A Boros skyknight who ascended through the ranks based on bravery and strategic thinking. Now superintendent of the Horizon Military Academy, and commander of its garrison.","c":["Knight Watch","Smelt-Ward Minotaur","Sacred Foundry"]},{"n":"Commodore Axurik","d":"Male ogre and pirate admiral of the Crimson Fleet west of Scrub Isle.","c":["Azure Fleet Admiral","Crimson Fleet Commodore"]},{"n":"Conyan the Great","d":"A military man who was raised as a spirit statue after his death.","c":["Raise the Past"]},{"n":"Corporal Dobbs","d":"An Icatian soldier who fled from the goblin forces, causing a panic that led to courts-martial.","c":["Goblin War Drums","Necrite"]},{"n":"Corporal Peter Douglas","d":"An Icatian corporal who fled from the goblin forces and was later court-martialed.","c":["Goblin War Drums"]},{"n":"Cosper Lowe of the Silbern Guard","d":"Captain of a detachment of local cathars in Stensia. Around the time of Avacyn's return he killed his stalker.","c":["Boarded Window","Ravenous Bloodseeker","Skillful Lunge"]},{"n":"Cryptwitch Merree","d":"A Rakdos Cultist who had a spat with Rakdos and disappeared. Her 'playthings' still linger, however.","c":["Cryptborn Horror"]},{"n":"Dafynne the Radiant","d":"A member of Marsden's party killed by a Shivan Dragon.","c":["Shivan Dragon"]},{"n":"Dakan, the first Kha","d":"First and mightiest kha of the Leonin on Mirrodin. Legends state that he took the Razor Fields from the beasts, built Taj-Nar, and crafted the Mask of Suns.","c":["Raksha Golden Cub"]},{"n":"Danfeng, Jeskai mage","d":"A Jeskai mage.","c":["Twin Bolt"]},{"n":"Daphne Vail, Diremoor first mate","d":"A member of the Brazen Coalition.","c":["Goblin Trailblazer"]},{"n":"Daram, Malamet marshal","d":"A Malamet warrior.","c":["Malamet Battle Glyph"]},{"n":"Darven, Mirran rebel","d":"Mirran rebel killed by his friend Malach.","c":["Awaken the Sleeper"]},{"n":"Daudi, Femeref tutor","d":"Their name is derived from the Swahili version of the name David, meaning \"beloved\".","c":["Enlightened Tutor"]},{"n":"Derilene, expedition porter","d":"A porter of the Queen's Bay Company.","c":["Gargantuan Leech","Skullcap Snail"]},{"n":"Diego, Brazen Coalition translator","d":"A translator in the Brazen Coalition.","c":["Dread Osseosaur"]},{"n":"Dierk, geistmage","d":"Geistmage who unsuccessfully tried to help Liliana Vess exorcising the Chain Veil. Killed by Eldrazi Werewolves, and zombified by Liliana.","c":["Dissipate","Explosive Apparatus","Second Guess","Spectral Flight"]},{"n":"Director Taiva","d":"The University Director at Strixhaven. He is known to be harsh at times. He is also described as high-strung and traumatized after the Phyrexian Invasion.","c":["Day of Judgment","Memory Lapse"]},{"n":"Dranach, Dire Fleet boatswain","d":"A member of the Brazen Coalition and Dire Fleet boatswain.","c":["Mephitic Draught","Relic's Roar"]},{"n":"Dravin, Gruul deserter","d":"Former member of the Gruul Clans who deserted after witnessing the might of a Blazing Archon.","c":["Blazing Archon"]},{"n":"Duvir, Mardu warrior","d":"A Mardu warrior who died fighting a dragon.","c":["Worthy Cost"]},{"n":"Eagan, seabonder","d":"Bonder.","c":["Phase Dolphin"]},{"n":"Ekken, Omenseeker navigator","d":"A human Omenseeker compleated by New Phyrexia's Chrome Host.","c":["Eyes of Gitaxias","Hengegate Pathway","Mistgate Pathway"]},{"n":"Elekh, vizier of embalming","d":"Vizier of Oketra.","c":["Mummy Paramount","Unraveling Mummy"]},{"n":"Elsen, Sea Gate survivor","d":"A survivor of the Battle of Sea Gate.","c":["Selective Obliteration"]},{"n":"Emire, director of the Saiba Futurists","d":"Director of the Saiba Futurists.","c":["Living Breakthrough","Mnemonic Sphere","Thundersteel Colossus"]},{"n":"Emperor Kavarus III","d":"Former emperor of the Kavaronic Federal Empire during the time that Kavaron was shattered.","c":["Command Tower"]},{"n":"Enforcer-Chief Ranaj","d":"Jovial chief of the Consulate Enforcers.","c":["Consulate Turret","Crackdown Construct","Harsh Scrutiny"]},{"n":"Ennor, mentalist","d":"A vedalken.","c":["Esper Charm","Vectis Dominator","Vedalken Ghoul"]},{"n":"Enslow, ghoulcaller of Nephalia","d":"Ghoulcaller inhabiting Nephalia's Erdwal, using the passages to travel from graf to graf — while also animating the bodies of those who run afoul of the Erdwal's other denizens.","c":["Diregraf Ghoul","Heartless Summoning","Morkrut Necropod"]},{"n":"Enwor, Sea Gate Expeditionary House","d":"A member of the Sea Gate Expeditionary House.","c":["Cragcrown Pathway","Sejiri Glacier","Sejiri Shelter","Timbercrown Pathway"]},{"n":"Epnokep, vizier of Bontu","d":"A huge and dour minotaur vizier of Bontu who serves within the Trial of Ambition by using fear magic to test the initiates.","c":["Scarab Feast"]},{"n":"Erin Nath, Omenport gravedigger","d":"A gravedigger in Omenport on Thunder Junction.","c":["Back in Town"]},{"n":"Erissa, bog witch","d":"The Keldon bog witch who raised Greel to become a horror.","c":["Bog Elemental","Contaminated Bond"]},{"n":"Ermaz, Abzan border guard","d":"An Abzan border guard.","c":["Formation Breaker"]},{"n":"Etha, vizier of invocations","d":"Former initiate of Rhet crop, now vizier of invocations.","c":["Drake Haven","Pull from Tomorrow"]},{"n":"Ethuk, Coppercoat mage","d":"Coppercoat mage.","c":["Coordinated Charge","Pacifism"]},{"n":"Ettovard, Tolarian Archivist","d":"Archivist on Tolaria.","c":["Candles of Leng","Think Twice"]},{"n":"Ezcul","d":"An Abzan warrior and earthcarver mage.","c":["Unburied Earthcarver"]},{"n":"Ezrith, Druid of the Dark Hours","d":"A druid of post-apocalyptic Dominaria, practicing necromantic magic.","c":["Cradle to Grave","Grave Peril","Mwonvuli Acid-Moss"]},{"n":"Faiso, Dromoka commander","d":"In the new timeline, Oret works for Faiso as a cartographer.","c":["Revealing Wind"]},{"n":"Faiz, inventor","d":"Inventor of the Dynavolt Tower for the Inventors' Fair.","c":["Dynavolt Tower"]},{"n":"Ferren Gibrar, Glint-Sleeves","d":"Inventor working for the Glint-Sleeves. A participant in the Inventors' Fair. Inventor of the stunningly beautiful and unquestioningly powerful Avishkari Chrome Mox, a jewel that provides a compact supply of aether to artifacts worn or carried.","c":["Chrome Mox"]},{"n":"Firemane Nevena","d":"A Boros angel who led a successful assault on a group of guildless rebels. After being chastised by Aurelia, she has distanced herself from the Boros Legion's leadership. She independently pursues her own vision of justice and punishment.","c":["Firemane Avenger"]},{"n":"First Rock Zaz","d":"A Sling-Gang goblin who was briefly named First Rock.","c":["Sling-Gang Lieutenant"]},{"n":"Fitzwhisker, otterfolk inventor","d":"An otterfolk inventor.","c":["Frogmite"]},{"n":"Galanda Feudkiller","d":"Foremost among giant arbiters. She holds court in an enormous bowl-shaped amphitheater in Lorwyn's mountains.","c":["Ancient Amphitheater","Feudkiller's Verdict"]},{"n":"Gamelen, Citanul Elder","d":"An important Elf from Argoth.","c":["Gaea's Anthem","Gaea's Cradle"]},{"n":"Gar-Tun, Mistvalley silverback","d":"A gorilla silverback.","c":["Declare Dominance"]},{"n":"General Aoha","d":"General to the First Emperor.","c":["Hand of Enlightenment"]},{"n":"General Khurzog","d":"A Sarpadian Orc General during the fall of the Sarpadian empires.","c":["Orcish Artillery","Orcish Spy"]},{"n":"General Tekvu","d":"A general in the Kavaron Memorial Navy.","c":["Weapons Manufacturing"]},{"n":"Ginsi the Thief","d":"A thief eaten by a crocodile.","c":["Sewer Crocodile"]},{"n":"Girdah, Abzan beastrider","d":"An Abzan beastrider.","c":["Jaws of Defeat"]},{"n":"Glogus, Golgari leechbreeder","d":"A Golgari leechbreeder.","c":["Slimy Dualleech"]},{"n":"Golas Mahr, black knight","d":"A Black Knight.","c":["Revered Dead"]},{"n":"Gond, hero of Safehold Taldwen","d":"Hero of Safehold Taldwen. A legendary Elf.","c":["Presence of Gond"]},{"n":"Grumble, rival marshstalker","d":"A ratfolk rival of Wick.","c":["Wick's Patrol"]},{"n":"Gyvan, thopter pilot","d":"An Urzan thopter pilot.","c":["Vindicate"]},{"n":"Hadaken, alchemist of Nephalia","d":"Necro-Alchemist living in Selhoff. Uses geist-fuelled engines to animate skaabs.","c":["Thunderbolt"]},{"n":"Hadde Moush, Luminary League","d":"Inventor working for the Luminary League and participant in the Inventors' Fair. Inventor of the Chromatic Lantern. Hadde noted that innovation requires insatiable curiosity and a good source of light.","c":["Chromatic Lantern"]},{"n":"Halmig, Order of Saint Traft","d":"Halmig had been away from the march of the Order of Saint Traft upon Thraben. When he had rejoined the march, he had been changed into something, more squirming thing than man, and Thalia had been forced to kill him.","c":["Dissension in the Ranks"]},{"n":"Hazena, spirit of House Emesh","d":"An Abzan Spirit Warrior of House Emesh.","c":["Furious Forebear"]},{"n":"Heng, Sultai ambassador","d":"A Sultai ambassador.","c":["Aggressive Negotiations"]},{"n":"Herzag, mayor of Havengul","d":"A corrupt merchant, who allows the illicit underground to flourish for his gain.","c":["Gone Missing"]},{"n":"Holux, Stronghold Racketeer","d":"An occupant of the Stronghold after it had appeared on Dominaria.","c":["Dash Hopes","Temporal Extortion"]},{"n":"Honoree Venya Sangmi, Reclusive Tinker","d":"Venya is a participant in the Inventors' Fair who spent a decade as a lecturer and inventor within the Consulate, specializing in advanced enforcer drone designs that increased efficiency.","c":["Sol Ring"]},{"n":"Hoto, temple guardian","d":"A budoka temple guard.","c":["Kami of the Hunt"]},{"n":"Illulia, Flamekin Soulstoke","d":"On Shadowmoor, the leader of the Nighthearth.","c":["Ashenmoor Cohort","Crumbling Ashes","Talara's Bane"]},{"n":"Imwita, Zhalfirin artificer","d":"An artificer killed by a rigged goblin artifact. Their name may be derived from Swahili mwita, meaning \"one who calls\".","c":["Goblin Tinkerer"]},{"n":"Isel, Master Carver","d":"A master carver who lived on Dominaria at the time of the Phyrexian Invasion. Known for his magic cameos.","c":["Bloodstone Cameo","Drake-Skull Cameo","Seashell Cameo","Tigereye Cameo","Troll-Horn Cameo"]},{"n":"Itzama the Crested","d":"A Sun Empire strategist and dinosaur expert, and Atlacan Huicintli's favorite lieutenant. A towering warrior named from the elaborate helmet she wears. She made the helm from the crested skull of a dinosaur that she claimed to have killed in an epic bare-handed wrestling match.","c":["Goring Ceratops","Nest Robber","Spreading Rot","Steadfast Armasaur","Temple Altisaur"]},{"n":"Ivash, Consulate inventor","d":"A young vedalken inventor employed with the Consulate air fleet, he specializes in airship design and construction.","c":["Foundry Assembler"]},{"n":"Iveta, rooftop runner","d":"May also be the same person as the owner of Iveta's Tavern.","c":["Millennial Gargoyle","Naturalize"]},{"n":"Jalina, Ikorian Bonder","d":"An Ikorian human bonded to a Wolverine Dinosaur.","c":["War-Trained Slasher"]},{"n":"Jana, Hellspur Thunderslinger","d":"A Hellspur who shot a sheriff on Thunder Junction.","c":["Shoot the Sheriff"]},{"n":"Jasi Ganin, master siphoner. \"The Ghost\"","d":"Jasi is one of the rare vedalken who sides with the renegades not only philosophically but through active rebellion.","c":["Ice Over"]},{"n":"Jehvani, Vahadar artificer","d":"Artificer competing in the Inventors' Fair.","c":["Larger Than Life"]},{"n":"Karasi, Mistrise provisioner","d":"A Temur trader who adopted a beast.","c":["Temur Tawnyback"]},{"n":"Karaz, outcast","d":"A vengeful outcast.","c":["Pestilent Haze"]},{"n":"Khestes the Adamant","d":"The closest ally of a former Champion of the Sun among the centaurs. He killed the giant Grinthax.","c":["Nessian Courser"]},{"n":"Kirada, Qarsi Overseer","d":"Custodian of Qarsi Palace. A native of the Sagu Jungle, she often travels with her trained baboons.","c":["Battle Mastery","Rite of the Serpent","Sibsig Icebreakers"]},{"n":"Kyliki of Havenwood","d":"A survivor of the Fall of the Sarpadian Empires, author of \"Havenwood Remembered\".","c":["Elven Fortress","Homarid Shaman"]},{"n":"Llanach, Captain of the Skyshroud Rangers","d":"A Skyshroud Elf who survived a Sliver attack at the time of the Time Spiral crisis.","c":["Might Sliver","Harmonic Sliver"]},{"n":"Lorb, frogfolk wizard","d":"A frogfolk wizard capable of weaving portals.","c":["Splash Portal"]},{"n":"Luphea of Setessa","d":"Author of Histories.","c":["Careless Celebrant","Infuriate","Nyx Herald"]},{"n":"Lysh, kithkin wickersmith","d":"A kithkin scarecrow-maker.","c":["Dread Tiller"]},{"n":"Merrik Aidar, Benalish Patrol","d":"A Benalish soldier who survived a Sliver attack.","c":["Darkheart Sliver","Lancer Sliver","Screeching Sliver","Sidewinder Sliver"]},{"n":"Mervin, Brazen Coalition Prospector","d":"A prospector for the Brazen Coalition.","c":["Synapse Necromage"]},{"n":"Minaldra, the Vizag Atum","d":"Most prominent member of the oracular cult known as the Vizag Atum, foretelling the End of the World. A tall, pale woman sitting in a perpetual trance.","c":["Forsaken Sanctuary","Scorch the Fields","Zombie Apocalypse"]},{"n":"Mister Lostspoons, Skulltown gossip","d":"An elder spirit inhabitant from Urborg.","c":["Feral Abomination"]},{"n":"Monihan, aerial surveyor","d":"An aerial surveyor who entered a sliver hive.","c":["Galerider Sliver"]},{"n":"Moran the Destroyer","d":"A giant on Lorwyn so powerful and menacing that only the greatest of treefolk, Broadbark and Odum, dared to challenge him. Their battle lasted for one hundred days until Moran was so exhausted he collapsed into namesleep.","c":["Indomitable Ancients"]},{"n":"Mwani, Mtenda Goatherd","d":"A famous Jamuraan goatherd whose name means \"Slayer of the Tree-Tall Mantis.\"","c":["Giant Mantis","Vaporous Djinn","Elven Cache","Feral Instinct","Firestorm Hellkite"]},{"n":"Naimah, Femeref Philosopher","d":"A Jamuraan philosopher. Their name is derived from the Arabic name Nailah, meaning successful.","c":["City of Solitude","Man-o'-War","Shimmering Efreet"]},{"n":"Nasath, Kishla fisher","d":"A Sultai fisher in the Gudul delta.","c":["Kishla Trawlers"]},{"n":"Neena, outland scout","d":"A scout. Possibly Dominarian.","c":["Taunting Sliver"]},{"n":"Nehra, inventor","d":"Developer of the Threshold Principle.","c":["Inventor's Apprentice","Trinisphere"]},{"n":"Nelli, Oltec didact","d":"An Oltec didact.","c":["Basking Capybara"]},{"n":"Nelo, Agency coroner","d":"A coroner working for the Ravnican Agency of Magicological Investigations.","c":["Macabre Restoration"]},{"n":"Neponem, vizier of Kefnet","d":"Vizier of Kefnet.","c":["Aerial Guide","Floodwaters"]},{"n":"Nikou, Joraga bard","d":"A Joraga Elf poet from the Tangled Vale in Bala Ged. Nikou has contributed over a hundred lines to the Chanter's Epics collection of bard-songs.","c":["Joraga Bard","Merfolk Seastalkers","Slaughter Cry","Stonework Puma"]},{"n":"Nitula, the Hunt Caller","d":"A Temur hunter. In the original timeline, the Hunt Caller of the Temur, who earned her title by fending off a pair of ogres singlehandedly.","c":["Summit Prowler","Scion of Glaciers","Summit Intimidator"]},{"n":"Noboru, Master Kitemaker","d":"A kitemaker who lives in Eigan Town.","c":["Araba Mothrider","Journeyer's Kite","Terashi's Grasp"]},{"n":"Nyoser, Gore-House ringleader","d":"Manager of the Gore House in Precinct Six.","c":["Skull Rend","Spawn of Rix Maadi"]},{"n":"Ol' Pangy","d":"A Robot Pangolin.","c":["Oreplate Pangolin"]},{"n":"Old Split-Tail","d":"A nezumi known for stealing a bundle of scrolls from the Minamo School four generations before the Kami War, which spawned the first generation of nezumi shamans.","c":["Nezumi Bone-Reader"]},{"n":"Ottavio d'Oro, Electoral Committee Speaker of Paliano","d":"Electoral Committee Speaker of Paliano.","c":["Illusion of Choice"]},{"n":"Pashadar Dirf, Goblin Flotilla Commander","d":"A goblin commander in Sarpadia, killed by merfolk.","c":["Vodalian Mage"]},{"n":"Paulin, trapper of Somberwald","d":"A former trapper. He was one of the few who were able to battle the Ashspawn, the transformed demons and devils of the Ashmouth.","c":["Festerhide Boar","Nettle Swine","Prey Upon","Shadowbeast Sighting"]},{"n":"Pav, Gremlin Watch","d":"Guard responsible for defending the Inventors' Fair from Gremlins.","c":["Terror of the Fairgrounds"]},{"n":"Pelener, chamberlain of Niv-Mizzet","d":"Niv-Mizzet's chamberlain, who relayed Madarrak the mission of discovering Erno Zslod and his focusing lens.","c":["Paralyzing Grasp"]},{"n":"Pytamun, Nef-tomb priest","d":"Former initiate of Nef crop, now a zombie priest.","c":["Grim Strider","Pursue Glory"]},{"n":"Quickwing, master flyer","d":"An aerial combat trainer.","c":["Dire Downdraft","Shrike Force"]},{"n":"Quyzl, chronarch prodigy","d":"An Izzet mage studying to be a chronarch.","c":["Ignorant Bliss","Stitch in Time"]},{"n":"Raf Gyel of the Quiver of Kessig","d":"Captain of the Quiver of Kessig, an order of cathars specializing in archery and long-range defense.","c":["Deranged Whelp","Erupting Dreadwolf","Smoldering Werewolf","Quilled Wolf"]},{"n":"Regent Maximum Taman IV","d":"Divine emperor of the Celestial Palatinate and head of Dynasty Taman.","c":["Brightspear Zealot","Honor","Radiant Strike"]},{"n":"Rhordon the Rageblood","d":"The Minotaur leader that battled Anax, and was killed by Keranos's steam elemental dragon shortly before the Great Revel.","c":["The Triumph of Anax"]},{"n":"Ritika, artificer","d":"Famed member of the Countless Gears inventor society, specializing in servo design.","c":["Servo Exhibition"]},{"n":"Saint Raban","d":"Founder of Avabruck's central cathedral, the Temple of Saint Raban. A legendary investigator and slayer of werewolves.","c":["Magnifying Glass","Ray of Revelation"]},{"n":"Samila, Murasa Expeditionary House","d":"A famed Murasan expedition leader. She has traveled with Elenar for years.","c":["Canopy Baloth","Daggerback Basilisk","Fissure Vent"]},{"n":"Sarnvax, Gitaxian sective","d":"Overseer of the sective of stitchers, splicers, and excisors who work in the creation of Uulbrek's horrors and compleated Mirrans.","c":["Mental Misstep","Minor Misstep","Reject Imperfection"]},{"n":"Shella, Knight of Zhalfir","d":"A Zhalfirin Askari knight who participated in the counter-invasion of New Phyrexia. Shella decapitated Vorinclex, saving Teferi Akosa's life.","c":["Inspired Charge"]},{"n":"Siara, the Dragon's Mouth","d":"A female human and chief among Silumgar's dragonspeakers.","c":["Damnable Pact","Gravepurge","Negate"]},{"n":"Sister Betje","d":"Author of Miracles of the Saints during the Dark Age. A Miracle Worker of the Church of Tal. Killed by Barl during the Battle of the Conclave.","c":["Malach of the Dawn","Miracle Worker"]},{"n":"Sitrik, birth priest","d":"One of the priests tending the vats of the Fourth Sphere and guiding the Phyrexian newts.","c":["Exhume","No Rest for the Wicked"]},{"n":"Slayer Kastinne","d":"A young and insane woman from Shadowgrange who considered herself a wandering monk. Demons killed her children and imprisoned their souls.","c":["Silverstrike","Soulcage Fiend"]},{"n":"Sphyr, Keelhauler lookout","d":"A Keelhauler lookout in the second Ghirapur Grand Prix.","c":["Locust Spray"]},{"n":"Stumphobbler Thuj, Orcish captain","d":"An orcish captain.","c":["Orcish Cannonade"]},{"n":"Suja Pavani, Aetherological Society and League of Aeronauts","d":"A participant in the Inventors' Fair, inventor of the Avishkari Cloudstone Curio.","c":["Cloudstone Curio"]},{"n":"Taklai, Mardu ragesinger","d":"In the current timeline, a Kolaghan warrior who became a Mardu convoy member.","c":["Act of Treason","Rugged Highlands","Impact Tremors"]},{"n":"Tarvik Relicsmasher","d":"A giant on Shadowmoor who awoke from namesleep with the belief that trinkets and machines caused all the world's problems.","c":["Smash to Smithereens"]},{"n":"Thxmir, Machine Legion scout","d":"A Phyrexian scout who invaded Kaladesh during the New Phyrexian Invasion.","c":["Fairgrounds Trumpeter"]},{"n":"Thyrogog of the Ashlands","d":"A minotaur warlord and progenitor of the Felhide Minotaurs. The tale of his defeat and the loss of his great axe Goremaster is recounted in The Theriad.","c":["Felhide Minotaur"]},{"n":"Tocatztli, the seven-legged","d":"A seven-legged humanoid spider that is said to have created the night sky.","c":["Compost"]},{"n":"Toothlicker Harj, Orcish Captain","d":"An orc captain during the Ice Age.","c":["Orcish Cannoneers","Orcish Farmer"]},{"n":"Toxayac, Sun Empire Historian","d":"Sun Empire historian. Toxayac is a Nahuatl word meaning \"face.\"","c":["Thrashing Brontodon"]},{"n":"Turk Two Coins, Ruthless Knave","d":"Turk lives for plunder and glory as one of the Fathom Fleet's lead boarders, crushing resistance on captured ships by force or fear.","c":["Ruthless Knave"]},{"n":"Tyron, Slickshot Duelist","d":"A Slickshot on Thunder Junction.","c":["Trick Shot"]},{"n":"Tywanna, Shaper Guildmage","d":"A Zhalfirin woman and Shaper Guildmage.","c":["Spectral Guardian"]},{"n":"Ulix, Eumidian terrademolitionist","d":"A Eumidian planet demolitionist.","c":["Planetary Annihilation"]},{"n":"Underling Ethu","d":"A Phyrexian underling who gave a report which signaled the end of the Mirran-Phyrexian War.","c":["War Report"]},{"n":"Uruna, Mardu lieutenant","d":"A Mardu warrior.","c":["Hardened Tactician"]},{"n":"Uulbrek, Gitaxian Sective","d":"Manages xenomorphology and experimentation in the creation of horrors. Employs the Gitaxian Standard of Purity to measure compleation.","c":["Watchful Blisterzoa"]},{"n":"Velisha, Shaper of Highbranch","d":"Velisha is a shaper who weaves nature magic and guides her forest tribe of Highbranch.","c":["Merfolk Branchwalker"]},{"n":"Vessifrus, flamekin demagogue","d":"An upstart looking to inspire rebellion among the flamekin. Led his army in an uprising against the tyranny of the beauty-obsessed elves of Gilt-Leaf Wood, who responded by severing his ties to the plane's mana.","c":["Consuming Bonfire","Flamekin Bladewhirl","Lace with Moonglove","Shared Animosity"]},{"n":"Viceroy Elia Sotonores","d":"Viceroy of Fort Adanto. Since her brother Lucaz Sotonores was killed by Dennan Bentblade, she has a hatred for the Brazen Coalition.","c":["Vicious Conquistador"]},{"n":"Viprikti, thopterist","d":"One of the renegade artificers that joined Pia Nalaar in a display of the renegade symbol before the Inventors' Fair.","c":["Foundry Screecher"]},{"n":"Xathi the Infallible","d":"A female human dragonslayer employed to kill Silumgar's rivals. The dragonlord also employs a host of ministers to watch her, fearing potential betrayal.","c":["Coat with Venom","Death Wind"]},{"n":"Xorin, Architect of Will","d":"An Esper human archmage of the wizard's sect known as the Architects of Will.","c":["Gather Specimens"]},{"n":"Yeyetzi, Sun Empire sergeant","d":"A Sun Empire sergeant who reached the Core.","c":["Stalwart Speartail"]},{"n":"Yon Basrel, Oran-Rief survivalist","d":"A human from the forest of Oran-Rief. No one has seen more of Zendikar's woodland than Yon Basrel. His knowledge of the pressure points of every creature on Zendikar is unparalleled.","c":["Boulder Salvo","Crash of Rhino Beetles","Demolish","Grazing Gladehart"]},{"n":"Zhiada, Dirgur protector","d":"The female human head warrior at Dirgur Sanctuary.","c":["Strongarm Monk"]},{"n":"Zunak, Selesnya strategist","d":"A human teacher at the Kasarna Training Grounds, formerly an Azorius strategist.","c":["Eyes in the Skies"]}];
+  const CHARACTERS = [{"n":"\"Brick Wall\" Balzano","d":"A rhox bodyguard.","c":["Security Rhox"]},{"n":"\"Doctor\" Zilky Grebbs","d":"A stitcher and \"doctor\".","c":["Rooftop Storm"]},{"n":"Aarsil the Blessed","d":"A regent of Bant who oversaw the unearthing of the Blade of Asha from the Twelve Trees of Valeron.","c":["Grizzled Leotau"]},{"n":"Abral, kithkin alchemist","d":"A kithkin alchemist on Shadowmoor who had some association with Whimwaders.","c":["Whimwader"]},{"n":"Admiral Scargruf","d":"An admiral in the Kavaron Memorial Navy.","c":["Devastating Onslaught"]},{"n":"Admiral Yelise","d":"Human woman and pirate admiral of the Azure Fleet.","c":["Azure Fleet Admiral","Crimson Fleet Commodore"]},{"n":"Adom Capashen, Benalish Commander","d":"A member of Clan Capashen during the Time Spiral Crisis.","c":["Even the Odds","Fury Sliver","Quilled Sliver","Spitting Sliver"]},{"n":"Adrasteia, Akroan Captain","d":"Named after one of the fates.","c":["Swift Response"]},{"n":"Adrian Adanto of Lujio","d":"A leader of the Legion of Dusk. Fort Adanto is named after him.","c":["Adanto Vanguard","Legion's Landing","Adanto, the First Fort","Regisaur Alpha"]},{"n":"Agmand Sarv, Azorius hussar","d":"The captain of the Lyev Column, the Azorius Senate's law enforcement branch. He was replaced by Dovin Baan.","c":["Krenko, Mob Boss","Martial Law"]},{"n":"Ailheen, Speaker of the Council","d":"A purist speaker who ordered the Elves of Deep Shadow banished.","c":["Elves of Deep Shadow"]},{"n":"Alante, Cleric of the Five Sacraments","d":"A vampire cleric of the Order of the Five Sacraments, a sect that favors trade with the Sun Empire over conquest.","c":["Bishop of Rebirth"]},{"n":"Alcarus, Selesnya archer","d":"An elven high priest and teacher at the Kasarna Training Grounds, whose family was killed in a Rakdos \"thrill-kill\" spree.","c":["Avenging Arrow","Sagittars' Volley","Skyline Predator"]},{"n":"Alene of Riverspan","d":"Villager of a new town built on the remains of a Phyrexian portal ship.","c":["Hinterland Harbor"]},{"n":"Alvaro, Dusk Legion researcher","d":"A Legion of Dusk member researching the mycoids.","c":["Thought Vessel"]},{"n":"Amautl, Knight of Atzokan","d":"Dinosaur knight of the Sun Empire.","c":["Bonded Horncrest"]},{"n":"Angus, survivor scout","d":"A survivor scout in the House.","c":["Shroudstomper","Sol Ring"]},{"n":"Antioxa, Drix elder","d":"A Drix elder.","c":["Radiant Summit","Vernal Fen"]},{"n":"Archangel Anthius","d":"After the damming of the River Toloron caused a lake to grow by Palmyra, Keepers of the Faith flocked to the city expecting the archangel Anthius to show up and cleanse the city of its sinners.","c":["Keepers of the Faith"]},{"n":"Arel, Unseen Whisperer","d":"In the new timeline she is a dissenter among the Atarka. She believes that the dragonlords are abusive tyrants and secretly searches for those who would oppose them.","c":["Berserkers' Onslaught","Embodiment of Spring","Highland Game","Lens of Clarity","Mindswipe","Trap Essence"]},{"n":"Argyle, Agency junior detective","d":"A junior member of the Ravnican Agency of Magicological Investigations.","c":["Kraul Whipcracker","Magnifying Glass"]},{"n":"Artinoq, Atzocan Archer","d":"A scout in the Emperor's Vanguard under the command of his father, Rouxil.","c":["Atzocan Archer"]},{"n":"Artonac, priest of Gix","d":"A priest in the Brotherhood of Gix during the Brothers' War who designed the Altar of Dementia.","c":["Altar of Dementia"]},{"n":"Ash Kronor, Keldon warlord","d":"A Keldon warlord.","c":["Tectonic Rift"]},{"n":"Askar, Temur scout","d":"A Temur scout killed by a dragon.","c":["Deceptive Frostkite"]},{"n":"Atiuru, Priest of the Verdant Sun","d":"Sun Empire priest of the Verdant Sun.","c":["Jungle Creeper"]},{"n":"Auntie Soot","d":"A boggart auntie from Shadowmoor. She wears an oil bowl atop her head, lighting a torch in it to begin her raids and continuing them until the torch burns out.","c":["Warren Torchmaster"]},{"n":"Aural, high cleric","d":"A batfolk cleric.","c":["Banishing Light"]},{"n":"Avaricta, Gitaxian Sective","d":"Avaricta oversees and directs the virologists and biomancers of the Progress Engine in charge of perfecting phyretic infection and its virulence.","c":["Blighted Agent","Corrupted Resolve"]},{"n":"Avenir the Petty","d":"An expert on revenge.","c":["Generous Gift"]},{"n":"Aznaph, Greenseeker","d":"A Yavimayan elf of post-apocalyptic Dominaria.","c":["Evil Eye of Urborg","Needlepeak Spider"]},{"n":"Baihir Torn-of-Ear (Dromoka mage)","d":"In the new timeline, an Ainok master mage of both the sunbringer and sandbringer traditions among the Dromoka. She was compleated by New Phyrexia's green-aligned Copper Host.","c":["Resupply","Self-Inflicted Wound","Tarkir Duneshaper"]},{"n":"Balur, Mardu warrior","d":"A Mardu Archer.","c":["Shocking Sharpshooter"]},{"n":"Bearand the Bold","d":"A character killed by kobolds.","c":["Crimson Kobolds"]},{"n":"Belko, owner of Titan's Keg tavern","d":"Owner and bartender of the Titan's Keg Tavern in Merrytown. Burned to death in the Tavern.","c":["Hammerfist Giant","Rain of Gore"]},{"n":"Bez, Pinnacle nature surveyor","d":"A nature surveyor for Pinnacle.","c":["Lashwhip Predator"]},{"n":"Big Ralph","d":"Author of a pioneer journal on Thunder Junction.","c":["Abraded Bluffs","Bristling Backwoods","Creosote Heath"]},{"n":"Bim, Lorehold mage-student","d":"A human Lorehold student.","c":["Serpentine Curve","Scrollshift"]},{"n":"Bishop Cawle of Elgaud","d":"Cleric in charge of the inquisitors of the Elgaud Grounds, serving the Lunarch Inquisition reluctantly. No match for Manfried Ulmach.","c":["Harvester of Souls"]},{"n":"Bo, Great Desert prospector","d":"A Great Desert Prospector, likely in the Jamuraan Great Desert.","c":["Galvanic Discharge"]},{"n":"Bodrick the Overconfident","d":"Killed by an Ohran Frostfang after mistaking it for a regular, cold-blooded snake.","c":["Ohran Frostfang"]},{"n":"Bolgon, Argivian surveyor","d":"An Argivian surveyor last seen entering a Sardian mine.","c":["Howling Mine"]},{"n":"Boyl Bucksalt, Storm Fleet swab","d":"A member of the Brazen Coalition.","c":["Highland Lake"]},{"n":"Brisco, river guide","d":"A rabbitfolk.","c":["High Stride"]},{"n":"Brygus the Brave","d":"A companion of a past Champion of the Sun. Killed by Tritons.","c":["Borderland Minotaur","Triton Shorethief"]},{"n":"Caliph Jan bin jan","d":"A Djinn, current Caliph of Wildfire.","c":["Emberwilde Caliph"]},{"n":"Calnan, Monoist assassin","d":"A Monoist assassin.","c":["Singularity Rupture","Tragic Trajectory"]},{"n":"Calydd, Kithkin Farmer","d":"A male kithkin farmer whose mind was studied by Jace Beleren while Etain stole a dream of a greater elemental.","c":["Cloudcrown Oak","Faebloom Trick","Mothdust Changeling","Needle Drop","Quill-Slinger Boggart"]},{"n":"Captain Brinely Rage","d":"A member of the Brazen Coalition.","c":["Run Aground","Strider Harness","Thundering Spineback"]},{"n":"Captain Mayav","d":"A captain in the Kavaron Memorial Navy.","c":["Invasive Maneuvers"]},{"n":"Captain Parrish","d":"A member of the Brazen Coalition and the captain of the Deadeye Fleet.","c":["Chart a Course"]},{"n":"Captain Velkarne","d":"A soldier who became a poet.","c":["Windborn Muse"]},{"n":"Cenna, ferry pilot","d":"A merrow.","c":["Riverguard's Reflexes"]},{"n":"Cevraya, Golgari shaman","d":"A leading Devkarin Elf in the Golgari Swarm. Passed over as matka by Izoni.","c":["Death's Presence","Fungal Rebirth","Gruesome Menagerie"]},{"n":"Chadir the Navigator","d":"A famous explorer who claimed to have traveled Zendikar \"twice over.\"","c":["Akoum Boulderfoot","Herald of Kozilek","Jagwasp Swarm"]},{"n":"Chagrach, Rakdos cursemage","d":"A Rakdos wizard.","c":["Nettling Curse"]},{"n":"Chakshi, Dawnchaser pilgrim","d":"One of the Dawnchaser Pilgrims.","c":["Sundial, Dawn Tyrant"]},{"n":"Chance Mulligan, wilderness guide","d":"A wilderness guide on Thunder Junction.","c":["Ambush Gigapede"]},{"n":"Chara Rebal","d":"An Oltec bat rider. Chararebal is a K'iche' Maya word meaning the track of a snake.","c":["Calamitous Cave-In"]},{"n":"Citamitzin, Sun Empire warrior","d":"A Sun Empire warrior.","c":["Scytheclaw Raptor"]},{"n":"Claire, batfolk astrologer","d":"A batfolk researcher of the Cosmos.","c":["Valley Flamecaller"]},{"n":"Colbo, Brazen Coalition surveyor","d":"A Brazen Coalition surveyor.","c":["Compass Gnome"]},{"n":"Commander Grozdan","d":"Aggressive minotaur commander of the Boros Kamen Fortress.","c":["Iron Bully"]},{"n":"Commander Yaszen of Boros","d":"A Boros skyknight who ascended through the ranks based on bravery and strategic thinking. Now superintendent of the Horizon Military Academy, and commander of its garrison.","c":["Knight Watch","Smelt-Ward Minotaur","Sacred Foundry"]},{"n":"Commodore Axurik","d":"Male ogre and pirate admiral of the Crimson Fleet west of Scrub Isle.","c":["Azure Fleet Admiral","Crimson Fleet Commodore"]},{"n":"Conyan the Great","d":"A military man who was raised as a spirit statue after his death.","c":["Raise the Past"]},{"n":"Corporal Dobbs","d":"An Icatian soldier who fled from the goblin forces, causing a panic that led to courts-martial.","c":["Goblin War Drums","Necrite"]},{"n":"Corporal Peter Douglas","d":"An Icatian corporal who fled from the goblin forces and was later court-martialed.","c":["Goblin War Drums"]},{"n":"Cosper Lowe of the Silbern Guard","d":"Captain of a detachment of local cathars in Stensia. Around the time of Avacyn's return he killed his stalker.","c":["Boarded Window","Ravenous Bloodseeker","Skillful Lunge"]},{"n":"Cryptwitch Merree","d":"A Rakdos Cultist who had a spat with Rakdos and disappeared. Her 'playthings' still linger, however.","c":["Cryptborn Horror"]},{"n":"Dafynne the Radiant","d":"A member of Marsden's party killed by a Shivan Dragon.","c":["Shivan Dragon"]},{"n":"Dakan, the first Kha","d":"First and mightiest kha of the Leonin on Mirrodin. Legends state that he took the Razor Fields from the beasts, built Taj-Nar, and crafted the Mask of Suns.","c":["Raksha Golden Cub"]},{"n":"Danfeng, Jeskai mage","d":"A Jeskai mage.","c":["Twin Bolt"]},{"n":"Daphne Vail, Diremoor first mate","d":"A member of the Brazen Coalition.","c":["Goblin Trailblazer"]},{"n":"Daram, Malamet marshal","d":"A Malamet warrior.","c":["Malamet Battle Glyph"]},{"n":"Darven, Mirran rebel","d":"Mirran rebel killed by his friend Malach.","c":["Awaken the Sleeper"]},{"n":"Daudi, Femeref tutor","d":"Their name is derived from the Swahili version of the name David, meaning \"beloved\".","c":["Enlightened Tutor"]},{"n":"Derilene, expedition porter","d":"A porter of the Queen's Bay Company.","c":["Gargantuan Leech","Skullcap Snail"]},{"n":"Diego, Brazen Coalition translator","d":"A translator in the Brazen Coalition.","c":["Dread Osseosaur"]},{"n":"Dierk, geistmage","d":"Geistmage who unsuccessfully tried to help Liliana Vess exorcising the Chain Veil. Killed by Eldrazi Werewolves, and zombified by Liliana.","c":["Dissipate","Explosive Apparatus","Second Guess","Spectral Flight"]},{"n":"Director Taiva","d":"The University Director at Strixhaven. He is known to be harsh at times. He is also described as high-strung and traumatized after the Phyrexian Invasion.","c":["Day of Judgment","Memory Lapse"]},{"n":"Dranach, Dire Fleet boatswain","d":"A member of the Brazen Coalition and Dire Fleet boatswain.","c":["Mephitic Draught","Relic's Roar"]},{"n":"Dravin, Gruul deserter","d":"Former member of the Gruul Clans who deserted after witnessing the might of a Blazing Archon.","c":["Blazing Archon"]},{"n":"Duvir, Mardu warrior","d":"A Mardu warrior who died fighting a dragon.","c":["Worthy Cost"]},{"n":"Eagan, seabonder","d":"Bonder.","c":["Phase Dolphin"]},{"n":"Ekken, Omenseeker navigator","d":"A human Omenseeker compleated by New Phyrexia's Chrome Host.","c":["Eyes of Gitaxias","Hengegate Pathway","Mistgate Pathway"]},{"n":"Elekh, vizier of embalming","d":"Vizier of Oketra.","c":["Mummy Paramount","Unraveling Mummy"]},{"n":"Elsen, Sea Gate survivor","d":"A survivor of the Battle of Sea Gate.","c":["Selective Obliteration"]},{"n":"Emire, director of the Saiba Futurists","d":"Director of the Saiba Futurists.","c":["Living Breakthrough","Mnemonic Sphere","Thundersteel Colossus"]},{"n":"Emperor Kavarus III","d":"Former emperor of the Kavaronic Federal Empire during the time that Kavaron was shattered.","c":["Command Tower"]},{"n":"Enforcer-Chief Ranaj","d":"Jovial chief of the Consulate Enforcers.","c":["Consulate Turret","Crackdown Construct","Harsh Scrutiny"]},{"n":"Ennor, mentalist","d":"A vedalken.","c":["Esper Charm","Vectis Dominator","Vedalken Ghoul"]},{"n":"Enslow, ghoulcaller of Nephalia","d":"Ghoulcaller inhabiting Nephalia's Erdwal, using the passages to travel from graf to graf — while also animating the bodies of those who run afoul of the Erdwal's other denizens.","c":["Diregraf Ghoul","Heartless Summoning","Morkrut Necropod"]},{"n":"Enwor, Sea Gate Expeditionary House","d":"A member of the Sea Gate Expeditionary House.","c":["Cragcrown Pathway","Sejiri Glacier","Sejiri Shelter","Timbercrown Pathway"]},{"n":"Epnokep, vizier of Bontu","d":"A huge and dour minotaur vizier of Bontu who serves within the Trial of Ambition by using fear magic to test the initiates.","c":["Scarab Feast"]},{"n":"Erin Nath, Omenport gravedigger","d":"A gravedigger in Omenport on Thunder Junction.","c":["Back in Town"]},{"n":"Erissa, bog witch","d":"The Keldon bog witch who raised Greel to become a horror.","c":["Bog Elemental","Contaminated Bond"]},{"n":"Ermaz, Abzan border guard","d":"An Abzan border guard.","c":["Formation Breaker"]},{"n":"Etha, vizier of invocations","d":"Former initiate of Rhet crop, now vizier of invocations.","c":["Drake Haven","Pull from Tomorrow"]},{"n":"Ethuk, Coppercoat mage","d":"Coppercoat mage.","c":["Coordinated Charge","Pacifism"]},{"n":"Ettovard, Tolarian Archivist","d":"Archivist on Tolaria.","c":["Candles of Leng","Think Twice"]},{"n":"Ezcul","d":"An Abzan warrior and earthcarver mage.","c":["Unburied Earthcarver"]},{"n":"Ezrith, Druid of the Dark Hours","d":"A druid of post-apocalyptic Dominaria, practicing necromantic magic.","c":["Cradle to Grave","Grave Peril","Mwonvuli Acid-Moss"]},{"n":"Faiso, Dromoka commander","d":"In the new timeline, Oret works for Faiso as a cartographer.","c":["Revealing Wind"]},{"n":"Faiz, inventor","d":"Inventor of the Dynavolt Tower for the Inventors' Fair.","c":["Dynavolt Tower"]},{"n":"Ferren Gibrar, Glint-Sleeves","d":"Inventor working for the Glint-Sleeves. A participant in the Inventors' Fair. Inventor of the stunningly beautiful and unquestioningly powerful Avishkari Chrome Mox, a jewel that provides a compact supply of aether to artifacts worn or carried.","c":["Chrome Mox"]},{"n":"Firemane Nevena","d":"A Boros angel who led a successful assault on a group of guildless rebels. After being chastised by Aurelia, she has distanced herself from the Boros Legion's leadership. She independently pursues her own vision of justice and punishment.","c":["Firemane Avenger"]},{"n":"First Rock Zaz","d":"A Sling-Gang goblin who was briefly named First Rock.","c":["Sling-Gang Lieutenant"]},{"n":"Fitzwhisker, otterfolk inventor","d":"An otterfolk inventor.","c":["Frogmite"]},{"n":"Galanda Feudkiller","d":"Foremost among giant arbiters. She holds court in an enormous bowl-shaped amphitheater in Lorwyn's mountains.","c":["Ancient Amphitheater","Feudkiller's Verdict"]},{"n":"Gamelen, Citanul Elder","d":"An important Elf from Argoth.","c":["Gaea's Anthem","Gaea's Cradle"]},{"n":"Gar-Tun, Mistvalley silverback","d":"A gorilla silverback.","c":["Declare Dominance"]},{"n":"General Aoha","d":"General to the First Emperor.","c":["Hand of Enlightenment"]},{"n":"General Khurzog","d":"A Sarpadian Orc General during the fall of the Sarpadian empires.","c":["Orcish Artillery","Orcish Spy"]},{"n":"General Tekvu","d":"A general in the Kavaron Memorial Navy.","c":["Weapons Manufacturing"]},{"n":"Ginsi the Thief","d":"A thief eaten by a crocodile.","c":["Sewer Crocodile"]},{"n":"Girdah, Abzan beastrider","d":"An Abzan beastrider.","c":["Jaws of Defeat"]},{"n":"Glogus, Golgari leechbreeder","d":"A Golgari leechbreeder.","c":["Slimy Dualleech"]},{"n":"Golas Mahr, black knight","d":"A Black Knight.","c":["Revered Dead"]},{"n":"Gond, hero of Safehold Taldwen","d":"Hero of Safehold Taldwen. A legendary Elf.","c":["Presence of Gond"]},{"n":"Grumble, rival marshstalker","d":"A ratfolk rival of Wick.","c":["Wick's Patrol"]},{"n":"Gyvan, thopter pilot","d":"An Urzan thopter pilot.","c":["Vindicate"]},{"n":"Hadaken, alchemist of Nephalia","d":"Necro-Alchemist living in Selhoff. Uses geist-fuelled engines to animate skaabs.","c":["Thunderbolt"]},{"n":"Hadde Moush, Luminary League","d":"Inventor working for the Luminary League and participant in the Inventors' Fair. Inventor of the Chromatic Lantern. Hadde noted that innovation requires insatiable curiosity and a good source of light.","c":["Chromatic Lantern"]},{"n":"Halmig, Order of Saint Traft","d":"Halmig had been away from the march of the Order of Saint Traft upon Thraben. When he had rejoined the march, he had been changed into something, more squirming thing than man, and Thalia had been forced to kill him.","c":["Dissension in the Ranks"]},{"n":"Hazena, spirit of House Emesh","d":"An Abzan Spirit Warrior of House Emesh.","c":["Furious Forebear"]},{"n":"Heng, Sultai ambassador","d":"A Sultai ambassador.","c":["Aggressive Negotiations"]},{"n":"Herzag, mayor of Havengul","d":"A corrupt merchant, who allows the illicit underground to flourish for his gain.","c":["Gone Missing"]},{"n":"Holux, Stronghold Racketeer","d":"An occupant of the Stronghold after it had appeared on Dominaria.","c":["Dash Hopes","Temporal Extortion"]},{"n":"Honoree Venya Sangmi, Reclusive Tinker","d":"Venya is a participant in the Inventors' Fair who spent a decade as a lecturer and inventor within the Consulate, specializing in advanced enforcer drone designs that increased efficiency.","c":["Sol Ring"]},{"n":"Hoto, temple guardian","d":"A budoka temple guard.","c":["Kami of the Hunt"]},{"n":"Illulia, Flamekin Soulstoke","d":"On Shadowmoor, the leader of the Nighthearth.","c":["Ashenmoor Cohort","Crumbling Ashes","Talara's Bane"]},{"n":"Imwita, Zhalfirin artificer","d":"An artificer killed by a rigged goblin artifact. Their name may be derived from Swahili mwita, meaning \"one who calls\".","c":["Goblin Tinkerer"]},{"n":"Isel, Master Carver","d":"A master carver who lived on Dominaria at the time of the Phyrexian Invasion. Known for his magic cameos.","c":["Bloodstone Cameo","Drake-Skull Cameo","Seashell Cameo","Tigereye Cameo","Troll-Horn Cameo"]},{"n":"Itzama the Crested","d":"A Sun Empire strategist and dinosaur expert, and Atlacan Huicintli's favorite lieutenant. A towering warrior named from the elaborate helmet she wears. She made the helm from the crested skull of a dinosaur that she claimed to have killed in an epic bare-handed wrestling match.","c":["Goring Ceratops","Nest Robber","Spreading Rot","Steadfast Armasaur","Temple Altisaur"]},{"n":"Ivash, Consulate inventor","d":"A young vedalken inventor employed with the Consulate air fleet, he specializes in airship design and construction.","c":["Foundry Assembler"]},{"n":"Iveta, rooftop runner","d":"May also be the same person as the owner of Iveta's Tavern.","c":["Millennial Gargoyle","Naturalize"]},{"n":"Jalina, Ikorian Bonder","d":"An Ikorian human bonded to a Wolverine Dinosaur.","c":["War-Trained Slasher"]},{"n":"Jana, Hellspur Thunderslinger","d":"A Hellspur who shot a sheriff on Thunder Junction.","c":["Shoot the Sheriff"]},{"n":"Jasi Ganin, master siphoner. \"The Ghost\"","d":"Jasi is one of the rare vedalken who sides with the renegades not only philosophically but through active rebellion.","c":["Ice Over"]},{"n":"Jehvani, Vahadar artificer","d":"Artificer competing in the Inventors' Fair.","c":["Larger Than Life"]},{"n":"Kara Vrist, resistance spymaster","d":"A Neurok spy from Mirrodin's Quicksilver Sea who served Melira's Mirran Resistance and became the only person to infiltrate Phyrexianized Lumengrid and survive uncompleated. Also depicted in the art of Arm with Aether.","c":["Bilious Skulldweller","Defensive Stance","Dismember","Dissipation Field","Encroaching Mycosynth","Lumengrid Gargoyle","Phyrexian Revoker","Skyscythe Engulfer","Slice in Twain"]},{"n":"Karasi, Mistrise provisioner","d":"A Temur trader who adopted a beast.","c":["Temur Tawnyback"]},{"n":"Karaz, outcast","d":"A vengeful outcast.","c":["Pestilent Haze"]},{"n":"Khestes the Adamant","d":"The closest ally of a former Champion of the Sun among the centaurs. He killed the giant Grinthax.","c":["Nessian Courser"]},{"n":"Kirada, Qarsi Overseer","d":"Custodian of Qarsi Palace. A native of the Sagu Jungle, she often travels with her trained baboons.","c":["Battle Mastery","Rite of the Serpent","Sibsig Icebreakers"]},{"n":"Kyliki of Havenwood","d":"A survivor of the Fall of the Sarpadian Empires, author of \"Havenwood Remembered\".","c":["Elven Fortress","Homarid Shaman"]},{"n":"Llanach, Captain of the Skyshroud Rangers","d":"A Skyshroud Elf who survived a Sliver attack at the time of the Time Spiral crisis.","c":["Might Sliver","Harmonic Sliver"]},{"n":"Lorb, frogfolk wizard","d":"A frogfolk wizard capable of weaving portals.","c":["Splash Portal"]},{"n":"Luphea of Setessa","d":"Author of Histories.","c":["Careless Celebrant","Infuriate","Nyx Herald"]},{"n":"Lysh, kithkin wickersmith","d":"A kithkin scarecrow-maker.","c":["Dread Tiller"]},{"n":"Merrik Aidar, Benalish Patrol","d":"A Benalish soldier who survived a Sliver attack.","c":["Darkheart Sliver","Lancer Sliver","Screeching Sliver","Sidewinder Sliver"]},{"n":"Mervin, Brazen Coalition Prospector","d":"A prospector for the Brazen Coalition.","c":["Synapse Necromage"]},{"n":"Minaldra, the Vizag Atum","d":"Most prominent member of the oracular cult known as the Vizag Atum, foretelling the End of the World. A tall, pale woman sitting in a perpetual trance.","c":["Forsaken Sanctuary","Scorch the Fields","Zombie Apocalypse"]},{"n":"Mister Lostspoons, Skulltown gossip","d":"An elder spirit inhabitant from Urborg.","c":["Feral Abomination"]},{"n":"Monihan, aerial surveyor","d":"An aerial surveyor who entered a sliver hive.","c":["Galerider Sliver"]},{"n":"Moran the Destroyer","d":"A giant on Lorwyn so powerful and menacing that only the greatest of treefolk, Broadbark and Odum, dared to challenge him. Their battle lasted for one hundred days until Moran was so exhausted he collapsed into namesleep.","c":["Indomitable Ancients"]},{"n":"Mwani, Mtenda Goatherd","d":"A famous Jamuraan goatherd whose name means \"Slayer of the Tree-Tall Mantis.\"","c":["Giant Mantis","Vaporous Djinn","Elven Cache","Feral Instinct","Firestorm Hellkite"]},{"n":"Naimah, Femeref Philosopher","d":"A Jamuraan philosopher. Their name is derived from the Arabic name Nailah, meaning successful.","c":["City of Solitude","Man-o'-War","Shimmering Efreet"]},{"n":"Nasath, Kishla fisher","d":"A Sultai fisher in the Gudul delta.","c":["Kishla Trawlers"]},{"n":"Neena, outland scout","d":"A scout. Possibly Dominarian.","c":["Taunting Sliver"]},{"n":"Nehra, inventor","d":"Developer of the Threshold Principle.","c":["Inventor's Apprentice","Trinisphere"]},{"n":"Nelli, Oltec didact","d":"An Oltec didact.","c":["Basking Capybara"]},{"n":"Nelo, Agency coroner","d":"A coroner working for the Ravnican Agency of Magicological Investigations.","c":["Macabre Restoration"]},{"n":"Neponem, vizier of Kefnet","d":"Vizier of Kefnet.","c":["Aerial Guide","Floodwaters"]},{"n":"Nikou, Joraga bard","d":"A Joraga Elf poet from the Tangled Vale in Bala Ged. Nikou has contributed over a hundred lines to the Chanter's Epics collection of bard-songs.","c":["Joraga Bard","Merfolk Seastalkers","Slaughter Cry","Stonework Puma"]},{"n":"Nitula, the Hunt Caller","d":"A Temur hunter. In the original timeline, the Hunt Caller of the Temur, who earned her title by fending off a pair of ogres singlehandedly.","c":["Summit Prowler","Scion of Glaciers","Summit Intimidator"]},{"n":"Noboru, Master Kitemaker","d":"A kitemaker who lives in Eigan Town.","c":["Araba Mothrider","Journeyer's Kite","Terashi's Grasp"]},{"n":"Nyoser, Gore-House ringleader","d":"Manager of the Gore House in Precinct Six.","c":["Skull Rend","Spawn of Rix Maadi"]},{"n":"Ol' Pangy","d":"A Robot Pangolin.","c":["Oreplate Pangolin"]},{"n":"Old Split-Tail","d":"A nezumi known for stealing a bundle of scrolls from the Minamo School four generations before the Kami War, which spawned the first generation of nezumi shamans.","c":["Nezumi Bone-Reader"]},{"n":"Ottavio d'Oro, Electoral Committee Speaker of Paliano","d":"Electoral Committee Speaker of Paliano.","c":["Illusion of Choice"]},{"n":"Pashadar Dirf, Goblin Flotilla Commander","d":"A goblin commander in Sarpadia, killed by merfolk.","c":["Vodalian Mage"]},{"n":"Paulin, trapper of Somberwald","d":"A former trapper. He was one of the few who were able to battle the Ashspawn, the transformed demons and devils of the Ashmouth.","c":["Festerhide Boar","Nettle Swine","Prey Upon","Shadowbeast Sighting"]},{"n":"Pav, Gremlin Watch","d":"Guard responsible for defending the Inventors' Fair from Gremlins.","c":["Terror of the Fairgrounds"]},{"n":"Pelener, chamberlain of Niv-Mizzet","d":"Niv-Mizzet's chamberlain, who relayed Madarrak the mission of discovering Erno Zslod and his focusing lens.","c":["Paralyzing Grasp"]},{"n":"Pytamun, Nef-tomb priest","d":"Former initiate of Nef crop, now a zombie priest.","c":["Grim Strider","Pursue Glory"]},{"n":"Quickwing, master flyer","d":"An aerial combat trainer.","c":["Dire Downdraft","Shrike Force"]},{"n":"Quyzl, chronarch prodigy","d":"An Izzet mage studying to be a chronarch.","c":["Ignorant Bliss","Stitch in Time"]},{"n":"Raf Gyel of the Quiver of Kessig","d":"Captain of the Quiver of Kessig, an order of cathars specializing in archery and long-range defense.","c":["Deranged Whelp","Erupting Dreadwolf","Smoldering Werewolf","Quilled Wolf"]},{"n":"Regent Maximum Taman IV","d":"Divine emperor of the Celestial Palatinate and head of Dynasty Taman.","c":["Brightspear Zealot","Honor","Radiant Strike"]},{"n":"Rhordon the Rageblood","d":"The Minotaur leader that battled Anax, and was killed by Keranos's steam elemental dragon shortly before the Great Revel.","c":["The Triumph of Anax"]},{"n":"Ritika, artificer","d":"Famed member of the Countless Gears inventor society, specializing in servo design.","c":["Servo Exhibition"]},{"n":"Saint Raban","d":"Founder of Avabruck's central cathedral, the Temple of Saint Raban. A legendary investigator and slayer of werewolves.","c":["Magnifying Glass","Ray of Revelation"]},{"n":"Samila, Murasa Expeditionary House","d":"A famed Murasan expedition leader. She has traveled with Elenar for years.","c":["Canopy Baloth","Daggerback Basilisk","Fissure Vent"]},{"n":"Sarnvax, Gitaxian sective","d":"Overseer of the sective of stitchers, splicers, and excisors who work in the creation of Uulbrek's horrors and compleated Mirrans.","c":["Mental Misstep","Minor Misstep","Reject Imperfection"]},{"n":"Shella, Knight of Zhalfir","d":"A Zhalfirin Askari knight who participated in the counter-invasion of New Phyrexia. Shella decapitated Vorinclex, saving Teferi Akosa's life.","c":["Inspired Charge"]},{"n":"Siara, the Dragon's Mouth","d":"A female human and chief among Silumgar's dragonspeakers.","c":["Damnable Pact","Gravepurge","Negate"]},{"n":"Sister Betje","d":"Author of Miracles of the Saints during the Dark Age. A Miracle Worker of the Church of Tal. Killed by Barl during the Battle of the Conclave.","c":["Malach of the Dawn","Miracle Worker"]},{"n":"Sitrik, birth priest","d":"One of the priests tending the vats of the Fourth Sphere and guiding the Phyrexian newts.","c":["Exhume","No Rest for the Wicked"]},{"n":"Slayer Kastinne","d":"A young and insane woman from Shadowgrange who considered herself a wandering monk. Demons killed her children and imprisoned their souls.","c":["Silverstrike","Soulcage Fiend"]},{"n":"Sphyr, Keelhauler lookout","d":"A Keelhauler lookout in the second Ghirapur Grand Prix.","c":["Locust Spray"]},{"n":"Stumphobbler Thuj, Orcish captain","d":"An orcish captain.","c":["Orcish Cannonade"]},{"n":"Suja Pavani, Aetherological Society and League of Aeronauts","d":"A participant in the Inventors' Fair, inventor of the Avishkari Cloudstone Curio.","c":["Cloudstone Curio"]},{"n":"Taklai, Mardu ragesinger","d":"In the current timeline, a Kolaghan warrior who became a Mardu convoy member.","c":["Act of Treason","Rugged Highlands","Impact Tremors"]},{"n":"Tarvik Relicsmasher","d":"A giant on Shadowmoor who awoke from namesleep with the belief that trinkets and machines caused all the world's problems.","c":["Smash to Smithereens"]},{"n":"Thxmir, Machine Legion scout","d":"A Phyrexian scout who invaded Kaladesh during the New Phyrexian Invasion.","c":["Fairgrounds Trumpeter"]},{"n":"Thyrogog of the Ashlands","d":"A minotaur warlord and progenitor of the Felhide Minotaurs. The tale of his defeat and the loss of his great axe Goremaster is recounted in The Theriad.","c":["Felhide Minotaur"]},{"n":"Tocatztli, the seven-legged","d":"A seven-legged humanoid spider that is said to have created the night sky.","c":["Compost"]},{"n":"Toothlicker Harj, Orcish Captain","d":"An orc captain during the Ice Age.","c":["Orcish Cannoneers","Orcish Farmer"]},{"n":"Toxayac, Sun Empire Historian","d":"Sun Empire historian. Toxayac is a Nahuatl word meaning \"face.\"","c":["Thrashing Brontodon"]},{"n":"Turk Two Coins, Ruthless Knave","d":"Turk lives for plunder and glory as one of the Fathom Fleet's lead boarders, crushing resistance on captured ships by force or fear.","c":["Ruthless Knave"]},{"n":"Tyron, Slickshot Duelist","d":"A Slickshot on Thunder Junction.","c":["Trick Shot"]},{"n":"Tywanna, Shaper Guildmage","d":"A Zhalfirin woman and Shaper Guildmage.","c":["Spectral Guardian"]},{"n":"Ulix, Eumidian terrademolitionist","d":"A Eumidian planet demolitionist.","c":["Planetary Annihilation"]},{"n":"Underling Ethu","d":"A Phyrexian underling who gave a report which signaled the end of the Mirran-Phyrexian War.","c":["War Report"]},{"n":"Uruna, Mardu lieutenant","d":"A Mardu warrior.","c":["Hardened Tactician"]},{"n":"Uulbrek, Gitaxian Sective","d":"Manages xenomorphology and experimentation in the creation of horrors. Employs the Gitaxian Standard of Purity to measure compleation.","c":["Watchful Blisterzoa"]},{"n":"Velisha, Shaper of Highbranch","d":"Velisha is a shaper who weaves nature magic and guides her forest tribe of Highbranch.","c":["Merfolk Branchwalker"]},{"n":"Vessifrus, flamekin demagogue","d":"An upstart looking to inspire rebellion among the flamekin. Led his army in an uprising against the tyranny of the beauty-obsessed elves of Gilt-Leaf Wood, who responded by severing his ties to the plane's mana.","c":["Consuming Bonfire","Flamekin Bladewhirl","Lace with Moonglove","Shared Animosity"]},{"n":"Viceroy Elia Sotonores","d":"Viceroy of Fort Adanto. Since her brother Lucaz Sotonores was killed by Dennan Bentblade, she has a hatred for the Brazen Coalition.","c":["Vicious Conquistador"]},{"n":"Viprikti, thopterist","d":"One of the renegade artificers that joined Pia Nalaar in a display of the renegade symbol before the Inventors' Fair.","c":["Foundry Screecher"]},{"n":"Xathi the Infallible","d":"A female human dragonslayer employed to kill Silumgar's rivals. The dragonlord also employs a host of ministers to watch her, fearing potential betrayal.","c":["Coat with Venom","Death Wind"]},{"n":"Xorin, Architect of Will","d":"An Esper human archmage of the wizard's sect known as the Architects of Will.","c":["Gather Specimens"]},{"n":"Yeyetzi, Sun Empire sergeant","d":"A Sun Empire sergeant who reached the Core.","c":["Stalwart Speartail"]},{"n":"Yon Basrel, Oran-Rief survivalist","d":"A human from the forest of Oran-Rief. No one has seen more of Zendikar's woodland than Yon Basrel. His knowledge of the pressure points of every creature on Zendikar is unparalleled.","c":["Boulder Salvo","Crash of Rhino Beetles","Demolish","Grazing Gladehart"]},{"n":"Zhiada, Dirgur protector","d":"The female human head warrior at Dirgur Sanctuary.","c":["Strongarm Monk"]},{"n":"Zunak, Selesnya strategist","d":"A human teacher at the Kasarna Training Grounds, formerly an Azorius strategist.","c":["Eyes in the Skies"]}];
 
   // Confirmed DFC back-face -> canonical front-face mapping
   const DFC_BACK_MAP = {
@@ -1325,7 +1350,7 @@
     "Living Breakthrough": { front: "Inventive Iteration", face: 1 }
   };
 
-  // Explicit printing set hints for faster first-hit reprint resolution
+  // Explicit printing set hints for instant first-hit reprint accuracy
   const SLIDE_SET_HINTS = {
     "Gyvan, thopter pilot::Vindicate": "brc",
     "Hadaken, alchemist of Nephalia::Thunderbolt": "avr",
@@ -1335,22 +1360,55 @@
     "Suja Pavani, Aetherological Society and League of Aeronauts::Cloudstone Curio": "mps",
     "Angus, survivor scout::Sol Ring": "dsc",
     "Argyle, Agency junior detective::Magnifying Glass": "mkm",
-    "Saint Raban::Magnifying Glass": "soi"
+    "Saint Raban::Magnifying Glass": "soi",
+    "Kara Vrist, resistance spymaster::Dismember": "spg",
+    "Kara Vrist, resistance spymaster::Slice in Twain": "som",
+    "Kara Vrist, resistance spymaster::Phyrexian Revoker": "mbs",
+    "Kara Vrist, resistance spymaster::Dissipation Field": "som",
+    "Kara Vrist, resistance spymaster::Lumengrid Gargoyle": "som",
+    "Kara Vrist, resistance spymaster::Defensive Stance": "nph"
   };
 
   const CACHE_KEY_CARDS = "ul_v4_cards";
   const CACHE_KEY_SLIDES = "ul_v4_slides";
   const SESSION_KEY_POS = "ul_v4_session_pos";
+  const THEME_KEY = "ul_theme";
 
-  // Mana-color ambient glow palette
-  const MANA_THEMES = {
-    W: { glow: "rgba(244, 232, 192, 0.18)", ring: "rgba(244, 232, 192, 0.34)" },
-    U: { glow: "rgba(44, 130, 228, 0.23)",  ring: "rgba(74, 156, 244, 0.36)" },
-    B: { glow: "rgba(138, 74, 192, 0.22)",  ring: "rgba(164, 108, 214, 0.34)" },
-    R: { glow: "rgba(222, 68, 48, 0.23)",   ring: "rgba(232, 98, 72, 0.36)" },
-    G: { glow: "rgba(44, 168, 98, 0.21)",   ring: "rgba(68, 192, 120, 0.34)" },
-    M: { glow: "rgba(218, 174, 72, 0.23)",  ring: "rgba(234, 194, 102, 0.40)" },
-    C: { glow: "rgba(154, 172, 196, 0.16)", ring: "rgba(176, 192, 212, 0.28)" }
+  // Canonical WUBRG hairline palettes (calibrated for high elegance in Light & Dark)
+  const WUBRG_ORDER = ["W", "U", "B", "R", "G"];
+  const MANA_HEX = {
+    light: {
+      W: "#d6b974",
+      U: "#1e6ec7",
+      B: "#5a3d7a",
+      R: "#c83c28",
+      G: "#1f7d49"
+    },
+    dark: {
+      W: "#efe1b4",
+      U: "#3d95f0",
+      B: "#8f62be",
+      R: "#e5563c",
+      G: "#38ad69"
+    }
+  };
+  const MANA_MONO_GRAD = {
+    light: {
+      W: "linear-gradient(90deg, #b89852 0%, #e5cd8d 50%, #b89852 100%)",
+      U: "linear-gradient(90deg, #164f94 0%, #3a8ae0 50%, #164f94 100%)",
+      B: "linear-gradient(90deg, #352447 0%, #734f9b 50%, #352447 100%)",
+      R: "linear-gradient(90deg, #962617 0%, #dc5139 50%, #962617 100%)",
+      G: "linear-gradient(90deg, #175c35 0%, #389b61 50%, #175c35 100%)",
+      C: "linear-gradient(90deg, #8b6a2c 0%, #cda14c 50%, #8b6a2c 100%)"
+    },
+    dark: {
+      W: "linear-gradient(90deg, #a89668 0%, #f5e9c4 50%, #a89668 100%)",
+      U: "linear-gradient(90deg, #1d5ba3 0%, #58a9ff 50%, #1d5ba3 100%)",
+      B: "linear-gradient(90deg, #4b3169 0%, #9c71cc 50%, #4b3169 100%)",
+      R: "linear-gradient(90deg, #a82d1d 0%, #f2684d 50%, #a82d1d 100%)",
+      G: "linear-gradient(90deg, #1c6e40 0%, #4ac47c 50%, #1c6e40 100%)",
+      C: "linear-gradient(90deg, #7c6230 0%, #e5c377 50%, #7c6230 100%)"
+    }
   };
 
   // Build flat slides array & helper lookups
@@ -1417,7 +1475,8 @@
       "Regent Maximum Taman IV": ["taman"],
       "Emperor Kavarus III": ["kavarus"],
       "Turk Two Coins, Ruthless Knave": ["turk"],
-      "First Rock Zaz": ["zaz"]
+      "First Rock Zaz": ["zaz"],
+      "Kara Vrist, resistance spymaster": ["vrist", "kara"]
     };
     if (overrides[charName]) return overrides[charName];
 
@@ -1473,25 +1532,6 @@
     };
   }
 
-  function applyManaAura(card, faceIdx) {
-    const root = document.documentElement;
-    let colors = [];
-    if (card) {
-      const face = card.faces[faceIdx] || card.faces[0];
-      if (face && Array.isArray(face.colors) && face.colors.length) {
-        colors = face.colors;
-      } else if (Array.isArray(card.ci) && card.ci.length) {
-        colors = card.ci;
-      }
-    }
-    let key = "C";
-    if (colors.length > 1) key = "M";
-    else if (colors.length === 1 && MANA_THEMES[colors[0]]) key = colors[0];
-    const theme = MANA_THEMES[key] || MANA_THEMES.C;
-    root.style.setProperty("--mana-glow", theme.glow);
-    root.style.setProperty("--mana-ring", theme.ring);
-  }
-
   // Persistent caches
   let cardCache = {};
   let slideCache = {};
@@ -1532,7 +1572,27 @@
   let inFlightSlides = new Set();
   let reprintQueue = [];
   let reprintWorkerRunning = false;
-  let preloadedUrls = new Set();
+  let renderToken = 0;
+  let skelTimer = null;
+
+  // Keep decoded Image objects pinned in memory (LRU capped at 60) for zero-blink swaps
+  const imgPool = new Map();
+  const decodedUrls = new Set();
+
+  function preloadImage(url) {
+    if (!url || imgPool.has(url)) return;
+    const img = new Image();
+    img.decoding = "async";
+    img.onload = () => {
+      decodedUrls.add(url);
+    };
+    img.src = url;
+    imgPool.set(url, img);
+    if (imgPool.size > 60) {
+      const oldestKey = imgPool.keys().next().value;
+      imgPool.delete(oldestKey);
+    }
+  }
 
   function pickRandomCharacterSlide(excludeCharIdx = -1) {
     if (CHARACTERS.length <= 1) return 0;
@@ -1543,7 +1603,6 @@
     return CHAR_FIRST_SLIDE[ci];
   }
 
-  // Position priority: 1) direct #card / #slide link, 2) same-tab refresh via sessionStorage, 3) fresh random character
   function initPosition() {
     const hash = window.location.hash.replace(/^#/, "");
     if (hash) {
@@ -1571,7 +1630,7 @@
 
   // DOM refs
   const stageEl = document.getElementById("stage");
-  const cardTrackEl = document.getElementById("cardTrack");
+  const hairlineEl = document.getElementById("identityHairline");
   const cardImgEl = document.getElementById("cardImg");
   const cardSkeletonEl = document.getElementById("cardSkeleton");
   const skelNameEl = document.getElementById("skelName");
@@ -1604,6 +1663,10 @@
   const azBarEl = document.getElementById("azBar");
   const indexListEl = document.getElementById("indexList");
 
+  const themeLightBtn = document.getElementById("themeLightBtn");
+  const themeDarkBtn = document.getElementById("themeDarkBtn");
+  const metaThemeColor = document.getElementById("metaThemeColor");
+
   const cacheBarFill = document.getElementById("cacheBarFill");
   const cacheStatusText = document.getElementById("cacheStatusText");
   const reprintStatusText = document.getElementById("reprintStatusText");
@@ -1615,9 +1678,70 @@
   const clearCacheBtn = document.getElementById("clearCacheBtn");
   const toastEl = document.getElementById("toast");
 
-  // Dynamic labels (never hardcoded counts)
   indexSummaryEl.textContent = CHARACTERS.length + " characters · " + SLIDES.length + " cards";
   tableModalTitle.textContent = "All " + CHARACTERS.length + " Unprinted Legends";
+
+  // ── Theme Management (Default: Light Parchment) ──────────────────
+  function getTheme() {
+    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+
+  function applyTheme(theme, persist = true) {
+    const t = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+    if (metaThemeColor) {
+      metaThemeColor.setAttribute("content", t === "dark" ? "#0b0a0e" : "#f5efe3");
+    }
+    themeLightBtn.classList.toggle("active", t === "light");
+    themeDarkBtn.classList.toggle("active", t === "dark");
+    if (persist) {
+      try { localStorage.setItem(THEME_KEY, t); } catch (_) {}
+    }
+    // Refresh hairline palette for the active theme
+    const slide = SLIDES[currentIdx];
+    updateHairline(getSlideCardData(slide), activeFace);
+  }
+
+  themeLightBtn.addEventListener("click", () => applyTheme("light", true));
+  themeDarkBtn.addEventListener("click", () => applyTheme("dark", true));
+
+  // ── WUBRG Color-Identity Hairline Updater ────────────────────────
+  function updateHairline(card, faceIdx) {
+    const mode = getTheme();
+    let rawColors = [];
+    if (card) {
+      const face = card.faces[faceIdx] || card.faces[0];
+      if (face && Array.isArray(face.colors) && face.colors.length) {
+        rawColors = face.colors;
+      } else if (Array.isArray(card.ci) && card.ci.length) {
+        rawColors = card.ci;
+      }
+    }
+    const ordered = WUBRG_ORDER.filter(c => rawColors.includes(c));
+
+    if (ordered.length === 0) {
+      hairlineEl.style.background = MANA_MONO_GRAD[mode].C;
+      return;
+    }
+    if (ordered.length === 1) {
+      hairlineEl.style.background = MANA_MONO_GRAD[mode][ordered[0]] || MANA_MONO_GRAD[mode].C;
+      return;
+    }
+
+    // Crisp multi-color gradient in WUBRG order with clean color presence per segment
+    const hexMap = MANA_HEX[mode];
+    const n = ordered.length;
+    const stops = [];
+    ordered.forEach((c, i) => {
+      const col = hexMap[c];
+      const segStart = Math.round((i / n) * 100);
+      const segEnd = Math.round(((i + 1) / n) * 100);
+      const pad = Math.min(8, Math.round(100 / (n * 4)));
+      stops.push(col + " " + (i === 0 ? 0 : segStart + pad) + "%");
+      stops.push(col + " " + (i === n - 1 ? 100 : segEnd - pad) + "%");
+    });
+    hairlineEl.style.background = "linear-gradient(90deg, " + stops.join(", ") + ")";
+  }
 
   let toastTimer = null;
   function showToast(msg) {
@@ -1664,12 +1788,68 @@
     return safe;
   }
 
-  function preloadImage(url) {
-    if (!url || preloadedUrls.has(url)) return;
-    preloadedUrls.add(url);
-    const img = new Image();
-    img.decoding = "async";
-    img.src = url;
+  function swapCardImage(url, altText, fallbackName) {
+    const myToken = ++renderToken;
+    clearTimeout(skelTimer);
+
+    if (!url) {
+      skelNameEl.textContent = fallbackName;
+      cardSkeletonEl.classList.add("visible");
+      return;
+    }
+
+    if (cardImgEl.getAttribute("data-src") === url && cardImgEl.complete && cardImgEl.naturalWidth > 0) {
+      cardSkeletonEl.classList.remove("visible");
+      return;
+    }
+
+    // Fast path: already decoded in memory -> instant 1-frame swap, zero skeleton blink
+    const pooled = imgPool.get(url);
+    const isHot = decodedUrls.has(url) || (pooled && pooled.complete && pooled.naturalWidth > 0);
+    if (isHot) {
+      decodedUrls.add(url);
+      cardSkeletonEl.classList.remove("visible");
+      cardImgEl.setAttribute("data-src", url);
+      cardImgEl.alt = altText;
+      cardImgEl.src = url;
+      return;
+    }
+
+    // Uncached image: delay skeleton by 140ms so fast responses never flicker
+    skelNameEl.textContent = fallbackName;
+    skelTimer = setTimeout(() => {
+      if (renderToken === myToken) {
+        cardSkeletonEl.classList.add("visible");
+      }
+    }, 140);
+
+    const loader = pooled || new Image();
+    loader.decoding = "async";
+    const commit = () => {
+      decodedUrls.add(url);
+      if (renderToken !== myToken) return;
+      clearTimeout(skelTimer);
+      cardImgEl.setAttribute("data-src", url);
+      cardImgEl.alt = altText;
+      cardImgEl.src = url;
+      cardSkeletonEl.classList.remove("visible");
+    };
+    if (loader.complete && loader.naturalWidth > 0) {
+      commit();
+    } else {
+      loader.onload = commit;
+      loader.onerror = () => {
+        if (renderToken === myToken) {
+          clearTimeout(skelTimer);
+          skelNameEl.textContent = fallbackName;
+          cardSkeletonEl.classList.add("visible");
+        }
+      };
+      if (!pooled) {
+        loader.src = url;
+        imgPool.set(url, loader);
+      }
+    }
   }
 
   function renderCurrentSlide(resetFace = true) {
@@ -1680,7 +1860,7 @@
       activeFace = pickDisplayFace(card, slide);
     }
 
-    applyManaAura(card, activeFace);
+    updateHairline(card, activeFace);
 
     charNameEl.textContent = slide.charName;
     charDescEl.textContent = slide.charDesc;
@@ -1712,19 +1892,7 @@
       const hasMultipleFaces = card.faces.length > 1;
       flipBtn.classList.toggle("visible", hasMultipleFaces);
 
-      if (face.img) {
-        if (cardImgEl.getAttribute("data-src") !== face.img) {
-          cardImgEl.classList.remove("loaded");
-          cardSkeletonEl.classList.remove("hidden");
-          skelNameEl.textContent = slide.cardName;
-          cardImgEl.setAttribute("data-src", face.img);
-          cardImgEl.alt = face.name + " (" + slide.charName + ")";
-          cardImgEl.src = face.img;
-        } else if (cardImgEl.complete && cardImgEl.naturalWidth > 0) {
-          cardImgEl.classList.add("loaded");
-          cardSkeletonEl.classList.add("hidden");
-        }
-      }
+      swapCardImage(face.img, (face.name || slide.cardName) + " (" + slide.charName + ")", slide.cardName);
 
       const scState = slideCache[slide.slideKey];
       const resolving = inFlightSlides.has(slide.slideKey);
@@ -1755,11 +1923,7 @@
       }
     } else {
       flipBtn.classList.remove("visible");
-      cardImgEl.classList.remove("loaded");
-      cardImgEl.removeAttribute("data-src");
-      cardImgEl.removeAttribute("src");
-      cardSkeletonEl.classList.remove("hidden");
-      skelNameEl.textContent = slide.cardName;
+      swapCardImage("", slide.cardName, slide.cardName);
       cardMetaEl.innerHTML = "<strong>" + escapeHtml(slide.cardName) + "</strong> &middot; Loading…";
       scryfallLinkEl.href = "https://scryfall.com/search?q=!" + encodeURIComponent('"' + slide.canonical + '"');
       flavorBoxEl.innerHTML = "<span style='color:var(--text-dim);font-style:normal;'>Loading flavor text…</span>";
@@ -1770,16 +1934,6 @@
 
     prefetchNeighbors(currentIdx);
   }
-
-  cardImgEl.addEventListener("load", () => {
-    cardImgEl.classList.add("loaded");
-    cardSkeletonEl.classList.add("hidden");
-  });
-
-  cardImgEl.addEventListener("error", () => {
-    skelNameEl.textContent = SLIDES[currentIdx].cardName;
-    cardSkeletonEl.classList.remove("hidden");
-  });
 
   // ── Scryfall Fetch & Polite Rate-Limited Engine ──────────────────
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -1916,7 +2070,7 @@
   }
 
   function prefetchNeighbors(idx) {
-    const offsets = [1, -1, 2, -2, 3];
+    const offsets = [1, -1, 2, -2, 3, -3];
     offsets.forEach(off => {
       const ni = (idx + off + SLIDES.length) % SLIDES.length;
       const s = SLIDES[ni];
@@ -1977,33 +2131,24 @@
     }
   }
 
-  // ── Navigation ───────────────────────────────────────────────────
-  function goToSlide(idx, direction = 0) {
+  // ── Instant Static Navigation (Zero card movement) ───────────────
+  function goToSlide(idx) {
     currentIdx = ((idx % SLIDES.length) + SLIDES.length) % SLIDES.length;
-    if (direction !== 0) {
-      cardTrackEl.style.transition = "none";
-      cardTrackEl.style.transform = "translateX(" + (direction > 0 ? 22 : -22) + "px)";
-      requestAnimationFrame(() => {
-        cardTrackEl.style.transition = "transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)";
-        cardTrackEl.style.transform = "translateX(0)";
-      });
-    }
     renderCurrentSlide(true);
   }
 
   function jumpRandom() {
-    const nextIdx = pickRandomCharacterSlide(SLIDES[currentIdx].ci);
-    goToSlide(nextIdx, 1);
+    goToSlide(pickRandomCharacterSlide(SLIDES[currentIdx].ci));
   }
 
   function flashEdge(side) {
     const el = side === "left" ? edgeLeftEl : edgeRightEl;
     el.classList.add("active");
-    setTimeout(() => el.classList.remove("active"), 180);
+    setTimeout(() => el.classList.remove("active"), 160);
   }
 
-  prevBtn.addEventListener("click", () => goToSlide(currentIdx - 1, -1));
-  nextBtn.addEventListener("click", () => goToSlide(currentIdx + 1, 1));
+  prevBtn.addEventListener("click", () => goToSlide(currentIdx - 1));
+  nextBtn.addEventListener("click", () => goToSlide(currentIdx + 1));
   randomBtn.addEventListener("click", jumpRandom);
 
   flipBtn.addEventListener("click", e => {
@@ -2024,15 +2169,14 @@
     const btn = e.target.closest(".dot-btn");
     if (!btn) return;
     const target = parseInt(btn.getAttribute("data-jump"), 10);
-    if (!Number.isNaN(target)) goToSlide(target, target > currentIdx ? 1 : -1);
+    if (!Number.isNaN(target)) goToSlide(target);
   });
 
-  // ── Unified Touch Swipe + 15% Left / 15% Right Tap Navigation ────
+  // ── Static Swipe Detection + 15% Left / 15% Right Tap Zones ──────
   let ptrActive = false;
   let ptrStartX = 0;
   let ptrStartY = 0;
   let ptrStartTime = 0;
-  let ptrSwiping = false;
   let ptrBlocked = false;
 
   stageEl.addEventListener("pointerdown", e => {
@@ -2043,31 +2187,12 @@
     }
     ptrBlocked = false;
     ptrActive = true;
-    ptrSwiping = false;
     ptrStartX = e.clientX;
     ptrStartY = e.clientY;
     ptrStartTime = Date.now();
-    cardTrackEl.style.transition = "none";
   });
 
-  stageEl.addEventListener("pointermove", e => {
-    if (!ptrActive || ptrBlocked) return;
-    const dx = e.clientX - ptrStartX;
-    const dy = e.clientY - ptrStartY;
-    if (!ptrSwiping) {
-      if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-        ptrSwiping = true;
-      } else if (Math.abs(dy) > 16) {
-        ptrActive = false;
-        return;
-      }
-    }
-    if (ptrSwiping) {
-      cardTrackEl.style.transform = "translateX(" + (dx * 0.42) + "px)";
-    }
-  });
-
-  function handlePointerEnd(e) {
+  stageEl.addEventListener("pointerup", e => {
     if (!ptrActive || ptrBlocked) {
       ptrActive = false;
       ptrBlocked = false;
@@ -2076,40 +2201,32 @@
     const dx = e.clientX - ptrStartX;
     const dy = e.clientY - ptrStartY;
     const elapsed = Date.now() - ptrStartTime;
-
     ptrActive = false;
-    cardTrackEl.style.transition = "transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)";
-    cardTrackEl.style.transform = "translateX(0)";
 
-    if (ptrSwiping) {
-      ptrSwiping = false;
-      if (dx < -48) {
-        goToSlide(currentIdx + 1, 1);
-      } else if (dx > 48) {
-        goToSlide(currentIdx - 1, -1);
-      }
+    // Horizontal swipe (card remains completely static during gesture)
+    if (Math.abs(dx) >= 44 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      if (dx < 0) goToSlide(currentIdx + 1);
+      else goToSlide(currentIdx - 1);
       return;
     }
 
-    if (elapsed < 340 && Math.abs(dx) < 10 && Math.abs(dy) < 10) {
+    // Quick clean tap: outer 15% left / 15% right edge zones
+    if (elapsed < 340 && Math.abs(dx) < 12 && Math.abs(dy) < 12) {
       const rect = stageEl.getBoundingClientRect();
       const relX = (e.clientX - rect.left) / rect.width;
       if (relX <= 0.15) {
         flashEdge("left");
-        goToSlide(currentIdx - 1, -1);
+        goToSlide(currentIdx - 1);
       } else if (relX >= 0.85) {
         flashEdge("right");
-        goToSlide(currentIdx + 1, 1);
+        goToSlide(currentIdx + 1);
       }
     }
-  }
+  });
 
-  stageEl.addEventListener("pointerup", handlePointerEnd);
   stageEl.addEventListener("pointercancel", () => {
     ptrActive = false;
-    ptrSwiping = false;
-    cardTrackEl.style.transition = "transform 0.2s ease";
-    cardTrackEl.style.transform = "translateX(0)";
+    ptrBlocked = false;
   });
 
   // Keyboard shortcuts
@@ -2124,9 +2241,9 @@
       return;
     }
     if (e.key === "ArrowRight" || e.key === "j" || e.key === "J") {
-      goToSlide(currentIdx + 1, 1);
+      goToSlide(currentIdx + 1);
     } else if (e.key === "ArrowLeft" || e.key === "k" || e.key === "K") {
-      goToSlide(currentIdx - 1, -1);
+      goToSlide(currentIdx - 1);
     } else if (e.key === "r" || e.key === "R") {
       jumpRandom();
     } else if (e.key === "f" || e.key === "F") {
@@ -2280,7 +2397,7 @@
     const idx = parseInt(targetEl.getAttribute("data-slide"), 10);
     if (!Number.isNaN(idx)) {
       closeAllDrawers();
-      goToSlide(idx, 0);
+      goToSlide(idx);
     }
   });
 
@@ -2348,7 +2465,7 @@
     const idx = parseInt(chip.getAttribute("data-slide"), 10);
     if (!Number.isNaN(idx)) {
       closeAllDrawers();
-      goToSlide(idx, 0);
+      goToSlide(idx);
     }
   });
 
@@ -2361,6 +2478,8 @@
     slideCache = {};
     inFlightSlides.clear();
     reprintQueue = [];
+    imgPool.clear();
+    decodedUrls.clear();
     updateCacheStats();
     showToast("Cache cleared — refreshing from Scryfall");
     renderCurrentSlide(true);
@@ -2368,6 +2487,7 @@
   });
 
   // Boot
+  applyTheme(getTheme(), false);
   buildAzBar();
   buildChunkedScryfallUrls();
   updateCacheStats();

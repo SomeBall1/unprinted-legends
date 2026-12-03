@@ -4,33 +4,36 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>Unprinted Legends — MTG Flavor-Text Characters</title>
-<meta name="description" content="MTG legends that exist only in flavor text.">
+<meta name="description" content="MTG legends that exist only in flavor text. Browse 200+ named Magic: The Gathering characters without a legendary card.">
 <meta property="og:title" content="Unprinted Legends">
-<meta property="og:description" content="MTG legends that exist only in flavor text. Browse 217 named characters across 360 Magic cards.">
+<meta property="og:description" content="MTG legends that exist only in flavor text. Browse 200+ named Magic: The Gathering characters without a legendary card.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#0b0d12">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d12'/%3E%3Cpath d='M32 10 L46 32 L32 54 L18 32 Z' fill='none' stroke='%23d8b566' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23d8b566'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0a090d">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a090d'/%3E%3Cpath d='M32 8 L48 32 L32 56 L16 32 Z' fill='none' stroke='%23dfb563' stroke-width='3.5'/%3E%3Cpath d='M32 20 L40 32 L32 44 L24 32 Z' fill='%23dfb563'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0b0d12;
-    --bg-elev: #121620;
-    --bg-card: #171c28;
-    --bg-hover: #1e2535;
-    --border: rgba(216, 181, 102, 0.16);
-    --border-soft: rgba(255, 255, 255, 0.08);
-    --gold: #d8b566;
-    --gold-bright: #efd085;
-    --gold-dim: #9b7e3c;
-    --text: #ece8df;
-    --text-muted: #9da4b4;
-    --text-dim: #6f7788;
-    --shadow: 0 18px 42px rgba(0, 0, 0, 0.62);
-    --radius: 14px;
+    --bg: #0a090d;
+    --bg-elev: #131118;
+    --bg-card: #1a1721;
+    --bg-hover: #231f2d;
+    --border: rgba(218, 178, 98, 0.22);
+    --border-soft: rgba(235, 222, 196, 0.09);
+    --gold: #d6ad5c;
+    --gold-bright: #f5d896;
+    --gold-dim: #8c6a2b;
+    --parchment: #efe7d6;
+    --text: #eee7da;
+    --text-muted: #b0a79a;
+    --text-dim: #7b7369;
+    --mana-glow: rgba(214, 173, 92, 0.16);
+    --mana-ring: rgba(214, 173, 92, 0.26);
+    --shadow: 0 20px 48px rgba(0, 0, 0, 0.72);
     --font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-lore: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+    --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
 
   * {
@@ -46,7 +49,7 @@
     width: 100%;
     background: var(--bg);
     color: var(--text);
-    font-family: var(--font-sans);
+    font-family: var(--font-ui);
     overflow: hidden;
     overscroll-behavior: none;
     user-select: none;
@@ -59,13 +62,26 @@
     height: 100%;
     height: 100dvh;
     width: 100%;
-    max-width: 760px;
+    max-width: 780px;
     margin: 0 auto;
     position: relative;
-    background: radial-gradient(circle at 50% 24%, rgba(216, 181, 102, 0.06), transparent 62%), var(--bg);
+    background: var(--bg);
+    isolation: isolate;
   }
 
-  /* ── Top Bar + Steady Metallic Golden Hairline ──────────────────── */
+  /* Dynamic mana-colored ambient halo behind the card stage */
+  .mana-aura {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 74% 52% at 50% 34%, var(--mana-glow) 0%, transparent 72%),
+      radial-gradient(circle at 50% 100%, rgba(214, 173, 92, 0.05), transparent 55%);
+    transition: background 0.55s ease;
+  }
+
+  /* ── Top Bar + Engraved Metallic Gold Hairline ──────────────────── */
   .topbar {
     flex: 0 0 auto;
     display: flex;
@@ -73,37 +89,41 @@
     justify-content: space-between;
     gap: 10px;
     padding: max(8px, env(safe-area-inset-top)) 14px 8px 16px;
-    min-height: 48px;
-    background: rgba(11, 13, 18, 0.92);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    min-height: 50px;
+    background: rgba(10, 9, 13, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     z-index: 20;
   }
 
   .brand {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 10px;
     min-width: 0;
     cursor: pointer;
   }
 
   .brand-gem {
-    width: 10px;
-    height: 10px;
+    width: 11px;
+    height: 11px;
     flex: 0 0 auto;
-    background: linear-gradient(135deg, var(--gold-bright), var(--gold-dim));
+    background: linear-gradient(135deg, #fbe8b0 0%, #d6ad5c 52%, #805d20 100%);
     transform: rotate(45deg);
-    box-shadow: 0 0 10px rgba(216, 181, 102, 0.45);
+    box-shadow: 0 0 12px rgba(214, 173, 92, 0.5), inset 0 0 0 1px rgba(255, 250, 232, 0.45);
   }
 
   .brand-title {
     margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(0.98rem, 3.8vw, 1.16rem);
+    font-size: clamp(1rem, 4vw, 1.22rem);
     font-weight: 700;
-    letter-spacing: 0.06em;
-    color: var(--gold-bright);
+    letter-spacing: 0.065em;
+    background: linear-gradient(180deg, #fbf0cd 0%, #e5be6d 56%, #b58735 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 1px 6px rgba(214, 173, 92, 0.22));
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -121,20 +141,24 @@
     height: 36px;
     border-radius: 10px;
     border: 1px solid var(--border-soft);
-    background: rgba(255, 255, 255, 0.03);
-    color: var(--text);
+    background: rgba(239, 231, 214, 0.03);
+    color: var(--parchment);
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
     padding: 0;
   }
 
   .icon-btn:hover, .icon-btn:active {
-    background: rgba(216, 181, 102, 0.12);
-    border-color: rgba(216, 181, 102, 0.38);
+    background: rgba(214, 173, 92, 0.14);
+    border-color: rgba(214, 173, 92, 0.42);
     color: var(--gold-bright);
+  }
+
+  .icon-btn:active {
+    transform: scale(0.94);
   }
 
   .icon-btn svg {
@@ -142,7 +166,7 @@
     height: 18px;
     stroke: currentColor;
     fill: none;
-    stroke-width: 1.9;
+    stroke-width: 1.85;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
@@ -153,13 +177,13 @@
     width: 100%;
     background: linear-gradient(
       90deg,
-      rgba(155, 126, 60, 0.42) 0%,
-      rgba(216, 181, 102, 0.88) 25%,
-      #f5dd9d 50%,
-      rgba(216, 181, 102, 0.88) 75%,
-      rgba(155, 126, 60, 0.42) 100%
+      rgba(140, 106, 43, 0.32) 0%,
+      rgba(214, 173, 92, 0.85) 22%,
+      #fae7b0 50%,
+      rgba(214, 173, 92, 0.85) 78%,
+      rgba(140, 106, 43, 0.32) 100%
     );
-    box-shadow: 0 1px 8px rgba(216, 181, 102, 0.25);
+    box-shadow: 0 1px 10px rgba(214, 173, 92, 0.28);
     z-index: 20;
   }
 
@@ -171,9 +195,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 12px 16px 8px;
+    padding: 12px 18px 8px;
     overflow: hidden;
     touch-action: pan-y;
+    z-index: 5;
   }
 
   .card-track {
@@ -194,8 +219,12 @@
     max-width: 100%;
     border-radius: 4.75% / 3.5%;
     overflow: hidden;
-    background: linear-gradient(160deg, #171c28, #0e1118);
-    box-shadow: var(--shadow), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    background: linear-gradient(160deg, #1a1721, #0d0b11);
+    box-shadow:
+      var(--shadow),
+      0 0 0 1px var(--mana-ring),
+      0 0 26px -6px var(--mana-glow);
+    transition: box-shadow 0.45s ease;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -226,7 +255,7 @@
     gap: 10px;
     padding: 20px;
     text-align: center;
-    background: linear-gradient(145deg, #151a25 0%, #0f131b 100%);
+    background: linear-gradient(145deg, #17141e 0%, #0e0c13 100%);
     transition: opacity 0.2s ease;
   }
 
@@ -239,7 +268,7 @@
     width: 26px;
     height: 26px;
     border-radius: 50%;
-    border: 2.5px solid rgba(216, 181, 102, 0.2);
+    border: 2.5px solid rgba(214, 173, 92, 0.2);
     border-top-color: var(--gold);
     animation: spin 0.75s linear infinite;
   }
@@ -250,7 +279,7 @@
 
   .skeleton-card-name {
     font-family: var(--font-display);
-    font-size: 0.95rem;
+    font-size: 0.96rem;
     color: var(--gold);
     letter-spacing: 0.04em;
   }
@@ -268,10 +297,10 @@
     display: none;
     align-items: center;
     gap: 5px;
-    padding: 6px 11px;
+    padding: 6px 12px;
     border-radius: 999px;
-    border: 1px solid rgba(216, 181, 102, 0.55);
-    background: rgba(11, 13, 18, 0.86);
+    border: 1px solid rgba(214, 173, 92, 0.58);
+    background: rgba(12, 10, 16, 0.88);
     color: var(--gold-bright);
     font-size: 0.75rem;
     font-weight: 600;
@@ -279,7 +308,7 @@
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
   }
 
   .flip-btn.visible {
@@ -290,8 +319,8 @@
     transform: scale(0.95);
   }
 
-  /* 15% Left / 15% Right Tap Edge Feedback Overlays */
-  .edge-flash {
+  /* 15% Left / 15% Right Tap Edge Zones with Quiet Ghost Chevrons */
+  .edge-zone {
     position: absolute;
     top: 0;
     bottom: 0;
@@ -300,43 +329,61 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    opacity: 0;
-    transition: opacity 0.2s ease-out;
     z-index: 12;
   }
 
-  .edge-flash.left {
+  .edge-zone.left {
     left: 0;
-    background: linear-gradient(90deg, rgba(216, 181, 102, 0.22), transparent);
   }
 
-  .edge-flash.right {
+  .edge-zone.right {
     right: 0;
-    background: linear-gradient(270deg, rgba(216, 181, 102, 0.22), transparent);
   }
 
-  .edge-flash.active {
+  .edge-glow {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.22s ease-out;
+  }
+
+  .edge-zone.left .edge-glow {
+    background: linear-gradient(90deg, rgba(214, 173, 92, 0.26), transparent);
+  }
+
+  .edge-zone.right .edge-glow {
+    background: linear-gradient(270deg, rgba(214, 173, 92, 0.26), transparent);
+  }
+
+  .edge-zone.active .edge-glow {
     opacity: 1;
     transition: opacity 0.05s ease-in;
   }
 
   .edge-chevron {
+    position: relative;
     color: var(--gold-bright);
-    font-size: 1.7rem;
-    font-weight: 600;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
-    opacity: 0.9;
+    font-size: 1.65rem;
+    font-weight: 400;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+    opacity: 0.22;
+    transition: opacity 0.16s ease, transform 0.16s ease;
   }
 
-  /* ── Lore Panel Directly Under the Card ─────────────────────────── */
+  .edge-zone.active .edge-chevron {
+    opacity: 0.95;
+    transform: scale(1.16);
+  }
+
+  /* ── Lore Panel Directly Under the Card (MPlantin Book Serif) ───── */
   .lore-panel {
     flex: 0 0 auto;
-    padding: 8px 16px 8px;
-    background: linear-gradient(180deg, rgba(18, 22, 32, 0.55) 0%, rgba(18, 22, 32, 0.96) 24%);
-    border-top: 1px solid var(--border-soft);
+    padding: 10px 16px 8px;
+    background: linear-gradient(180deg, rgba(16, 14, 21, 0.74) 0%, rgba(15, 13, 20, 0.97) 26%);
+    border-top: 1px solid rgba(214, 173, 92, 0.16);
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
     max-height: 36dvh;
     z-index: 15;
   }
@@ -350,10 +397,12 @@
 
   .char-name {
     margin: 0;
-    font-size: clamp(0.98rem, 3.6vw, 1.12rem);
+    font-family: var(--font-lore);
+    font-size: clamp(1.14rem, 4.2vw, 1.32rem);
     font-weight: 600;
-    color: var(--text);
-    line-height: 1.25;
+    color: var(--parchment);
+    line-height: 1.2;
+    letter-spacing: 0.01em;
     user-select: text;
     -webkit-user-select: text;
   }
@@ -381,7 +430,7 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    border: 1px solid rgba(216, 181, 102, 0.5);
+    border: 1px solid rgba(214, 173, 92, 0.52);
     background: transparent;
     padding: 0;
     cursor: pointer;
@@ -391,7 +440,7 @@
   .dot-btn.active {
     background: var(--gold-bright);
     border-color: var(--gold-bright);
-    transform: scale(1.22);
+    transform: scale(1.24);
   }
 
   .lore-scroll {
@@ -404,9 +453,10 @@
 
   .char-desc {
     margin: 0;
-    font-size: 0.87rem;
-    line-height: 1.46;
-    color: #c9cdd8;
+    font-family: var(--font-lore);
+    font-size: clamp(0.99rem, 3.6vw, 1.07rem);
+    line-height: 1.44;
+    color: #d7cfc2;
     user-select: text;
     -webkit-user-select: text;
   }
@@ -414,14 +464,15 @@
   .flavor-box {
     display: none;
     margin-top: 8px;
-    padding: 8px 10px;
+    padding: 8px 11px;
     border-left: 2px solid var(--gold-dim);
-    background: rgba(216, 181, 102, 0.06);
+    background: rgba(214, 173, 92, 0.07);
     border-radius: 0 8px 8px 0;
-    font-size: 0.82rem;
-    line-height: 1.44;
+    font-family: var(--font-lore);
+    font-size: 0.96rem;
+    line-height: 1.42;
     font-style: italic;
-    color: #ded7c6;
+    color: #e6ddc9;
     white-space: pre-line;
     user-select: text;
     -webkit-user-select: text;
@@ -432,7 +483,7 @@
   }
 
   .flavor-box mark {
-    background: rgba(216, 181, 102, 0.28);
+    background: rgba(214, 173, 92, 0.28);
     color: var(--gold-bright);
     padding: 0 2px;
     border-radius: 3px;
@@ -444,7 +495,7 @@
     justify-content: space-between;
     gap: 8px;
     padding-top: 2px;
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     color: var(--text-dim);
   }
 
@@ -469,7 +520,7 @@
 
   .chip-btn {
     border: 1px solid var(--border-soft);
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(239, 231, 214, 0.03);
     color: var(--text-muted);
     border-radius: 7px;
     padding: 4px 8px;
@@ -484,8 +535,8 @@
   }
 
   .chip-btn:hover, .chip-btn.active {
-    border-color: rgba(216, 181, 102, 0.45);
-    background: rgba(216, 181, 102, 0.14);
+    border-color: rgba(214, 173, 92, 0.48);
+    background: rgba(214, 173, 92, 0.15);
     color: var(--gold-bright);
   }
 
@@ -497,7 +548,7 @@
     align-items: center;
     gap: 8px;
     padding: 8px 14px max(10px, env(safe-area-inset-bottom));
-    background: rgba(11, 13, 18, 0.96);
+    background: rgba(10, 9, 13, 0.96);
     border-top: 1px solid var(--border-soft);
     z-index: 20;
   }
@@ -507,8 +558,8 @@
     border-radius: 11px;
     border: 1px solid var(--border-soft);
     background: var(--bg-elev);
-    color: var(--text);
-    font-size: 0.88rem;
+    color: var(--parchment);
+    font-size: 0.86rem;
     font-weight: 600;
     cursor: pointer;
     display: inline-flex;
@@ -519,24 +570,24 @@
   }
 
   .dock-nav:hover {
-    border-color: rgba(216, 181, 102, 0.36);
+    border-color: rgba(214, 173, 92, 0.4);
     background: var(--bg-hover);
   }
 
   .dock-nav:active {
     transform: scale(0.97);
-    background: rgba(216, 181, 102, 0.15);
+    background: rgba(214, 173, 92, 0.16);
   }
 
   .dock-pos {
     height: 42px;
-    min-width: 114px;
+    min-width: 118px;
     padding: 0 14px;
     border-radius: 11px;
-    border: 1px solid rgba(216, 181, 102, 0.28);
-    background: rgba(216, 181, 102, 0.08);
+    border: 1px solid rgba(214, 173, 92, 0.3);
+    background: rgba(214, 173, 92, 0.08);
     color: var(--gold-bright);
-    font-size: 0.8rem;
+    font-size: 0.79rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     cursor: pointer;
@@ -544,18 +595,19 @@
     align-items: center;
     justify-content: center;
     gap: 5px;
-    transition: background 0.14s ease;
+    transition: background 0.14s ease, border-color 0.14s ease;
   }
 
   .dock-pos:hover {
-    background: rgba(216, 181, 102, 0.16);
+    background: rgba(214, 173, 92, 0.16);
+    border-color: rgba(214, 173, 92, 0.5);
   }
 
   /* ── Drawers & Modals ───────────────────────────────────────────── */
   .backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(4, 6, 10, 0.72);
+    background: rgba(4, 3, 7, 0.74);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     opacity: 0;
@@ -577,7 +629,7 @@
     width: min(92vw, 420px);
     background: var(--bg-elev);
     border-left: 1px solid var(--border);
-    box-shadow: -12px 0 38px rgba(0, 0, 0, 0.65);
+    box-shadow: -12px 0 38px rgba(0, 0, 0, 0.7);
     transform: translateX(102%);
     transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     z-index: 60;
@@ -606,7 +658,7 @@
     font-family: var(--font-display);
     font-size: 1rem;
     color: var(--gold-bright);
-    letter-spacing: 0.05em;
+    letter-spacing: 0.055em;
   }
 
   .drawer-sub {
@@ -647,12 +699,12 @@
     color: var(--text);
     padding: 0 36px 0 12px;
     font-size: 0.9rem;
-    font-family: var(--font-sans);
+    font-family: var(--font-ui);
     outline: none;
   }
 
   .search-input:focus {
-    border-color: rgba(216, 181, 102, 0.55);
+    border-color: rgba(214, 173, 92, 0.58);
   }
 
   .search-clear {
@@ -690,7 +742,7 @@
 
   .filter-pill {
     border: 1px solid var(--border-soft);
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(239, 231, 214, 0.03);
     color: var(--text-muted);
     padding: 5px 10px;
     border-radius: 999px;
@@ -700,8 +752,8 @@
   }
 
   .filter-pill.active {
-    border-color: rgba(216, 181, 102, 0.55);
-    background: rgba(216, 181, 102, 0.16);
+    border-color: rgba(214, 173, 92, 0.55);
+    background: rgba(214, 173, 92, 0.16);
     color: var(--gold-bright);
   }
 
@@ -738,7 +790,7 @@
 
   .az-btn.active {
     border-color: var(--gold);
-    background: rgba(216, 181, 102, 0.18);
+    background: rgba(214, 173, 92, 0.18);
     color: var(--gold-bright);
   }
 
@@ -746,20 +798,20 @@
     padding: 10px 11px;
     border-radius: 10px;
     border: 1px solid var(--border-soft);
-    background: rgba(255, 255, 255, 0.02);
+    background: rgba(239, 231, 214, 0.02);
     margin-bottom: 8px;
     cursor: pointer;
     transition: border-color 0.14s ease, background 0.14s ease;
   }
 
   .idx-item:hover {
-    border-color: rgba(216, 181, 102, 0.34);
-    background: rgba(216, 181, 102, 0.05);
+    border-color: rgba(214, 173, 92, 0.36);
+    background: rgba(214, 173, 92, 0.06);
   }
 
   .idx-item.current {
-    border-color: rgba(216, 181, 102, 0.65);
-    background: rgba(216, 181, 102, 0.1);
+    border-color: rgba(214, 173, 92, 0.65);
+    background: rgba(214, 173, 92, 0.11);
   }
 
   .idx-top {
@@ -770,9 +822,10 @@
   }
 
   .idx-name {
-    font-size: 0.88rem;
+    font-family: var(--font-lore);
+    font-size: 1rem;
     font-weight: 600;
-    color: var(--text);
+    color: var(--parchment);
   }
 
   .idx-badge {
@@ -782,10 +835,11 @@
   }
 
   .idx-desc {
-    margin: 4px 0 6px;
-    font-size: 0.76rem;
+    margin: 3px 0 6px;
+    font-family: var(--font-lore);
+    font-size: 0.88rem;
     color: var(--text-muted);
-    line-height: 1.38;
+    line-height: 1.35;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -802,9 +856,9 @@
     font-size: 0.71rem;
     padding: 3px 7px;
     border-radius: 6px;
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(239, 231, 214, 0.05);
     border: 1px solid var(--border-soft);
-    color: #d5d0c3;
+    color: #ded5c3;
     cursor: pointer;
   }
 
@@ -819,13 +873,13 @@
     padding: 12px;
     border-radius: 12px;
     border: 1px solid var(--border-soft);
-    background: rgba(255, 255, 255, 0.02);
+    background: rgba(239, 231, 214, 0.02);
   }
 
   .tool-label {
-    font-size: 0.72rem;
+    font-size: 0.71rem;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.09em;
     color: var(--gold);
     font-weight: 600;
     margin: 0 0 8px;
@@ -850,7 +904,7 @@
   .cache-stats {
     display: flex;
     justify-content: space-between;
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     color: var(--text-muted);
     font-variant-numeric: tabular-nums;
   }
@@ -861,8 +915,8 @@
     border-radius: 10px;
     border: 1px solid var(--border-soft);
     background: var(--bg-card);
-    color: var(--text);
-    font-size: 0.84rem;
+    color: var(--parchment);
+    font-size: 0.83rem;
     font-weight: 500;
     text-align: left;
     cursor: pointer;
@@ -880,7 +934,7 @@
   }
 
   .tool-btn:hover {
-    border-color: rgba(216, 181, 102, 0.45);
+    border-color: rgba(214, 173, 92, 0.45);
     background: var(--bg-hover);
   }
 
@@ -923,7 +977,7 @@
     padding-top: 14px;
     border-top: 1px solid var(--border-soft);
     font-size: 0.74rem;
-    line-height: 1.6;
+    line-height: 1.65;
     color: var(--text-dim);
   }
 
@@ -941,7 +995,7 @@
     text-decoration: underline;
   }
 
-  /* Compact Table Modal (Desktop / Scanning) */
+  /* Full-Screen Compact Table View */
   .table-modal {
     position: fixed;
     inset: 0;
@@ -968,7 +1022,7 @@
     max-width: 1100px;
     margin: 0 auto;
     border-collapse: collapse;
-    font-size: 0.84rem;
+    font-size: 0.88rem;
   }
 
   table.archive-table th {
@@ -991,8 +1045,14 @@
     line-height: 1.45;
   }
 
+  table.archive-table td:first-child,
+  table.archive-table td:nth-child(2) {
+    font-family: var(--font-lore);
+    font-size: 0.98rem;
+  }
+
   table.archive-table tr:hover td {
-    background: rgba(216, 181, 102, 0.04);
+    background: rgba(214, 173, 92, 0.04);
   }
 
   .toast {
@@ -1000,10 +1060,10 @@
     left: 50%;
     bottom: 68px;
     transform: translateX(-50%) translateY(10px);
-    background: rgba(20, 25, 36, 0.96);
-    border: 1px solid rgba(216, 181, 102, 0.45);
+    background: rgba(22, 19, 28, 0.96);
+    border: 1px solid rgba(214, 173, 92, 0.48);
     color: var(--gold-bright);
-    padding: 8px 14px;
+    padding: 8px 15px;
     border-radius: 999px;
     font-size: 0.78rem;
     font-weight: 500;
@@ -1011,7 +1071,7 @@
     pointer-events: none;
     transition: opacity 0.18s ease, transform 0.18s ease;
     z-index: 95;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
   }
 
   .toast.show {
@@ -1021,7 +1081,7 @@
 
   @media (min-width: 720px) {
     .stage {
-      padding: 16px 28px 12px;
+      padding: 16px 30px 12px;
     }
     .lore-panel {
       padding: 12px 24px 10px;
@@ -1033,7 +1093,9 @@
 </style>
 </head>
 <body>
-<div class="app">
+<div class="app" id="appRoot">
+  <div class="mana-aura" aria-hidden="true"></div>
+
   <!-- Slim Top Bar -->
   <header class="topbar">
     <div class="brand" id="brandBtn" title="MTG legends that exist only in flavor text.">
@@ -1041,6 +1103,16 @@
       <h1 class="brand-title">Unprinted Legends</h1>
     </div>
     <div class="topbar-actions">
+      <button class="icon-btn" id="randomBtn" aria-label="Random legend" title="Random legend (R)">
+        <svg viewBox="0 0 24 24">
+          <rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/>
+          <circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/>
+          <circle cx="15.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/>
+          <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/>
+          <circle cx="8.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/>
+          <circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/>
+        </svg>
+      </button>
       <button class="icon-btn" id="openSearchBtn" aria-label="Search and index" title="Search / Jump (/)">
         <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
       </button>
@@ -1053,10 +1125,16 @@
   <!-- Permanent Steady Metallic Gold Hairline -->
   <div class="gold-hairline" aria-hidden="true"></div>
 
-  <!-- Full-Card Swipe & Edge-Tap Stage -->
+  <!-- Full-Card Swipe & 15% Edge-Tap Stage -->
   <main class="stage" id="stage">
-    <div class="edge-flash left" id="edgeLeft" aria-hidden="true"><span class="edge-chevron">&#8249;</span></div>
-    <div class="edge-flash right" id="edgeRight" aria-hidden="true"><span class="edge-chevron">&#8250;</span></div>
+    <div class="edge-zone left" id="edgeLeft" aria-hidden="true">
+      <div class="edge-glow"></div>
+      <span class="edge-chevron">&#8249;</span>
+    </div>
+    <div class="edge-zone right" id="edgeRight" aria-hidden="true">
+      <div class="edge-glow"></div>
+      <span class="edge-chevron">&#8250;</span>
+    </div>
 
     <div class="card-track" id="cardTrack">
       <div class="card-frame" id="cardFrame">
@@ -1071,7 +1149,7 @@
     </div>
   </main>
 
-  <!-- Lore Description Panel (Replaces Repeated Flavor Text) -->
+  <!-- Lore Description Panel -->
   <section class="lore-panel" aria-live="polite">
     <div class="lore-header">
       <h2 class="char-name" id="charName"></h2>
@@ -1086,7 +1164,7 @@
     <div class="utility-row">
       <div class="card-meta" id="cardMeta"></div>
       <div class="utility-actions">
-        <button class="chip-btn" id="flavorToggleBtn" type="button" title="Toggle plain-text flavor quote">Aa</button>
+        <button class="chip-btn" id="flavorToggleBtn" type="button" title="Toggle selectable plain-text flavor quote">Aa</button>
         <a class="chip-btn" id="scryfallLink" href="https://scryfall.com" target="_blank" rel="noopener noreferrer">Scryfall &#8599;</a>
       </div>
     </div>
@@ -1095,7 +1173,7 @@
   <!-- Thumb-Zone Bottom Dock -->
   <nav class="dock" aria-label="Card navigation">
     <button class="dock-nav" id="prevBtn" type="button">&#8249; Prev</button>
-    <button class="dock-pos" id="posBtn" type="button" title="Jump to character">1 / 360 &middot; A</button>
+    <button class="dock-pos" id="posBtn" type="button" title="Open character index">1 / 1 &middot; A</button>
     <button class="dock-nav" id="nextBtn" type="button">Next &#8250;</button>
   </nav>
 </div>
@@ -1108,7 +1186,7 @@
   <div class="drawer-head">
     <div>
       <h2 class="drawer-title">Index &amp; Search</h2>
-      <p class="drawer-sub" id="indexSummary">217 characters &middot; 360 cards</p>
+      <p class="drawer-sub" id="indexSummary"></p>
     </div>
     <button class="icon-btn" id="closeSearchBtn" aria-label="Close search">
       <svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
@@ -1125,7 +1203,7 @@
         <button class="filter-pill active" id="filterAllBtn" type="button">All</button>
         <button class="filter-pill" id="filterMultiBtn" type="button">Multi-Card</button>
       </div>
-      <span class="result-count" id="resultCount">217 shown</span>
+      <span class="result-count" id="resultCount"></span>
     </div>
     <div class="az-bar" id="azBar"></div>
   </div>
@@ -1150,8 +1228,8 @@
       <p class="tool-label">Scryfall Cache</p>
       <div class="cache-bar-bg"><div class="cache-bar-fill" id="cacheBarFill"></div></div>
       <div class="cache-stats">
-        <span id="cacheStatusText">0 / 355 cards cached</span>
-        <span id="reprintStatusText">0 reprints resolved</span>
+        <span id="cacheStatusText"></span>
+        <span id="reprintStatusText"></span>
       </div>
     </div>
 
@@ -1177,10 +1255,11 @@
     </div>
 
     <div class="tool-section">
-      <p class="tool-label">Navigation Tips</p>
-      <div style="font-size:0.78rem; color:var(--text-muted); line-height:1.55;">
+      <p class="tool-label">Navigation</p>
+      <div style="font-size:0.78rem; color:var(--text-muted); line-height:1.58;">
         &bull; Swipe left/right anywhere on the card.<br>
         &bull; Tap the outer <strong>15% left or right edge</strong> of the card stage.<br>
+        &bull; Tap the <strong>die icon</strong> (or press <strong>R</strong>) to jump to a random legend.<br>
         &bull; Desktop: <strong>&larr; / &rarr;</strong> arrows, <strong>F</strong> to flip DFCs, <strong>/</strong> to search.<br>
         &bull; Tap <strong>Aa</strong> under a card for selectable plain-text flavor quotes.
       </div>
@@ -1206,7 +1285,7 @@
 <div class="table-modal" id="tableModal" aria-label="Compact Table View">
   <div class="drawer-head">
     <div>
-      <h2 class="drawer-title">All 217 Unprinted Legends</h2>
+      <h2 class="drawer-title" id="tableModalTitle">All Unprinted Legends</h2>
       <p class="drawer-sub">Click any card to open it in the full-card reader</p>
     </div>
     <button class="icon-btn" id="closeTableBtn" aria-label="Close table">
@@ -1259,9 +1338,20 @@
     "Saint Raban::Magnifying Glass": "soi"
   };
 
-  const CACHE_KEY_CARDS = "ul_v3_cards";
-  const CACHE_KEY_SLIDES = "ul_v3_slides";
-  const CACHE_KEY_POS = "ul_v3_pos";
+  const CACHE_KEY_CARDS = "ul_v4_cards";
+  const CACHE_KEY_SLIDES = "ul_v4_slides";
+  const SESSION_KEY_POS = "ul_v4_session_pos";
+
+  // Mana-color ambient glow palette
+  const MANA_THEMES = {
+    W: { glow: "rgba(244, 232, 192, 0.18)", ring: "rgba(244, 232, 192, 0.34)" },
+    U: { glow: "rgba(44, 130, 228, 0.23)",  ring: "rgba(74, 156, 244, 0.36)" },
+    B: { glow: "rgba(138, 74, 192, 0.22)",  ring: "rgba(164, 108, 214, 0.34)" },
+    R: { glow: "rgba(222, 68, 48, 0.23)",   ring: "rgba(232, 98, 72, 0.36)" },
+    G: { glow: "rgba(44, 168, 98, 0.21)",   ring: "rgba(68, 192, 120, 0.34)" },
+    M: { glow: "rgba(218, 174, 72, 0.23)",  ring: "rgba(234, 194, 102, 0.40)" },
+    C: { glow: "rgba(154, 172, 196, 0.16)", ring: "rgba(176, 192, 212, 0.28)" }
+  };
 
   // Build flat slides array & helper lookups
   const SLIDES = [];
@@ -1302,7 +1392,6 @@
     return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
-  // Extract high-signal regex matchers for character names in flavor text
   const TITLE_WORDS = new Set([
     "admiral", "archangel", "auntie", "big", "bishop", "caliph", "captain",
     "commander", "commodore", "corporal", "cryptwitch", "director", "doctor",
@@ -1313,7 +1402,6 @@
   ]);
 
   function getMatchTokens(charName) {
-    // Special explicit overrides where standard splitting could be ambiguous
     const overrides = {
       "Corporal Peter Douglas": ["douglas"],
       "Corporal Dobbs": ["dobbs"],
@@ -1337,7 +1425,6 @@
     const parts = primary.split(/\s+/).filter(Boolean);
     const filtered = parts.filter(w => !TITLE_WORDS.has(w.toLowerCase()));
     const picks = filtered.length ? filtered : parts;
-    // Prefer the most distinctive (longest or surname/first name) tokens
     return picks.map(w => w.toLowerCase());
   }
 
@@ -1350,7 +1437,6 @@
     });
   }
 
-  // Compact card object stored in memory & localStorage
   function compactCard(raw) {
     if (!raw) return null;
     const faces = [];
@@ -1359,7 +1445,8 @@
         faces.push({
           name: f.name || raw.name,
           img: (f.image_uris && (f.image_uris.normal || f.image_uris.large || f.image_uris.png)) || "",
-          flavor: f.flavor_text || ""
+          flavor: f.flavor_text || "",
+          colors: Array.isArray(f.colors) ? f.colors : (Array.isArray(raw.colors) ? raw.colors : [])
         });
       });
     } else {
@@ -1368,7 +1455,12 @@
       if (!flavor && Array.isArray(raw.card_faces)) {
         flavor = raw.card_faces.map(f => f.flavor_text).filter(Boolean).join("\n—\n");
       }
-      faces.push({ name: raw.name, img, flavor });
+      faces.push({
+        name: raw.name,
+        img,
+        flavor,
+        colors: Array.isArray(raw.colors) ? raw.colors : []
+      });
     }
     return {
       name: raw.name,
@@ -1376,8 +1468,28 @@
       setName: raw.set_name || "",
       year: raw.released_at ? raw.released_at.slice(0, 4) : "",
       uri: raw.scryfall_uri || ("https://scryfall.com/search?q=!" + encodeURIComponent('"' + raw.name + '"')),
+      ci: Array.isArray(raw.color_identity) ? raw.color_identity : [],
       faces
     };
+  }
+
+  function applyManaAura(card, faceIdx) {
+    const root = document.documentElement;
+    let colors = [];
+    if (card) {
+      const face = card.faces[faceIdx] || card.faces[0];
+      if (face && Array.isArray(face.colors) && face.colors.length) {
+        colors = face.colors;
+      } else if (Array.isArray(card.ci) && card.ci.length) {
+        colors = card.ci;
+      }
+    }
+    let key = "C";
+    if (colors.length > 1) key = "M";
+    else if (colors.length === 1 && MANA_THEMES[colors[0]]) key = colors[0];
+    const theme = MANA_THEMES[key] || MANA_THEMES.C;
+    root.style.setProperty("--mana-glow", theme.glow);
+    root.style.setProperty("--mana-ring", theme.ring);
   }
 
   // Persistent caches
@@ -1404,9 +1516,7 @@
       try {
         localStorage.setItem(CACHE_KEY_CARDS, JSON.stringify(cardCache));
         localStorage.setItem(CACHE_KEY_SLIDES, JSON.stringify(slideCache));
-      } catch (_) {
-        // Ignore storage quota errors gracefully
-      }
+      } catch (_) {}
     }, 600);
   }
 
@@ -1424,7 +1534,16 @@
   let reprintWorkerRunning = false;
   let preloadedUrls = new Set();
 
-  // Restore position from URL hash or localStorage
+  function pickRandomCharacterSlide(excludeCharIdx = -1) {
+    if (CHARACTERS.length <= 1) return 0;
+    let ci = Math.floor(Math.random() * CHARACTERS.length);
+    if (ci === excludeCharIdx) {
+      ci = (ci + 1 + Math.floor(Math.random() * (CHARACTERS.length - 1))) % CHARACTERS.length;
+    }
+    return CHAR_FIRST_SLIDE[ci];
+  }
+
+  // Position priority: 1) direct #card / #slide link, 2) same-tab refresh via sessionStorage, 3) fresh random character
   function initPosition() {
     const hash = window.location.hash.replace(/^#/, "");
     if (hash) {
@@ -1441,10 +1560,13 @@
       }
     }
     try {
-      const saved = parseInt(localStorage.getItem(CACHE_KEY_POS) || "0", 10);
-      if (!Number.isNaN(saved) && saved >= 0 && saved < SLIDES.length) return saved;
+      const sess = sessionStorage.getItem(SESSION_KEY_POS);
+      if (sess !== null) {
+        const n = parseInt(sess, 10);
+        if (!Number.isNaN(n) && n >= 0 && n < SLIDES.length) return n;
+      }
     } catch (_) {}
-    return 0;
+    return pickRandomCharacterSlide(-1);
   }
 
   // DOM refs
@@ -1466,11 +1588,14 @@
   const posBtn = document.getElementById("posBtn");
   const prevBtn = document.getElementById("prevBtn");
   const nextBtn = document.getElementById("nextBtn");
+  const randomBtn = document.getElementById("randomBtn");
 
   const backdropEl = document.getElementById("backdrop");
   const searchDrawer = document.getElementById("searchDrawer");
   const toolsDrawer = document.getElementById("toolsDrawer");
   const tableModal = document.getElementById("tableModal");
+  const tableModalTitle = document.getElementById("tableModalTitle");
+  const indexSummaryEl = document.getElementById("indexSummary");
   const searchInput = document.getElementById("searchInput");
   const searchClearBtn = document.getElementById("searchClearBtn");
   const filterAllBtn = document.getElementById("filterAllBtn");
@@ -1489,6 +1614,10 @@
   const chunkListEl = document.getElementById("chunkList");
   const clearCacheBtn = document.getElementById("clearCacheBtn");
   const toastEl = document.getElementById("toast");
+
+  // Dynamic labels (never hardcoded counts)
+  indexSummaryEl.textContent = CHARACTERS.length + " characters · " + SLIDES.length + " cards";
+  tableModalTitle.textContent = "All " + CHARACTERS.length + " Unprinted Legends";
 
   let toastTimer = null;
   function showToast(msg) {
@@ -1516,11 +1645,9 @@
 
   function pickDisplayFace(card, slide) {
     if (!card || !card.faces || card.faces.length <= 1) return 0;
-    // Check if listed cardName matches a specific face name
     const lowerTarget = slide.cardName.toLowerCase();
     const byName = card.faces.findIndex(f => (f.name || "").toLowerCase() === lowerTarget);
     if (byName >= 0) return byName;
-    // Check if one face's flavor matches the character
     const byFlavor = card.faces.findIndex(f => flavorMatchesCharacter(f.flavor, slide.charName));
     if (byFlavor >= 0) return byFlavor;
     return slide.defaultFace < card.faces.length ? slide.defaultFace : 0;
@@ -1553,11 +1680,11 @@
       activeFace = pickDisplayFace(card, slide);
     }
 
-    // Character & lore text
+    applyManaAura(card, activeFace);
+
     charNameEl.textContent = slide.charName;
     charDescEl.textContent = slide.charDesc;
 
-    // Multi-card dots
     if (slide.charCardCount > 1) {
       multiDotsEl.classList.add("visible");
       const firstSlideIdx = CHAR_FIRST_SLIDE[slide.ci];
@@ -1572,23 +1699,19 @@
       multiDotsEl.innerHTML = "";
     }
 
-    // Position pill in bottom dock
     const firstLetter = (slide.charName.replace(/^[^A-Za-z]+/, "")[0] || "#").toUpperCase();
     posBtn.textContent = (currentIdx + 1) + " / " + SLIDES.length + " · " + firstLetter;
 
-    // Update current character Scryfall link in Tools drawer
     const chCards = CHARACTERS[slide.ci].c.map(c => '!"' + (DFC_BACK_MAP[c] ? DFC_BACK_MAP[c].front : c) + '"');
     openCharScryfallBtn.href = "https://scryfall.com/search?as=full&q=" + encodeURIComponent(chCards.join(" OR "));
 
-    // Save position & hash quietly
-    try { localStorage.setItem(CACHE_KEY_POS, String(currentIdx)); } catch (_) {}
+    try { sessionStorage.setItem(SESSION_KEY_POS, String(currentIdx)); } catch (_) {}
 
     if (card) {
       const face = card.faces[activeFace] || card.faces[0];
       const hasMultipleFaces = card.faces.length > 1;
       flipBtn.classList.toggle("visible", hasMultipleFaces);
 
-      // Image rendering
       if (face.img) {
         if (cardImgEl.getAttribute("data-src") !== face.img) {
           cardImgEl.classList.remove("loaded");
@@ -1603,7 +1726,6 @@
         }
       }
 
-      // Meta line
       const scState = slideCache[slide.slideKey];
       const resolving = inFlightSlides.has(slide.slideKey);
       const setStr = card.set ? (card.set + (card.year ? " · " + card.year : "")) : "";
@@ -1613,7 +1735,6 @@
 
       scryfallLinkEl.href = card.uri;
 
-      // Optional plain-text flavor box (only visible when user taps Aa)
       if (face.flavor) {
         flavorBoxEl.innerHTML = highlightCharacter(face.flavor, slide.charName);
       } else {
@@ -1621,7 +1742,6 @@
       }
       flavorBoxEl.classList.toggle("open", flavorOpen);
 
-      // Check if we need reprint mismatch resolution for this slide
       if (!scState && !inFlightSlides.has(slide.slideKey)) {
         const anyFaceMatches = card.faces.some(f => flavorMatchesCharacter(f.flavor, slide.charName));
         const hintSet = SLIDE_SET_HINTS[slide.slideKey];
@@ -1648,7 +1768,6 @@
       fetchSingleCardImmediate(slide);
     }
 
-    // Prefetch neighbors (±3)
     prefetchNeighbors(currentIdx);
   }
 
@@ -1684,7 +1803,6 @@
         : "https://api.scryfall.com/cards/named?exact=" + encodeURIComponent(slide.canonical);
       let res = await politeFetch(url);
       if (!res.ok) {
-        // Fallback: search by exact face name (handles any DFC back face cleanly)
         res = await politeFetch("https://api.scryfall.com/cards/search?q=" + encodeURIComponent('!"' + slide.cardName + '"'));
         if (res.ok) {
           const j = await res.json();
@@ -1709,7 +1827,6 @@
         updateCacheStats();
       }
     } catch (_) {
-      // Network hiccup; user can still navigate
     } finally {
       inFlightSlides.delete("base::" + slide.canonical);
       if (SLIDES[currentIdx].canonical === slide.canonical) {
@@ -1739,7 +1856,6 @@
         const hintSet = SLIDE_SET_HINTS[slide.slideKey];
         let matched = null;
 
-        // Fast path: if explicit set hint exists, fetch that exact set directly
         if (hintSet) {
           const r = await politeFetch(
             "https://api.scryfall.com/cards/named?exact=" + encodeURIComponent(slide.canonical) + "&set=" + encodeURIComponent(hintSet)
@@ -1752,7 +1868,6 @@
           }
         }
 
-        // General path: query all English printings of this card
         if (!matched) {
           const q = '!"' + slide.canonical + '" unique:prints lang:en -is:artseries';
           const r = await politeFetch("https://api.scryfall.com/cards/search?q=" + encodeURIComponent(q));
@@ -1763,7 +1878,6 @@
               p.c && p.c.faces.some(f => flavorMatchesCharacter(f.flavor, slide.charName))
             );
             if (candidates.length > 0) {
-              // Score candidates: prefer paper, non-oversized, non-memorabilia, crisp scan
               candidates.sort((a, b) => {
                 const score = item => {
                   let s = 0;
@@ -1790,7 +1904,6 @@
         scheduleSave();
         updateCacheStats();
       } catch (_) {
-        // Leave unchecked so it can retry later
       } finally {
         inFlightSlides.delete(slide.slideKey);
         if (SLIDES[currentIdx].slideKey === slide.slideKey) {
@@ -1811,7 +1924,6 @@
       if (c) {
         const fIdx = pickDisplayFace(c, s);
         if (c.faces[fIdx]) preloadImage(c.faces[fIdx].img);
-        // Queue reprint check proactively for immediate next/prev cards
         if (Math.abs(off) <= 2 && !slideCache[s.slideKey]) {
           const matches = c.faces.some(f => flavorMatchesCharacter(f.flavor, s.charName));
           const hintSet = SLIDE_SET_HINTS[s.slideKey];
@@ -1823,7 +1935,6 @@
     });
   }
 
-  // Background 75-card /cards/collection batcher
   async function startBackgroundBatchCache() {
     const missing = UNIQUE_CANONICAL.filter(name => !cardCache[name]);
     if (missing.length === 0) {
@@ -1831,7 +1942,6 @@
       return;
     }
 
-    // Small initial pause so Slide #1 gets full priority
     await sleep(450);
 
     for (let i = 0; i < missing.length; i += 75) {
@@ -1849,7 +1959,6 @@
           (json.data || []).forEach(raw => {
             const c = compactCard(raw);
             if (!c) return;
-            // Store under full name and front-face name
             cardCache[raw.name] = c;
             if (raw.name.includes(" // ")) {
               const front = raw.name.split(" // ")[0];
@@ -1863,9 +1972,7 @@
             renderCurrentSlide(true);
           }
         }
-      } catch (_) {
-        // Soft fail; single-card fetches still work on demand
-      }
+      } catch (_) {}
       if (i + 75 < missing.length) await sleep(550);
     }
   }
@@ -1884,6 +1991,11 @@
     renderCurrentSlide(true);
   }
 
+  function jumpRandom() {
+    const nextIdx = pickRandomCharacterSlide(SLIDES[currentIdx].ci);
+    goToSlide(nextIdx, 1);
+  }
+
   function flashEdge(side) {
     const el = side === "left" ? edgeLeftEl : edgeRightEl;
     el.classList.add("active");
@@ -1892,6 +2004,7 @@
 
   prevBtn.addEventListener("click", () => goToSlide(currentIdx - 1, -1));
   nextBtn.addEventListener("click", () => goToSlide(currentIdx + 1, 1));
+  randomBtn.addEventListener("click", jumpRandom);
 
   flipBtn.addEventListener("click", e => {
     e.stopPropagation();
@@ -1919,7 +2032,6 @@
   let ptrStartX = 0;
   let ptrStartY = 0;
   let ptrStartTime = 0;
-  let ptrDeltaX = 0;
   let ptrSwiping = false;
   let ptrBlocked = false;
 
@@ -1935,7 +2047,6 @@
     ptrStartX = e.clientX;
     ptrStartY = e.clientY;
     ptrStartTime = Date.now();
-    ptrDeltaX = 0;
     cardTrackEl.style.transition = "none";
   });
 
@@ -1952,7 +2063,6 @@
       }
     }
     if (ptrSwiping) {
-      ptrDeltaX = dx;
       cardTrackEl.style.transform = "translateX(" + (dx * 0.42) + "px)";
     }
   });
@@ -1981,7 +2091,6 @@
       return;
     }
 
-    // Quick clean tap: check 15% left / 15% right edge zones
     if (elapsed < 340 && Math.abs(dx) < 10 && Math.abs(dy) < 10) {
       const rect = stageEl.getBoundingClientRect();
       const relX = (e.clientX - rect.left) / rect.width;
@@ -2018,6 +2127,8 @@
       goToSlide(currentIdx + 1, 1);
     } else if (e.key === "ArrowLeft" || e.key === "k" || e.key === "K") {
       goToSlide(currentIdx - 1, -1);
+    } else if (e.key === "r" || e.key === "R") {
+      jumpRandom();
     } else if (e.key === "f" || e.key === "F") {
       flipBtn.click();
     } else if (e.key === "/") {
@@ -2053,7 +2164,6 @@
   document.getElementById("closeTableBtn").addEventListener("click", closeAllDrawers);
   backdropEl.addEventListener("click", closeAllDrawers);
 
-  // Build A–Z bar
   const LETTERS = Array.from(new Set(
     CHARACTERS.map(ch => (ch.n.replace(/^[^A-Za-z]+/, "")[0] || "#").toUpperCase())
   )).sort();
@@ -2115,7 +2225,6 @@
         const hay = (ch.n + " " + ch.d + " " + ch.c.join(" ")).toLowerCase();
         let hit = hay.includes(searchQuery);
         if (!hit) {
-          // Also check cached flavor text for this character
           const start = CHAR_FIRST_SLIDE[ci];
           for (let k = 0; k < ch.c.length; k++) {
             const c = getSlideCardData(SLIDES[start + k]);
@@ -2175,7 +2284,6 @@
     }
   });
 
-  // Chunked Scryfall URLs (35 unique cards per URL with &as=full)
   function buildChunkedScryfallUrls() {
     const CHUNK_SIZE = 35;
     let html = "";
@@ -2212,7 +2320,6 @@
     }
   });
 
-  // Compact Table View
   let tableBuilt = false;
   document.getElementById("openTableBtn").addEventListener("click", () => {
     closeAllDrawers();

@@ -1,0 +1,2273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Unprinted Legends — MTG Flavor-Text Characters</title>
+<meta name="description" content="MTG legends that exist only in flavor text.">
+<meta property="og:title" content="Unprinted Legends">
+<meta property="og:description" content="MTG legends that exist only in flavor text. Browse 217 named characters across 360 Magic cards.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d12'/%3E%3Cpath d='M32 10 L46 32 L32 54 L18 32 Z' fill='none' stroke='%23d8b566' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23d8b566'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0d12;
+    --bg-elev: #121620;
+    --bg-card: #171c28;
+    --bg-hover: #1e2535;
+    --border: rgba(216, 181, 102, 0.16);
+    --border-soft: rgba(255, 255, 255, 0.08);
+    --gold: #d8b566;
+    --gold-bright: #efd085;
+    --gold-dim: #9b7e3c;
+    --text: #ece8df;
+    --text-muted: #9da4b4;
+    --text-dim: #6f7788;
+    --shadow: 0 18px 42px rgba(0, 0, 0, 0.62);
+    --radius: 14px;
+    --font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    height: 100dvh;
+    width: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    overflow: hidden;
+    overscroll-behavior: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    height: 100dvh;
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    position: relative;
+    background: radial-gradient(circle at 50% 24%, rgba(216, 181, 102, 0.06), transparent 62%), var(--bg);
+  }
+
+  /* ── Top Bar + Steady Metallic Golden Hairline ──────────────────── */
+  .topbar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: max(8px, env(safe-area-inset-top)) 14px 8px 16px;
+    min-height: 48px;
+    background: rgba(11, 13, 18, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 20;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    cursor: pointer;
+  }
+
+  .brand-gem {
+    width: 10px;
+    height: 10px;
+    flex: 0 0 auto;
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold-dim));
+    transform: rotate(45deg);
+    box-shadow: 0 0 10px rgba(216, 181, 102, 0.45);
+  }
+
+  .brand-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(0.98rem, 3.8vw, 1.16rem);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--gold-bright);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border-soft);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    padding: 0;
+  }
+
+  .icon-btn:hover, .icon-btn:active {
+    background: rgba(216, 181, 102, 0.12);
+    border-color: rgba(216, 181, 102, 0.38);
+    color: var(--gold-bright);
+  }
+
+  .icon-btn svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .gold-hairline {
+    flex: 0 0 2px;
+    height: 2px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      rgba(155, 126, 60, 0.42) 0%,
+      rgba(216, 181, 102, 0.88) 25%,
+      #f5dd9d 50%,
+      rgba(216, 181, 102, 0.88) 75%,
+      rgba(155, 126, 60, 0.42) 100%
+    );
+    box-shadow: 0 1px 8px rgba(216, 181, 102, 0.25);
+    z-index: 20;
+  }
+
+  /* ── Hero Full-Card Stage ───────────────────────────────────────── */
+  .stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 16px 8px;
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+
+  .card-track {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    will-change: transform;
+  }
+
+  .card-frame {
+    position: relative;
+    height: 100%;
+    max-height: 100%;
+    aspect-ratio: 488 / 680;
+    max-width: 100%;
+    border-radius: 4.75% / 3.5%;
+    overflow: hidden;
+    background: linear-gradient(160deg, #171c28, #0e1118);
+    box-shadow: var(--shadow), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+    border-radius: 4.75% / 3.5%;
+  }
+
+  .card-img.loaded {
+    opacity: 1;
+  }
+
+  .card-skeleton {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px;
+    text-align: center;
+    background: linear-gradient(145deg, #151a25 0%, #0f131b 100%);
+    transition: opacity 0.2s ease;
+  }
+
+  .card-skeleton.hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .spinner {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(216, 181, 102, 0.2);
+    border-top-color: var(--gold);
+    animation: spin 0.75s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .skeleton-card-name {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+
+  .skeleton-sub {
+    font-size: 0.76rem;
+    color: var(--text-dim);
+  }
+
+  .flip-btn {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 10;
+    display: none;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(216, 181, 102, 0.55);
+    background: rgba(11, 13, 18, 0.86);
+    color: var(--gold-bright);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  }
+
+  .flip-btn.visible {
+    display: inline-flex;
+  }
+
+  .flip-btn:active {
+    transform: scale(0.95);
+  }
+
+  /* 15% Left / 15% Right Tap Edge Feedback Overlays */
+  .edge-flash {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 15%;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s ease-out;
+    z-index: 12;
+  }
+
+  .edge-flash.left {
+    left: 0;
+    background: linear-gradient(90deg, rgba(216, 181, 102, 0.22), transparent);
+  }
+
+  .edge-flash.right {
+    right: 0;
+    background: linear-gradient(270deg, rgba(216, 181, 102, 0.22), transparent);
+  }
+
+  .edge-flash.active {
+    opacity: 1;
+    transition: opacity 0.05s ease-in;
+  }
+
+  .edge-chevron {
+    color: var(--gold-bright);
+    font-size: 1.7rem;
+    font-weight: 600;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+    opacity: 0.9;
+  }
+
+  /* ── Lore Panel Directly Under the Card ─────────────────────────── */
+  .lore-panel {
+    flex: 0 0 auto;
+    padding: 8px 16px 8px;
+    background: linear-gradient(180deg, rgba(18, 22, 32, 0.55) 0%, rgba(18, 22, 32, 0.96) 24%);
+    border-top: 1px solid var(--border-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 36dvh;
+    z-index: 15;
+  }
+
+  .lore-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .char-name {
+    margin: 0;
+    font-size: clamp(0.98rem, 3.6vw, 1.12rem);
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.25;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .multi-dots {
+    display: none;
+    align-items: center;
+    gap: 5px;
+    flex: 0 0 auto;
+  }
+
+  .multi-dots.visible {
+    display: inline-flex;
+  }
+
+  .multi-count {
+    font-size: 0.72rem;
+    color: var(--gold);
+    font-weight: 600;
+    margin-right: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dot-btn {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1px solid rgba(216, 181, 102, 0.5);
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+
+  .dot-btn.active {
+    background: var(--gold-bright);
+    border-color: var(--gold-bright);
+    transform: scale(1.22);
+  }
+
+  .lore-scroll {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    max-height: 18dvh;
+    padding-right: 2px;
+  }
+
+  .char-desc {
+    margin: 0;
+    font-size: 0.87rem;
+    line-height: 1.46;
+    color: #c9cdd8;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .flavor-box {
+    display: none;
+    margin-top: 8px;
+    padding: 8px 10px;
+    border-left: 2px solid var(--gold-dim);
+    background: rgba(216, 181, 102, 0.06);
+    border-radius: 0 8px 8px 0;
+    font-size: 0.82rem;
+    line-height: 1.44;
+    font-style: italic;
+    color: #ded7c6;
+    white-space: pre-line;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  .flavor-box.open {
+    display: block;
+  }
+
+  .flavor-box mark {
+    background: rgba(216, 181, 102, 0.28);
+    color: var(--gold-bright);
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+
+  .utility-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 2px;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+  }
+
+  .card-meta {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .card-meta strong {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .utility-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+  }
+
+  .chip-btn {
+    border: 1px solid var(--border-soft);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-muted);
+    border-radius: 7px;
+    padding: 4px 8px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.14s ease;
+  }
+
+  .chip-btn:hover, .chip-btn.active {
+    border-color: rgba(216, 181, 102, 0.45);
+    background: rgba(216, 181, 102, 0.14);
+    color: var(--gold-bright);
+  }
+
+  /* ── Thumb-Zone Bottom Dock ─────────────────────────────────────── */
+  .dock {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px max(10px, env(safe-area-inset-bottom));
+    background: rgba(11, 13, 18, 0.96);
+    border-top: 1px solid var(--border-soft);
+    z-index: 20;
+  }
+
+  .dock-nav {
+    height: 42px;
+    border-radius: 11px;
+    border: 1px solid var(--border-soft);
+    background: var(--bg-elev);
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+  }
+
+  .dock-nav:hover {
+    border-color: rgba(216, 181, 102, 0.36);
+    background: var(--bg-hover);
+  }
+
+  .dock-nav:active {
+    transform: scale(0.97);
+    background: rgba(216, 181, 102, 0.15);
+  }
+
+  .dock-pos {
+    height: 42px;
+    min-width: 114px;
+    padding: 0 14px;
+    border-radius: 11px;
+    border: 1px solid rgba(216, 181, 102, 0.28);
+    background: rgba(216, 181, 102, 0.08);
+    color: var(--gold-bright);
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: background 0.14s ease;
+  }
+
+  .dock-pos:hover {
+    background: rgba(216, 181, 102, 0.16);
+  }
+
+  /* ── Drawers & Modals ───────────────────────────────────────────── */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 6, 10, 0.72);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 50;
+  }
+
+  .backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .drawer {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: min(92vw, 420px);
+    background: var(--bg-elev);
+    border-left: 1px solid var(--border);
+    box-shadow: -12px 0 38px rgba(0, 0, 0, 0.65);
+    transform: translateX(102%);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .drawer.open {
+    transform: translateX(0);
+  }
+
+  .drawer-head {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  .drawer-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--gold-bright);
+    letter-spacing: 0.05em;
+  }
+
+  .drawer-sub {
+    margin: 2px 0 0;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+
+  .drawer-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 12px 16px 20px;
+  }
+
+  /* Search Drawer Controls */
+  .search-controls {
+    flex: 0 0 auto;
+    padding: 12px 16px 10px;
+    border-bottom: 1px solid var(--border-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .search-input-wrap {
+    position: relative;
+  }
+
+  .search-input {
+    width: 100%;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid var(--border-soft);
+    background: var(--bg);
+    color: var(--text);
+    padding: 0 36px 0 12px;
+    font-size: 0.9rem;
+    font-family: var(--font-sans);
+    outline: none;
+  }
+
+  .search-input:focus {
+    border-color: rgba(216, 181, 102, 0.55);
+  }
+
+  .search-clear {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    cursor: pointer;
+    font-size: 1rem;
+    display: none;
+  }
+
+  .search-clear.visible {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .filter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .filter-pills {
+    display: flex;
+    gap: 6px;
+  }
+
+  .filter-pill {
+    border: 1px solid var(--border-soft);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-muted);
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .filter-pill.active {
+    border-color: rgba(216, 181, 102, 0.55);
+    background: rgba(216, 181, 102, 0.16);
+    color: var(--gold-bright);
+  }
+
+  .result-count {
+    font-size: 0.74rem;
+    color: var(--text-dim);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .az-bar {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+
+  .az-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .az-btn {
+    flex: 0 0 auto;
+    min-width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    border: 1px solid var(--border-soft);
+    background: var(--bg);
+    color: var(--text-muted);
+    font-size: 0.73rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .az-btn.active {
+    border-color: var(--gold);
+    background: rgba(216, 181, 102, 0.18);
+    color: var(--gold-bright);
+  }
+
+  .idx-item {
+    padding: 10px 11px;
+    border-radius: 10px;
+    border: 1px solid var(--border-soft);
+    background: rgba(255, 255, 255, 0.02);
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: border-color 0.14s ease, background 0.14s ease;
+  }
+
+  .idx-item:hover {
+    border-color: rgba(216, 181, 102, 0.34);
+    background: rgba(216, 181, 102, 0.05);
+  }
+
+  .idx-item.current {
+    border-color: rgba(216, 181, 102, 0.65);
+    background: rgba(216, 181, 102, 0.1);
+  }
+
+  .idx-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .idx-name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .idx-badge {
+    font-size: 0.7rem;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  .idx-desc {
+    margin: 4px 0 6px;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    line-height: 1.38;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .idx-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .idx-card-chip {
+    font-size: 0.71rem;
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-soft);
+    color: #d5d0c3;
+    cursor: pointer;
+  }
+
+  .idx-card-chip:hover {
+    border-color: var(--gold);
+    color: var(--gold-bright);
+  }
+
+  /* Tools Drawer Sections */
+  .tool-section {
+    margin-bottom: 16px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border-soft);
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .tool-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+
+  .cache-bar-bg {
+    height: 7px;
+    width: 100%;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+    margin-bottom: 7px;
+  }
+
+  .cache-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--gold-dim), var(--gold-bright));
+    transition: width 0.25s ease;
+  }
+
+  .cache-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tool-btn {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-soft);
+    background: var(--bg-card);
+    color: var(--text);
+    font-size: 0.84rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    text-decoration: none;
+    transition: border-color 0.14s ease, background 0.14s ease;
+  }
+
+  .tool-btn:last-child {
+    margin-bottom: 0;
+  }
+
+  .tool-btn:hover {
+    border-color: rgba(216, 181, 102, 0.45);
+    background: var(--bg-hover);
+  }
+
+  .tool-btn.danger:hover {
+    border-color: rgba(235, 105, 105, 0.5);
+    color: #ff9c9c;
+  }
+
+  .chunk-list {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .chunk-list.open {
+    display: flex;
+  }
+
+  .chunk-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    background: var(--bg);
+    border: 1px solid var(--border-soft);
+    font-size: 0.77rem;
+  }
+
+  .chunk-row a {
+    color: var(--gold-bright);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .credit-footer {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-soft);
+    font-size: 0.74rem;
+    line-height: 1.6;
+    color: var(--text-dim);
+  }
+
+  .credit-footer strong {
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .credit-footer a {
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  .credit-footer a:hover {
+    text-decoration: underline;
+  }
+
+  /* Compact Table Modal (Desktop / Scanning) */
+  .table-modal {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 80;
+    display: none;
+    flex-direction: column;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .table-modal.open {
+    display: flex;
+  }
+
+  .table-scroll {
+    flex: 1 1 auto;
+    overflow: auto;
+    padding: 12px 16px 28px;
+  }
+
+  table.archive-table {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+  }
+
+  table.archive-table th {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--gold-dim);
+    color: var(--gold-bright);
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+  }
+
+  table.archive-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-soft);
+    vertical-align: top;
+    line-height: 1.45;
+  }
+
+  table.archive-table tr:hover td {
+    background: rgba(216, 181, 102, 0.04);
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 68px;
+    transform: translateX(-50%) translateY(10px);
+    background: rgba(20, 25, 36, 0.96);
+    border: 1px solid rgba(216, 181, 102, 0.45);
+    color: var(--gold-bright);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease;
+    z-index: 95;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (min-width: 720px) {
+    .stage {
+      padding: 16px 28px 12px;
+    }
+    .lore-panel {
+      padding: 12px 24px 10px;
+    }
+    .dock {
+      padding: 10px 24px 14px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Slim Top Bar -->
+  <header class="topbar">
+    <div class="brand" id="brandBtn" title="MTG legends that exist only in flavor text.">
+      <span class="brand-gem" aria-hidden="true"></span>
+      <h1 class="brand-title">Unprinted Legends</h1>
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="openSearchBtn" aria-label="Search and index" title="Search / Jump (/)">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+      </button>
+      <button class="icon-btn" id="openToolsBtn" aria-label="Tools and info" title="Tools &amp; Credits">
+        <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Permanent Steady Metallic Gold Hairline -->
+  <div class="gold-hairline" aria-hidden="true"></div>
+
+  <!-- Full-Card Swipe & Edge-Tap Stage -->
+  <main class="stage" id="stage">
+    <div class="edge-flash left" id="edgeLeft" aria-hidden="true"><span class="edge-chevron">&#8249;</span></div>
+    <div class="edge-flash right" id="edgeRight" aria-hidden="true"><span class="edge-chevron">&#8250;</span></div>
+
+    <div class="card-track" id="cardTrack">
+      <div class="card-frame" id="cardFrame">
+        <div class="card-skeleton" id="cardSkeleton">
+          <div class="spinner"></div>
+          <div class="skeleton-card-name" id="skelName">Loading card…</div>
+          <div class="skeleton-sub">Fetching from Scryfall</div>
+        </div>
+        <img class="card-img" id="cardImg" alt="" decoding="async">
+        <button class="flip-btn" id="flipBtn" type="button" aria-label="Flip double-faced card">&#8635; Flip</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Lore Description Panel (Replaces Repeated Flavor Text) -->
+  <section class="lore-panel" aria-live="polite">
+    <div class="lore-header">
+      <h2 class="char-name" id="charName"></h2>
+      <div class="multi-dots" id="multiDots"></div>
+    </div>
+
+    <div class="lore-scroll">
+      <p class="char-desc" id="charDesc"></p>
+      <div class="flavor-box" id="flavorBox"></div>
+    </div>
+
+    <div class="utility-row">
+      <div class="card-meta" id="cardMeta"></div>
+      <div class="utility-actions">
+        <button class="chip-btn" id="flavorToggleBtn" type="button" title="Toggle plain-text flavor quote">Aa</button>
+        <a class="chip-btn" id="scryfallLink" href="https://scryfall.com" target="_blank" rel="noopener noreferrer">Scryfall &#8599;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Thumb-Zone Bottom Dock -->
+  <nav class="dock" aria-label="Card navigation">
+    <button class="dock-nav" id="prevBtn" type="button">&#8249; Prev</button>
+    <button class="dock-pos" id="posBtn" type="button" title="Jump to character">1 / 360 &middot; A</button>
+    <button class="dock-nav" id="nextBtn" type="button">Next &#8250;</button>
+  </nav>
+</div>
+
+<!-- Shared Drawer Backdrop -->
+<div class="backdrop" id="backdrop"></div>
+
+<!-- Search & Index Drawer -->
+<aside class="drawer" id="searchDrawer" aria-label="Search and Character Index">
+  <div class="drawer-head">
+    <div>
+      <h2 class="drawer-title">Index &amp; Search</h2>
+      <p class="drawer-sub" id="indexSummary">217 characters &middot; 360 cards</p>
+    </div>
+    <button class="icon-btn" id="closeSearchBtn" aria-label="Close search">
+      <svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+  </div>
+
+  <div class="search-controls">
+    <div class="search-input-wrap">
+      <input class="search-input" id="searchInput" type="search" placeholder="Search character, lore, card, or quote…" autocomplete="off">
+      <button class="search-clear" id="searchClearBtn" type="button" aria-label="Clear search">&times;</button>
+    </div>
+    <div class="filter-row">
+      <div class="filter-pills">
+        <button class="filter-pill active" id="filterAllBtn" type="button">All</button>
+        <button class="filter-pill" id="filterMultiBtn" type="button">Multi-Card</button>
+      </div>
+      <span class="result-count" id="resultCount">217 shown</span>
+    </div>
+    <div class="az-bar" id="azBar"></div>
+  </div>
+
+  <div class="drawer-body" id="indexList"></div>
+</aside>
+
+<!-- Tools & Credits Drawer -->
+<aside class="drawer" id="toolsDrawer" aria-label="Tools and Info">
+  <div class="drawer-head">
+    <div>
+      <h2 class="drawer-title">Unprinted Legends</h2>
+      <p class="drawer-sub">MTG legends that exist only in flavor text.</p>
+    </div>
+    <button class="icon-btn" id="closeToolsBtn" aria-label="Close tools">
+      <svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+  </div>
+
+  <div class="drawer-body">
+    <div class="tool-section">
+      <p class="tool-label">Scryfall Cache</p>
+      <div class="cache-bar-bg"><div class="cache-bar-fill" id="cacheBarFill"></div></div>
+      <div class="cache-stats">
+        <span id="cacheStatusText">0 / 355 cards cached</span>
+        <span id="reprintStatusText">0 reprints resolved</span>
+      </div>
+    </div>
+
+    <div class="tool-section">
+      <p class="tool-label">Explore &amp; Share</p>
+      <button class="tool-btn" id="copyLinkBtn" type="button">
+        <span>Copy Direct Link to Current Card</span>
+        <span>&#128279;</span>
+      </button>
+      <a class="tool-btn" id="openCharScryfallBtn" href="#" target="_blank" rel="noopener noreferrer">
+        <span>Open Current Character on Scryfall</span>
+        <span>&#8599;</span>
+      </a>
+      <button class="tool-btn" id="toggleChunksBtn" type="button">
+        <span>Open All on Scryfall (Chunked URLs)</span>
+        <span id="chunksChevron">&#9662;</span>
+      </button>
+      <div class="chunk-list" id="chunkList"></div>
+      <button class="tool-btn" id="openTableBtn" type="button" style="margin-top:8px;">
+        <span>Compact Table View</span>
+        <span>&#9776;</span>
+      </button>
+    </div>
+
+    <div class="tool-section">
+      <p class="tool-label">Navigation Tips</p>
+      <div style="font-size:0.78rem; color:var(--text-muted); line-height:1.55;">
+        &bull; Swipe left/right anywhere on the card.<br>
+        &bull; Tap the outer <strong>15% left or right edge</strong> of the card stage.<br>
+        &bull; Desktop: <strong>&larr; / &rarr;</strong> arrows, <strong>F</strong> to flip DFCs, <strong>/</strong> to search.<br>
+        &bull; Tap <strong>Aa</strong> under a card for selectable plain-text flavor quotes.
+      </div>
+    </div>
+
+    <div class="tool-section">
+      <p class="tool-label">Storage</p>
+      <button class="tool-btn danger" id="clearCacheBtn" type="button">
+        <span>Clear Local Cache &amp; Reload</span>
+        <span>&#8635;</span>
+      </button>
+    </div>
+
+    <footer class="credit-footer">
+      <div><strong>List compiled by</strong> <a href="https://www.reddit.com/user/TerryTags/" target="_blank" rel="noopener noreferrer">u/TerryTags</a></div>
+      <div><strong>Viewer by</strong> <a href="https://www.reddit.com/user/Crisis_Averted/" target="_blank" rel="noopener noreferrer">u/Crisis_Averted</a> &amp; Gemini</div>
+      <div style="margin-top:6px;">Card data &amp; imagery via <a href="https://scryfall.com" target="_blank" rel="noopener noreferrer">Scryfall API</a>. Unofficial Fan Content; Magic: The Gathering is &copy; Wizards of the Coast.</div>
+    </footer>
+  </div>
+</aside>
+
+<!-- Full-Screen Compact Table View -->
+<div class="table-modal" id="tableModal" aria-label="Compact Table View">
+  <div class="drawer-head">
+    <div>
+      <h2 class="drawer-title">All 217 Unprinted Legends</h2>
+      <p class="drawer-sub">Click any card to open it in the full-card reader</p>
+    </div>
+    <button class="icon-btn" id="closeTableBtn" aria-label="Close table">
+      <svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="table-scroll">
+    <table class="archive-table">
+      <thead>
+        <tr>
+          <th style="width:24%;">Character</th>
+          <th style="width:46%;">Description</th>
+          <th style="width:30%;">Cards</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  const CHARACTERS = [{"n":"\"Brick Wall\" Balzano","d":"A rhox bodyguard.","c":["Security Rhox"]},{"n":"\"Doctor\" Zilky Grebbs","d":"A stitcher and \"doctor\".","c":["Rooftop Storm"]},{"n":"Aarsil the Blessed","d":"A regent of Bant who oversaw the unearthing of the Blade of Asha from the Twelve Trees of Valeron.","c":["Grizzled Leotau"]},{"n":"Abral, kithkin alchemist","d":"A kithkin alchemist on Shadowmoor who had some association with Whimwaders.","c":["Whimwader"]},{"n":"Admiral Scargruf","d":"An admiral in the Kavaron Memorial Navy.","c":["Devastating Onslaught"]},{"n":"Admiral Yelise","d":"Human woman and pirate admiral of the Azure Fleet.","c":["Azure Fleet Admiral","Crimson Fleet Commodore"]},{"n":"Adom Capashen, Benalish Commander","d":"A member of Clan Capashen during the Time Spiral Crisis.","c":["Even the Odds","Fury Sliver","Quilled Sliver","Spitting Sliver"]},{"n":"Adrasteia, Akroan Captain","d":"Named after one of the fates.","c":["Swift Response"]},{"n":"Adrian Adanto of Lujio","d":"A leader of the Legion of Dusk. Fort Adanto is named after him.","c":["Adanto Vanguard","Legion's Landing","Adanto, the First Fort","Regisaur Alpha"]},{"n":"Agmand Sarv, Azorius hussar","d":"The captain of the Lyev Column, the Azorius Senate's law enforcement branch. He was replaced by Dovin Baan.","c":["Krenko, Mob Boss","Martial Law"]},{"n":"Ailheen, Speaker of the Council","d":"A purist speaker who ordered the Elves of Deep Shadow banished.","c":["Elves of Deep Shadow"]},{"n":"Alante, Cleric of the Five Sacraments","d":"A vampire cleric of the Order of the Five Sacraments, a sect that favors trade with the Sun Empire over conquest.","c":["Bishop of Rebirth"]},{"n":"Alcarus, Selesnya archer","d":"An elven high priest and teacher at the Kasarna Training Grounds, whose family was killed in a Rakdos \"thrill-kill\" spree.","c":["Avenging Arrow","Sagittars' Volley","Skyline Predator"]},{"n":"Alene of Riverspan","d":"Villager of a new town built on the remains of a Phyrexian portal ship.","c":["Hinterland Harbor"]},{"n":"Alvaro, Dusk Legion researcher","d":"A Legion of Dusk member researching the mycoids.","c":["Thought Vessel"]},{"n":"Amautl, Knight of Atzokan","d":"Dinosaur knight of the Sun Empire.","c":["Bonded Horncrest"]},{"n":"Angus, survivor scout","d":"A survivor scout in the House.","c":["Shroudstomper","Sol Ring"]},{"n":"Antioxa, Drix elder","d":"A Drix elder.","c":["Radiant Summit","Vernal Fen"]},{"n":"Archangel Anthius","d":"After the damming of the River Toloron caused a lake to grow by Palmyra, Keepers of the Faith flocked to the city expecting the archangel Anthius to show up and cleanse the city of its sinners.","c":["Keepers of the Faith"]},{"n":"Arel, Unseen Whisperer","d":"In the new timeline she is a dissenter among the Atarka. She believes that the dragonlords are abusive tyrants and secretly searches for those who would oppose them.","c":["Berserkers' Onslaught","Embodiment of Spring","Highland Game","Lens of Clarity","Mindswipe","Trap Essence"]},{"n":"Argyle, Agency junior detective","d":"A junior member of the Ravnican Agency of Magicological Investigations.","c":["Kraul Whipcracker","Magnifying Glass"]},{"n":"Artinoq, Atzocan Archer","d":"A scout in the Emperor's Vanguard under the command of his father, Rouxil.","c":["Atzocan Archer"]},{"n":"Artonac, priest of Gix","d":"A priest in the Brotherhood of Gix during the Brothers' War who designed the Altar of Dementia.","c":["Altar of Dementia"]},{"n":"Ash Kronor, Keldon warlord","d":"A Keldon warlord.","c":["Tectonic Rift"]},{"n":"Askar, Temur scout","d":"A Temur scout killed by a dragon.","c":["Deceptive Frostkite"]},{"n":"Atiuru, Priest of the Verdant Sun","d":"Sun Empire priest of the Verdant Sun.","c":["Jungle Creeper"]},{"n":"Auntie Soot","d":"A boggart auntie from Shadowmoor. She wears an oil bowl atop her head, lighting a torch in it to begin her raids and continuing them until the torch burns out.","c":["Warren Torchmaster"]},{"n":"Aural, high cleric","d":"A batfolk cleric.","c":["Banishing Light"]},{"n":"Avaricta, Gitaxian Sective","d":"Avaricta oversees and directs the virologists and biomancers of the Progress Engine in charge of perfecting phyretic infection and its virulence.","c":["Blighted Agent","Corrupted Resolve"]},{"n":"Avenir the Petty","d":"An expert on revenge.","c":["Generous Gift"]},{"n":"Aznaph, Greenseeker","d":"A Yavimayan elf of post-apocalyptic Dominaria.","c":["Evil Eye of Urborg","Needlepeak Spider"]},{"n":"Baihir Torn-of-Ear (Dromoka mage)","d":"In the new timeline, an Ainok master mage of both the sunbringer and sandbringer traditions among the Dromoka. She was compleated by New Phyrexia's green-aligned Copper Host.","c":["Resupply","Self-Inflicted Wound","Tarkir Duneshaper"]},{"n":"Balur, Mardu warrior","d":"A Mardu Archer.","c":["Shocking Sharpshooter"]},{"n":"Bearand the Bold","d":"A character killed by kobolds.","c":["Crimson Kobolds"]},{"n":"Belko, owner of Titan's Keg tavern","d":"Owner and bartender of the Titan's Keg Tavern in Merrytown. Burned to death in the Tavern.","c":["Hammerfist Giant","Rain of Gore"]},{"n":"Bez, Pinnacle nature surveyor","d":"A nature surveyor for Pinnacle.","c":["Lashwhip Predator"]},{"n":"Big Ralph","d":"Author of a pioneer journal on Thunder Junction.","c":["Abraded Bluffs","Bristling Backwoods","Creosote Heath"]},{"n":"Bim, Lorehold mage-student","d":"A human Lorehold student.","c":["Serpentine Curve","Scrollshift"]},{"n":"Bishop Cawle of Elgaud","d":"Cleric in charge of the inquisitors of the Elgaud Grounds, serving the Lunarch Inquisition reluctantly. No match for Manfried Ulmach.","c":["Harvester of Souls"]},{"n":"Bo, Great Desert prospector","d":"A Great Desert Prospector, likely in the Jamuraan Great Desert.","c":["Galvanic Discharge"]},{"n":"Bodrick the Overconfident","d":"Killed by an Ohran Frostfang after mistaking it for a regular, cold-blooded snake.","c":["Ohran Frostfang"]},{"n":"Bolgon, Argivian surveyor","d":"An Argivian surveyor last seen entering a Sardian mine.","c":["Howling Mine"]},{"n":"Boyl Bucksalt, Storm Fleet swab","d":"A member of the Brazen Coalition.","c":["Highland Lake"]},{"n":"Brisco, river guide","d":"A rabbitfolk.","c":["High Stride"]},{"n":"Brygus the Brave","d":"A companion of a past Champion of the Sun. Killed by Tritons.","c":["Borderland Minotaur","Triton Shorethief"]},{"n":"Caliph Jan bin jan","d":"A Djinn, current Caliph of Wildfire.","c":["Emberwilde Caliph"]},{"n":"Calnan, Monoist assassin","d":"A Monoist assassin.","c":["Singularity Rupture","Tragic Trajectory"]},{"n":"Calydd, Kithkin Farmer","d":"A male kithkin farmer whose mind was studied by Jace Beleren while Etain stole a dream of a greater elemental.","c":["Cloudcrown Oak","Faebloom Trick","Mothdust Changeling","Needle Drop","Quill-Slinger Boggart"]},{"n":"Captain Brinely Rage","d":"A member of the Brazen Coalition.","c":["Run Aground","Strider Harness","Thundering Spineback"]},{"n":"Captain Mayav","d":"A captain in the Kavaron Memorial Navy.","c":["Invasive Maneuvers"]},{"n":"Captain Parrish","d":"A member of the Brazen Coalition and the captain of the Deadeye Fleet.","c":["Chart a Course"]},{"n":"Captain Velkarne","d":"A soldier who became a poet.","c":["Windborn Muse"]},{"n":"Cenna, ferry pilot","d":"A merrow.","c":["Riverguard's Reflexes"]},{"n":"Cevraya, Golgari shaman","d":"A leading Devkarin Elf in the Golgari Swarm. Passed over as matka by Izoni.","c":["Death's Presence","Fungal Rebirth","Gruesome Menagerie"]},{"n":"Chadir the Navigator","d":"A famous explorer who claimed to have traveled Zendikar \"twice over.\"","c":["Akoum Boulderfoot","Herald of Kozilek","Jagwasp Swarm"]},{"n":"Chagrach, Rakdos cursemage","d":"A Rakdos wizard.","c":["Nettling Curse"]},{"n":"Chakshi, Dawnchaser pilgrim","d":"One of the Dawnchaser Pilgrims.","c":["Sundial, Dawn Tyrant"]},{"n":"Chance Mulligan, wilderness guide","d":"A wilderness guide on Thunder Junction.","c":["Ambush Gigapede"]},{"n":"Chara Rebal","d":"An Oltec bat rider. Chararebal is a K'iche' Maya word meaning the track of a snake.","c":["Calamitous Cave-In"]},{"n":"Citamitzin, Sun Empire warrior","d":"A Sun Empire warrior.","c":["Scytheclaw Raptor"]},{"n":"Claire, batfolk astrologer","d":"A batfolk researcher of the Cosmos.","c":["Valley Flamecaller"]},{"n":"Colbo, Brazen Coalition surveyor","d":"A Brazen Coalition surveyor.","c":["Compass Gnome"]},{"n":"Commander Grozdan","d":"Aggressive minotaur commander of the Boros Kamen Fortress.","c":["Iron Bully"]},{"n":"Commander Yaszen of Boros","d":"A Boros skyknight who ascended through the ranks based on bravery and strategic thinking. Now superintendent of the Horizon Military Academy, and commander of its garrison.","c":["Knight Watch","Smelt-Ward Minotaur","Sacred Foundry"]},{"n":"Commodore Axurik","d":"Male ogre and pirate admiral of the Crimson Fleet west of Scrub Isle.","c":["Azure Fleet Admiral","Crimson Fleet Commodore"]},{"n":"Conyan the Great","d":"A military man who was raised as a spirit statue after his death.","c":["Raise the Past"]},{"n":"Corporal Dobbs","d":"An Icatian soldier who fled from the goblin forces, causing a panic that led to courts-martial.","c":["Goblin War Drums","Necrite"]},{"n":"Corporal Peter Douglas","d":"An Icatian corporal who fled from the goblin forces and was later court-martialed.","c":["Goblin War Drums"]},{"n":"Cosper Lowe of the Silbern Guard","d":"Captain of a detachment of local cathars in Stensia. Around the time of Avacyn's return he killed his stalker.","c":["Boarded Window","Ravenous Bloodseeker","Skillful Lunge"]},{"n":"Cryptwitch Merree","d":"A Rakdos Cultist who had a spat with Rakdos and disappeared. Her 'playthings' still linger, however.","c":["Cryptborn Horror"]},{"n":"Dafynne the Radiant","d":"A member of Marsden's party killed by a Shivan Dragon.","c":["Shivan Dragon"]},{"n":"Dakan, the first Kha","d":"First and mightiest kha of the Leonin on Mirrodin. Legends state that he took the Razor Fields from the beasts, built Taj-Nar, and crafted the Mask of Suns.","c":["Raksha Golden Cub"]},{"n":"Danfeng, Jeskai mage","d":"A Jeskai mage.","c":["Twin Bolt"]},{"n":"Daphne Vail, Diremoor first mate","d":"A member of the Brazen Coalition.","c":["Goblin Trailblazer"]},{"n":"Daram, Malamet marshal","d":"A Malamet warrior.","c":["Malamet Battle Glyph"]},{"n":"Darven, Mirran rebel","d":"Mirran rebel killed by his friend Malach.","c":["Awaken the Sleeper"]},{"n":"Daudi, Femeref tutor","d":"Their name is derived from the Swahili version of the name David, meaning \"beloved\".","c":["Enlightened Tutor"]},{"n":"Derilene, expedition porter","d":"A porter of the Queen's Bay Company.","c":["Gargantuan Leech","Skullcap Snail"]},{"n":"Diego, Brazen Coalition translator","d":"A translator in the Brazen Coalition.","c":["Dread Osseosaur"]},{"n":"Dierk, geistmage","d":"Geistmage who unsuccessfully tried to help Liliana Vess exorcising the Chain Veil. Killed by Eldrazi Werewolves, and zombified by Liliana.","c":["Dissipate","Explosive Apparatus","Second Guess","Spectral Flight"]},{"n":"Director Taiva","d":"The University Director at Strixhaven. He is known to be harsh at times. He is also described as high-strung and traumatized after the Phyrexian Invasion.","c":["Day of Judgment","Memory Lapse"]},{"n":"Dranach, Dire Fleet boatswain","d":"A member of the Brazen Coalition and Dire Fleet boatswain.","c":["Mephitic Draught","Relic's Roar"]},{"n":"Dravin, Gruul deserter","d":"Former member of the Gruul Clans who deserted after witnessing the might of a Blazing Archon.","c":["Blazing Archon"]},{"n":"Duvir, Mardu warrior","d":"A Mardu warrior who died fighting a dragon.","c":["Worthy Cost"]},{"n":"Eagan, seabonder","d":"Bonder.","c":["Phase Dolphin"]},{"n":"Ekken, Omenseeker navigator","d":"A human Omenseeker compleated by New Phyrexia's Chrome Host.","c":["Eyes of Gitaxias","Hengegate Pathway","Mistgate Pathway"]},{"n":"Elekh, vizier of embalming","d":"Vizier of Oketra.","c":["Mummy Paramount","Unraveling Mummy"]},{"n":"Elsen, Sea Gate survivor","d":"A survivor of the Battle of Sea Gate.","c":["Selective Obliteration"]},{"n":"Emire, director of the Saiba Futurists","d":"Director of the Saiba Futurists.","c":["Living Breakthrough","Mnemonic Sphere","Thundersteel Colossus"]},{"n":"Emperor Kavarus III","d":"Former emperor of the Kavaronic Federal Empire during the time that Kavaron was shattered.","c":["Command Tower"]},{"n":"Enforcer-Chief Ranaj","d":"Jovial chief of the Consulate Enforcers.","c":["Consulate Turret","Crackdown Construct","Harsh Scrutiny"]},{"n":"Ennor, mentalist","d":"A vedalken.","c":["Esper Charm","Vectis Dominator","Vedalken Ghoul"]},{"n":"Enslow, ghoulcaller of Nephalia","d":"Ghoulcaller inhabiting Nephalia's Erdwal, using the passages to travel from graf to graf — while also animating the bodies of those who run afoul of the Erdwal's other denizens.","c":["Diregraf Ghoul","Heartless Summoning","Morkrut Necropod"]},{"n":"Enwor, Sea Gate Expeditionary House","d":"A member of the Sea Gate Expeditionary House.","c":["Cragcrown Pathway","Sejiri Glacier","Sejiri Shelter","Timbercrown Pathway"]},{"n":"Epnokep, vizier of Bontu","d":"A huge and dour minotaur vizier of Bontu who serves within the Trial of Ambition by using fear magic to test the initiates.","c":["Scarab Feast"]},{"n":"Erin Nath, Omenport gravedigger","d":"A gravedigger in Omenport on Thunder Junction.","c":["Back in Town"]},{"n":"Erissa, bog witch","d":"The Keldon bog witch who raised Greel to become a horror.","c":["Bog Elemental","Contaminated Bond"]},{"n":"Ermaz, Abzan border guard","d":"An Abzan border guard.","c":["Formation Breaker"]},{"n":"Etha, vizier of invocations","d":"Former initiate of Rhet crop, now vizier of invocations.","c":["Drake Haven","Pull from Tomorrow"]},{"n":"Ethuk, Coppercoat mage","d":"Coppercoat mage.","c":["Coordinated Charge","Pacifism"]},{"n":"Ettovard, Tolarian Archivist","d":"Archivist on Tolaria.","c":["Candles of Leng","Think Twice"]},{"n":"Ezcul","d":"An Abzan warrior and earthcarver mage.","c":["Unburied Earthcarver"]},{"n":"Ezrith, Druid of the Dark Hours","d":"A druid of post-apocalyptic Dominaria, practicing necromantic magic.","c":["Cradle to Grave","Grave Peril","Mwonvuli Acid-Moss"]},{"n":"Faiso, Dromoka commander","d":"In the new timeline, Oret works for Faiso as a cartographer.","c":["Revealing Wind"]},{"n":"Faiz, inventor","d":"Inventor of the Dynavolt Tower for the Inventors' Fair.","c":["Dynavolt Tower"]},{"n":"Ferren Gibrar, Glint-Sleeves","d":"Inventor working for the Glint-Sleeves. A participant in the Inventors' Fair. Inventor of the stunningly beautiful and unquestioningly powerful Avishkari Chrome Mox, a jewel that provides a compact supply of aether to artifacts worn or carried.","c":["Chrome Mox"]},{"n":"Firemane Nevena","d":"A Boros angel who led a successful assault on a group of guildless rebels. After being chastised by Aurelia, she has distanced herself from the Boros Legion's leadership. She independently pursues her own vision of justice and punishment.","c":["Firemane Avenger"]},{"n":"First Rock Zaz","d":"A Sling-Gang goblin who was briefly named First Rock.","c":["Sling-Gang Lieutenant"]},{"n":"Fitzwhisker, otterfolk inventor","d":"An otterfolk inventor.","c":["Frogmite"]},{"n":"Galanda Feudkiller","d":"Foremost among giant arbiters. She holds court in an enormous bowl-shaped amphitheater in Lorwyn's mountains.","c":["Ancient Amphitheater","Feudkiller's Verdict"]},{"n":"Gamelen, Citanul Elder","d":"An important Elf from Argoth.","c":["Gaea's Anthem","Gaea's Cradle"]},{"n":"Gar-Tun, Mistvalley silverback","d":"A gorilla silverback.","c":["Declare Dominance"]},{"n":"General Aoha","d":"General to the First Emperor.","c":["Hand of Enlightenment"]},{"n":"General Khurzog","d":"A Sarpadian Orc General during the fall of the Sarpadian empires.","c":["Orcish Artillery","Orcish Spy"]},{"n":"General Tekvu","d":"A general in the Kavaron Memorial Navy.","c":["Weapons Manufacturing"]},{"n":"Ginsi the Thief","d":"A thief eaten by a crocodile.","c":["Sewer Crocodile"]},{"n":"Girdah, Abzan beastrider","d":"An Abzan beastrider.","c":["Jaws of Defeat"]},{"n":"Glogus, Golgari leechbreeder","d":"A Golgari leechbreeder.","c":["Slimy Dualleech"]},{"n":"Golas Mahr, black knight","d":"A Black Knight.","c":["Revered Dead"]},{"n":"Gond, hero of Safehold Taldwen","d":"Hero of Safehold Taldwen. A legendary Elf.","c":["Presence of Gond"]},{"n":"Grumble, rival marshstalker","d":"A ratfolk rival of Wick.","c":["Wick's Patrol"]},{"n":"Gyvan, thopter pilot","d":"An Urzan thopter pilot.","c":["Vindicate"]},{"n":"Hadaken, alchemist of Nephalia","d":"Necro-Alchemist living in Selhoff. Uses geist-fuelled engines to animate skaabs.","c":["Thunderbolt"]},{"n":"Hadde Moush, Luminary League","d":"Inventor working for the Luminary League and participant in the Inventors' Fair. Inventor of the Chromatic Lantern. Hadde noted that innovation requires insatiable curiosity and a good source of light.","c":["Chromatic Lantern"]},{"n":"Halmig, Order of Saint Traft","d":"Halmig had been away from the march of the Order of Saint Traft upon Thraben. When he had rejoined the march, he had been changed into something, more squirming thing than man, and Thalia had been forced to kill him.","c":["Dissension in the Ranks"]},{"n":"Hazena, spirit of House Emesh","d":"An Abzan Spirit Warrior of House Emesh.","c":["Furious Forebear"]},{"n":"Heng, Sultai ambassador","d":"A Sultai ambassador.","c":["Aggressive Negotiations"]},{"n":"Herzag, mayor of Havengul","d":"A corrupt merchant, who allows the illicit underground to flourish for his gain.","c":["Gone Missing"]},{"n":"Holux, Stronghold Racketeer","d":"An occupant of the Stronghold after it had appeared on Dominaria.","c":["Dash Hopes","Temporal Extortion"]},{"n":"Honoree Venya Sangmi, Reclusive Tinker","d":"Venya is a participant in the Inventors' Fair who spent a decade as a lecturer and inventor within the Consulate, specializing in advanced enforcer drone designs that increased efficiency.","c":["Sol Ring"]},{"n":"Hoto, temple guardian","d":"A budoka temple guard.","c":["Kami of the Hunt"]},{"n":"Illulia, Flamekin Soulstoke","d":"On Shadowmoor, the leader of the Nighthearth.","c":["Ashenmoor Cohort","Crumbling Ashes","Talara's Bane"]},{"n":"Imwita, Zhalfirin artificer","d":"An artificer killed by a rigged goblin artifact. Their name may be derived from Swahili mwita, meaning \"one who calls\".","c":["Goblin Tinkerer"]},{"n":"Isel, Master Carver","d":"A master carver who lived on Dominaria at the time of the Phyrexian Invasion. Known for his magic cameos.","c":["Bloodstone Cameo","Drake-Skull Cameo","Seashell Cameo","Tigereye Cameo","Troll-Horn Cameo"]},{"n":"Itzama the Crested","d":"A Sun Empire strategist and dinosaur expert, and Atlacan Huicintli's favorite lieutenant. A towering warrior named from the elaborate helmet she wears. She made the helm from the crested skull of a dinosaur that she claimed to have killed in an epic bare-handed wrestling match.","c":["Goring Ceratops","Nest Robber","Spreading Rot","Steadfast Armasaur","Temple Altisaur"]},{"n":"Ivash, Consulate inventor","d":"A young vedalken inventor employed with the Consulate air fleet, he specializes in airship design and construction.","c":["Foundry Assembler"]},{"n":"Iveta, rooftop runner","d":"May also be the same person as the owner of Iveta's Tavern.","c":["Millennial Gargoyle","Naturalize"]},{"n":"Jalina, Ikorian Bonder","d":"An Ikorian human bonded to a Wolverine Dinosaur.","c":["War-Trained Slasher"]},{"n":"Jana, Hellspur Thunderslinger","d":"A Hellspur who shot a sheriff on Thunder Junction.","c":["Shoot the Sheriff"]},{"n":"Jasi Ganin, master siphoner. \"The Ghost\"","d":"Jasi is one of the rare vedalken who sides with the renegades not only philosophically but through active rebellion.","c":["Ice Over"]},{"n":"Jehvani, Vahadar artificer","d":"Artificer competing in the Inventors' Fair.","c":["Larger Than Life"]},{"n":"Karasi, Mistrise provisioner","d":"A Temur trader who adopted a beast.","c":["Temur Tawnyback"]},{"n":"Karaz, outcast","d":"A vengeful outcast.","c":["Pestilent Haze"]},{"n":"Khestes the Adamant","d":"The closest ally of a former Champion of the Sun among the centaurs. He killed the giant Grinthax.","c":["Nessian Courser"]},{"n":"Kirada, Qarsi Overseer","d":"Custodian of Qarsi Palace. A native of the Sagu Jungle, she often travels with her trained baboons.","c":["Battle Mastery","Rite of the Serpent","Sibsig Icebreakers"]},{"n":"Kyliki of Havenwood","d":"A survivor of the Fall of the Sarpadian Empires, author of \"Havenwood Remembered\".","c":["Elven Fortress","Homarid Shaman"]},{"n":"Llanach, Captain of the Skyshroud Rangers","d":"A Skyshroud Elf who survived a Sliver attack at the time of the Time Spiral crisis.","c":["Might Sliver","Harmonic Sliver"]},{"n":"Lorb, frogfolk wizard","d":"A frogfolk wizard capable of weaving portals.","c":["Splash Portal"]},{"n":"Luphea of Setessa","d":"Author of Histories.","c":["Careless Celebrant","Infuriate","Nyx Herald"]},{"n":"Lysh, kithkin wickersmith","d":"A kithkin scarecrow-maker.","c":["Dread Tiller"]},{"n":"Merrik Aidar, Benalish Patrol","d":"A Benalish soldier who survived a Sliver attack.","c":["Darkheart Sliver","Lancer Sliver","Screeching Sliver","Sidewinder Sliver"]},{"n":"Mervin, Brazen Coalition Prospector","d":"A prospector for the Brazen Coalition.","c":["Synapse Necromage"]},{"n":"Minaldra, the Vizag Atum","d":"Most prominent member of the oracular cult known as the Vizag Atum, foretelling the End of the World. A tall, pale woman sitting in a perpetual trance.","c":["Forsaken Sanctuary","Scorch the Fields","Zombie Apocalypse"]},{"n":"Mister Lostspoons, Skulltown gossip","d":"An elder spirit inhabitant from Urborg.","c":["Feral Abomination"]},{"n":"Monihan, aerial surveyor","d":"An aerial surveyor who entered a sliver hive.","c":["Galerider Sliver"]},{"n":"Moran the Destroyer","d":"A giant on Lorwyn so powerful and menacing that only the greatest of treefolk, Broadbark and Odum, dared to challenge him. Their battle lasted for one hundred days until Moran was so exhausted he collapsed into namesleep.","c":["Indomitable Ancients"]},{"n":"Mwani, Mtenda Goatherd","d":"A famous Jamuraan goatherd whose name means \"Slayer of the Tree-Tall Mantis.\"","c":["Giant Mantis","Vaporous Djinn","Elven Cache","Feral Instinct","Firestorm Hellkite"]},{"n":"Naimah, Femeref Philosopher","d":"A Jamuraan philosopher. Their name is derived from the Arabic name Nailah, meaning successful.","c":["City of Solitude","Man-o'-War","Shimmering Efreet"]},{"n":"Nasath, Kishla fisher","d":"A Sultai fisher in the Gudul delta.","c":["Kishla Trawlers"]},{"n":"Neena, outland scout","d":"A scout. Possibly Dominarian.","c":["Taunting Sliver"]},{"n":"Nehra, inventor","d":"Developer of the Threshold Principle.","c":["Inventor's Apprentice","Trinisphere"]},{"n":"Nelli, Oltec didact","d":"An Oltec didact.","c":["Basking Capybara"]},{"n":"Nelo, Agency coroner","d":"A coroner working for the Ravnican Agency of Magicological Investigations.","c":["Macabre Restoration"]},{"n":"Neponem, vizier of Kefnet","d":"Vizier of Kefnet.","c":["Aerial Guide","Floodwaters"]},{"n":"Nikou, Joraga bard","d":"A Joraga Elf poet from the Tangled Vale in Bala Ged. Nikou has contributed over a hundred lines to the Chanter's Epics collection of bard-songs.","c":["Joraga Bard","Merfolk Seastalkers","Slaughter Cry","Stonework Puma"]},{"n":"Nitula, the Hunt Caller","d":"A Temur hunter. In the original timeline, the Hunt Caller of the Temur, who earned her title by fending off a pair of ogres singlehandedly.","c":["Summit Prowler","Scion of Glaciers","Summit Intimidator"]},{"n":"Noboru, Master Kitemaker","d":"A kitemaker who lives in Eigan Town.","c":["Araba Mothrider","Journeyer's Kite","Terashi's Grasp"]},{"n":"Nyoser, Gore-House ringleader","d":"Manager of the Gore House in Precinct Six.","c":["Skull Rend","Spawn of Rix Maadi"]},{"n":"Ol' Pangy","d":"A Robot Pangolin.","c":["Oreplate Pangolin"]},{"n":"Old Split-Tail","d":"A nezumi known for stealing a bundle of scrolls from the Minamo School four generations before the Kami War, which spawned the first generation of nezumi shamans.","c":["Nezumi Bone-Reader"]},{"n":"Ottavio d'Oro, Electoral Committee Speaker of Paliano","d":"Electoral Committee Speaker of Paliano.","c":["Illusion of Choice"]},{"n":"Pashadar Dirf, Goblin Flotilla Commander","d":"A goblin commander in Sarpadia, killed by merfolk.","c":["Vodalian Mage"]},{"n":"Paulin, trapper of Somberwald","d":"A former trapper. He was one of the few who were able to battle the Ashspawn, the transformed demons and devils of the Ashmouth.","c":["Festerhide Boar","Nettle Swine","Prey Upon","Shadowbeast Sighting"]},{"n":"Pav, Gremlin Watch","d":"Guard responsible for defending the Inventors' Fair from Gremlins.","c":["Terror of the Fairgrounds"]},{"n":"Pelener, chamberlain of Niv-Mizzet","d":"Niv-Mizzet's chamberlain, who relayed Madarrak the mission of discovering Erno Zslod and his focusing lens.","c":["Paralyzing Grasp"]},{"n":"Pytamun, Nef-tomb priest","d":"Former initiate of Nef crop, now a zombie priest.","c":["Grim Strider","Pursue Glory"]},{"n":"Quickwing, master flyer","d":"An aerial combat trainer.","c":["Dire Downdraft","Shrike Force"]},{"n":"Quyzl, chronarch prodigy","d":"An Izzet mage studying to be a chronarch.","c":["Ignorant Bliss","Stitch in Time"]},{"n":"Raf Gyel of the Quiver of Kessig","d":"Captain of the Quiver of Kessig, an order of cathars specializing in archery and long-range defense.","c":["Deranged Whelp","Erupting Dreadwolf","Smoldering Werewolf","Quilled Wolf"]},{"n":"Regent Maximum Taman IV","d":"Divine emperor of the Celestial Palatinate and head of Dynasty Taman.","c":["Brightspear Zealot","Honor","Radiant Strike"]},{"n":"Rhordon the Rageblood","d":"The Minotaur leader that battled Anax, and was killed by Keranos's steam elemental dragon shortly before the Great Revel.","c":["The Triumph of Anax"]},{"n":"Ritika, artificer","d":"Famed member of the Countless Gears inventor society, specializing in servo design.","c":["Servo Exhibition"]},{"n":"Saint Raban","d":"Founder of Avabruck's central cathedral, the Temple of Saint Raban. A legendary investigator and slayer of werewolves.","c":["Magnifying Glass","Ray of Revelation"]},{"n":"Samila, Murasa Expeditionary House","d":"A famed Murasan expedition leader. She has traveled with Elenar for years.","c":["Canopy Baloth","Daggerback Basilisk","Fissure Vent"]},{"n":"Sarnvax, Gitaxian sective","d":"Overseer of the sective of stitchers, splicers, and excisors who work in the creation of Uulbrek's horrors and compleated Mirrans.","c":["Mental Misstep","Minor Misstep","Reject Imperfection"]},{"n":"Shella, Knight of Zhalfir","d":"A Zhalfirin Askari knight who participated in the counter-invasion of New Phyrexia. Shella decapitated Vorinclex, saving Teferi Akosa's life.","c":["Inspired Charge"]},{"n":"Siara, the Dragon's Mouth","d":"A female human and chief among Silumgar's dragonspeakers.","c":["Damnable Pact","Gravepurge","Negate"]},{"n":"Sister Betje","d":"Author of Miracles of the Saints during the Dark Age. A Miracle Worker of the Church of Tal. Killed by Barl during the Battle of the Conclave.","c":["Malach of the Dawn","Miracle Worker"]},{"n":"Sitrik, birth priest","d":"One of the priests tending the vats of the Fourth Sphere and guiding the Phyrexian newts.","c":["Exhume","No Rest for the Wicked"]},{"n":"Slayer Kastinne","d":"A young and insane woman from Shadowgrange who considered herself a wandering monk. Demons killed her children and imprisoned their souls.","c":["Silverstrike","Soulcage Fiend"]},{"n":"Sphyr, Keelhauler lookout","d":"A Keelhauler lookout in the second Ghirapur Grand Prix.","c":["Locust Spray"]},{"n":"Stumphobbler Thuj, Orcish captain","d":"An orcish captain.","c":["Orcish Cannonade"]},{"n":"Suja Pavani, Aetherological Society and League of Aeronauts","d":"A participant in the Inventors' Fair, inventor of the Avishkari Cloudstone Curio.","c":["Cloudstone Curio"]},{"n":"Taklai, Mardu ragesinger","d":"In the current timeline, a Kolaghan warrior who became a Mardu convoy member.","c":["Act of Treason","Rugged Highlands","Impact Tremors"]},{"n":"Tarvik Relicsmasher","d":"A giant on Shadowmoor who awoke from namesleep with the belief that trinkets and machines caused all the world's problems.","c":["Smash to Smithereens"]},{"n":"Thxmir, Machine Legion scout","d":"A Phyrexian scout who invaded Kaladesh during the New Phyrexian Invasion.","c":["Fairgrounds Trumpeter"]},{"n":"Thyrogog of the Ashlands","d":"A minotaur warlord and progenitor of the Felhide Minotaurs. The tale of his defeat and the loss of his great axe Goremaster is recounted in The Theriad.","c":["Felhide Minotaur"]},{"n":"Tocatztli, the seven-legged","d":"A seven-legged humanoid spider that is said to have created the night sky.","c":["Compost"]},{"n":"Toothlicker Harj, Orcish Captain","d":"An orc captain during the Ice Age.","c":["Orcish Cannoneers","Orcish Farmer"]},{"n":"Toxayac, Sun Empire Historian","d":"Sun Empire historian. Toxayac is a Nahuatl word meaning \"face.\"","c":["Thrashing Brontodon"]},{"n":"Turk Two Coins, Ruthless Knave","d":"Turk lives for plunder and glory as one of the Fathom Fleet's lead boarders, crushing resistance on captured ships by force or fear.","c":["Ruthless Knave"]},{"n":"Tyron, Slickshot Duelist","d":"A Slickshot on Thunder Junction.","c":["Trick Shot"]},{"n":"Tywanna, Shaper Guildmage","d":"A Zhalfirin woman and Shaper Guildmage.","c":["Spectral Guardian"]},{"n":"Ulix, Eumidian terrademolitionist","d":"A Eumidian planet demolitionist.","c":["Planetary Annihilation"]},{"n":"Underling Ethu","d":"A Phyrexian underling who gave a report which signaled the end of the Mirran-Phyrexian War.","c":["War Report"]},{"n":"Uruna, Mardu lieutenant","d":"A Mardu warrior.","c":["Hardened Tactician"]},{"n":"Uulbrek, Gitaxian Sective","d":"Manages xenomorphology and experimentation in the creation of horrors. Employs the Gitaxian Standard of Purity to measure compleation.","c":["Watchful Blisterzoa"]},{"n":"Velisha, Shaper of Highbranch","d":"Velisha is a shaper who weaves nature magic and guides her forest tribe of Highbranch.","c":["Merfolk Branchwalker"]},{"n":"Vessifrus, flamekin demagogue","d":"An upstart looking to inspire rebellion among the flamekin. Led his army in an uprising against the tyranny of the beauty-obsessed elves of Gilt-Leaf Wood, who responded by severing his ties to the plane's mana.","c":["Consuming Bonfire","Flamekin Bladewhirl","Lace with Moonglove","Shared Animosity"]},{"n":"Viceroy Elia Sotonores","d":"Viceroy of Fort Adanto. Since her brother Lucaz Sotonores was killed by Dennan Bentblade, she has a hatred for the Brazen Coalition.","c":["Vicious Conquistador"]},{"n":"Viprikti, thopterist","d":"One of the renegade artificers that joined Pia Nalaar in a display of the renegade symbol before the Inventors' Fair.","c":["Foundry Screecher"]},{"n":"Xathi the Infallible","d":"A female human dragonslayer employed to kill Silumgar's rivals. The dragonlord also employs a host of ministers to watch her, fearing potential betrayal.","c":["Coat with Venom","Death Wind"]},{"n":"Xorin, Architect of Will","d":"An Esper human archmage of the wizard's sect known as the Architects of Will.","c":["Gather Specimens"]},{"n":"Yeyetzi, Sun Empire sergeant","d":"A Sun Empire sergeant who reached the Core.","c":["Stalwart Speartail"]},{"n":"Yon Basrel, Oran-Rief survivalist","d":"A human from the forest of Oran-Rief. No one has seen more of Zendikar's woodland than Yon Basrel. His knowledge of the pressure points of every creature on Zendikar is unparalleled.","c":["Boulder Salvo","Crash of Rhino Beetles","Demolish","Grazing Gladehart"]},{"n":"Zhiada, Dirgur protector","d":"The female human head warrior at Dirgur Sanctuary.","c":["Strongarm Monk"]},{"n":"Zunak, Selesnya strategist","d":"A human teacher at the Kasarna Training Grounds, formerly an Azorius strategist.","c":["Eyes in the Skies"]}];
+
+  // Confirmed DFC back-face -> canonical front-face mapping
+  const DFC_BACK_MAP = {
+    "Adanto, the First Fort": { front: "Legion's Landing", face: 1 },
+    "Mistgate Pathway": { front: "Hengegate Pathway", face: 1 },
+    "Sejiri Glacier": { front: "Sejiri Shelter", face: 1 },
+    "Timbercrown Pathway": { front: "Cragcrown Pathway", face: 1 },
+    "Erupting Dreadwolf": { front: "Smoldering Werewolf", face: 1 },
+    "Hand of Enlightenment": { front: "Era of Enlightenment", face: 1 },
+    "Living Breakthrough": { front: "Inventive Iteration", face: 1 }
+  };
+
+  // Explicit printing set hints for faster first-hit reprint resolution
+  const SLIDE_SET_HINTS = {
+    "Gyvan, thopter pilot::Vindicate": "brc",
+    "Hadaken, alchemist of Nephalia::Thunderbolt": "avr",
+    "Ferren Gibrar, Glint-Sleeves::Chrome Mox": "mps",
+    "Hadde Moush, Luminary League::Chromatic Lantern": "mps",
+    "Honoree Venya Sangmi, Reclusive Tinker::Sol Ring": "mps",
+    "Suja Pavani, Aetherological Society and League of Aeronauts::Cloudstone Curio": "mps",
+    "Angus, survivor scout::Sol Ring": "dsc",
+    "Argyle, Agency junior detective::Magnifying Glass": "mkm",
+    "Saint Raban::Magnifying Glass": "soi"
+  };
+
+  const CACHE_KEY_CARDS = "ul_v3_cards";
+  const CACHE_KEY_SLIDES = "ul_v3_slides";
+  const CACHE_KEY_POS = "ul_v3_pos";
+
+  // Build flat slides array & helper lookups
+  const SLIDES = [];
+  const CHAR_FIRST_SLIDE = [];
+  CHARACTERS.forEach((ch, ci) => {
+    CHAR_FIRST_SLIDE.push(SLIDES.length);
+    ch.c.forEach((cardName, k) => {
+      const dfcInfo = DFC_BACK_MAP[cardName];
+      const canonical = dfcInfo ? dfcInfo.front : cardName;
+      const defaultFace = dfcInfo ? dfcInfo.face : 0;
+      SLIDES.push({
+        idx: SLIDES.length,
+        ci,
+        charName: ch.n,
+        charDesc: ch.d,
+        cardName,
+        canonical,
+        defaultFace,
+        cardInChar: k,
+        charCardCount: ch.c.length,
+        slideKey: ch.n + "::" + cardName,
+        slug: slugify(ch.n + "-" + cardName)
+      });
+    });
+  });
+
+  const UNIQUE_CANONICAL = Array.from(new Set(SLIDES.map(s => s.canonical)));
+
+  function slugify(str) {
+    return str.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  }
+
+  function escapeRegex(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  // Extract high-signal regex matchers for character names in flavor text
+  const TITLE_WORDS = new Set([
+    "admiral", "archangel", "auntie", "big", "bishop", "caliph", "captain",
+    "commander", "commodore", "corporal", "cryptwitch", "director", "doctor",
+    "emperor", "enforcer-chief", "firemane", "first", "rock", "general",
+    "honoree", "mister", "old", "ol", "regent", "saint", "sister", "slayer",
+    "underling", "viceroy", "the", "of", "in", "a", "an", "and", "iii", "iv",
+    "brick", "wall", "two", "coins", "maximum", "stumphobbler", "toothlicker"
+  ]);
+
+  function getMatchTokens(charName) {
+    // Special explicit overrides where standard splitting could be ambiguous
+    const overrides = {
+      "Corporal Peter Douglas": ["douglas"],
+      "Corporal Dobbs": ["dobbs"],
+      "Caliph Jan bin jan": ["jan bin jan", "caliph"],
+      "Old Split-Tail": ["split-tail"],
+      "Ol' Pangy": ["pangy"],
+      '"Brick Wall" Balzano': ["balzano"],
+      '"Doctor" Zilky Grebbs': ["grebbs", "zilky"],
+      "Honoree Venya Sangmi, Reclusive Tinker": ["sangmi", "venya"],
+      "Baihir Torn-of-Ear (Dromoka mage)": ["baihir"],
+      "Viceroy Elia Sotonores": ["sotonores", "elia"],
+      'Jasi Ganin, master siphoner. "The Ghost"': ["ganin", "jasi"],
+      "Regent Maximum Taman IV": ["taman"],
+      "Emperor Kavarus III": ["kavarus"],
+      "Turk Two Coins, Ruthless Knave": ["turk"],
+      "First Rock Zaz": ["zaz"]
+    };
+    if (overrides[charName]) return overrides[charName];
+
+    const primary = charName.split(",")[0].replace(/[""'()]/g, " ").trim();
+    const parts = primary.split(/\s+/).filter(Boolean);
+    const filtered = parts.filter(w => !TITLE_WORDS.has(w.toLowerCase()));
+    const picks = filtered.length ? filtered : parts;
+    // Prefer the most distinctive (longest or surname/first name) tokens
+    return picks.map(w => w.toLowerCase());
+  }
+
+  function flavorMatchesCharacter(flavorText, charName) {
+    if (!flavorText) return false;
+    const tokens = getMatchTokens(charName);
+    return tokens.some(tok => {
+      const re = new RegExp("\\b" + escapeRegex(tok) + "\\b", "i");
+      return re.test(flavorText);
+    });
+  }
+
+  // Compact card object stored in memory & localStorage
+  function compactCard(raw) {
+    if (!raw) return null;
+    const faces = [];
+    if (Array.isArray(raw.card_faces) && raw.card_faces.length >= 2 && raw.card_faces[0].image_uris) {
+      raw.card_faces.forEach(f => {
+        faces.push({
+          name: f.name || raw.name,
+          img: (f.image_uris && (f.image_uris.normal || f.image_uris.large || f.image_uris.png)) || "",
+          flavor: f.flavor_text || ""
+        });
+      });
+    } else {
+      const img = (raw.image_uris && (raw.image_uris.normal || raw.image_uris.large || raw.image_uris.png)) || "";
+      let flavor = raw.flavor_text || "";
+      if (!flavor && Array.isArray(raw.card_faces)) {
+        flavor = raw.card_faces.map(f => f.flavor_text).filter(Boolean).join("\n—\n");
+      }
+      faces.push({ name: raw.name, img, flavor });
+    }
+    return {
+      name: raw.name,
+      set: (raw.set || "").toUpperCase(),
+      setName: raw.set_name || "",
+      year: raw.released_at ? raw.released_at.slice(0, 4) : "",
+      uri: raw.scryfall_uri || ("https://scryfall.com/search?q=!" + encodeURIComponent('"' + raw.name + '"')),
+      faces
+    };
+  }
+
+  // Persistent caches
+  let cardCache = {};
+  let slideCache = {};
+  let saveTimer = null;
+
+  function loadCaches() {
+    try {
+      const c = localStorage.getItem(CACHE_KEY_CARDS);
+      if (c) cardCache = JSON.parse(c) || {};
+      const s = localStorage.getItem(CACHE_KEY_SLIDES);
+      if (s) slideCache = JSON.parse(s) || {};
+    } catch (_) {
+      cardCache = {};
+      slideCache = {};
+    }
+  }
+
+  function scheduleSave() {
+    if (saveTimer) return;
+    saveTimer = setTimeout(() => {
+      saveTimer = null;
+      try {
+        localStorage.setItem(CACHE_KEY_CARDS, JSON.stringify(cardCache));
+        localStorage.setItem(CACHE_KEY_SLIDES, JSON.stringify(slideCache));
+      } catch (_) {
+        // Ignore storage quota errors gracefully
+      }
+    }, 600);
+  }
+
+  loadCaches();
+
+  // State
+  let currentIdx = 0;
+  let activeFace = 0;
+  let flavorOpen = false;
+  let filterMode = "all";
+  let activeLetter = "";
+  let searchQuery = "";
+  let inFlightSlides = new Set();
+  let reprintQueue = [];
+  let reprintWorkerRunning = false;
+  let preloadedUrls = new Set();
+
+  // Restore position from URL hash or localStorage
+  function initPosition() {
+    const hash = window.location.hash.replace(/^#/, "");
+    if (hash) {
+      const mSlide = hash.match(/^slide=(\d+)$/);
+      if (mSlide) {
+        const n = parseInt(mSlide[1], 10) - 1;
+        if (n >= 0 && n < SLIDES.length) return n;
+      }
+      const mCard = hash.match(/^card=(.+)$/);
+      if (mCard) {
+        const slug = decodeURIComponent(mCard[1]);
+        const found = SLIDES.findIndex(s => s.slug === slug);
+        if (found >= 0) return found;
+      }
+    }
+    try {
+      const saved = parseInt(localStorage.getItem(CACHE_KEY_POS) || "0", 10);
+      if (!Number.isNaN(saved) && saved >= 0 && saved < SLIDES.length) return saved;
+    } catch (_) {}
+    return 0;
+  }
+
+  // DOM refs
+  const stageEl = document.getElementById("stage");
+  const cardTrackEl = document.getElementById("cardTrack");
+  const cardImgEl = document.getElementById("cardImg");
+  const cardSkeletonEl = document.getElementById("cardSkeleton");
+  const skelNameEl = document.getElementById("skelName");
+  const flipBtn = document.getElementById("flipBtn");
+  const edgeLeftEl = document.getElementById("edgeLeft");
+  const edgeRightEl = document.getElementById("edgeRight");
+  const charNameEl = document.getElementById("charName");
+  const charDescEl = document.getElementById("charDesc");
+  const multiDotsEl = document.getElementById("multiDots");
+  const flavorBoxEl = document.getElementById("flavorBox");
+  const flavorToggleBtn = document.getElementById("flavorToggleBtn");
+  const cardMetaEl = document.getElementById("cardMeta");
+  const scryfallLinkEl = document.getElementById("scryfallLink");
+  const posBtn = document.getElementById("posBtn");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+
+  const backdropEl = document.getElementById("backdrop");
+  const searchDrawer = document.getElementById("searchDrawer");
+  const toolsDrawer = document.getElementById("toolsDrawer");
+  const tableModal = document.getElementById("tableModal");
+  const searchInput = document.getElementById("searchInput");
+  const searchClearBtn = document.getElementById("searchClearBtn");
+  const filterAllBtn = document.getElementById("filterAllBtn");
+  const filterMultiBtn = document.getElementById("filterMultiBtn");
+  const resultCountEl = document.getElementById("resultCount");
+  const azBarEl = document.getElementById("azBar");
+  const indexListEl = document.getElementById("indexList");
+
+  const cacheBarFill = document.getElementById("cacheBarFill");
+  const cacheStatusText = document.getElementById("cacheStatusText");
+  const reprintStatusText = document.getElementById("reprintStatusText");
+  const copyLinkBtn = document.getElementById("copyLinkBtn");
+  const openCharScryfallBtn = document.getElementById("openCharScryfallBtn");
+  const toggleChunksBtn = document.getElementById("toggleChunksBtn");
+  const chunksChevron = document.getElementById("chunksChevron");
+  const chunkListEl = document.getElementById("chunkList");
+  const clearCacheBtn = document.getElementById("clearCacheBtn");
+  const toastEl = document.getElementById("toast");
+
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+  }
+
+  function updateCacheStats() {
+    const cachedCount = UNIQUE_CANONICAL.filter(k => Boolean(cardCache[k])).length;
+    const total = UNIQUE_CANONICAL.length;
+    const pct = Math.round((cachedCount / total) * 100);
+    cacheBarFill.style.width = pct + "%";
+    cacheStatusText.textContent = cachedCount + " / " + total + " cards cached";
+    const resolvedCount = Object.values(slideCache).filter(v => v && v.resolved).length;
+    reprintStatusText.textContent = resolvedCount + " reprints matched";
+  }
+
+  function getSlideCardData(slide) {
+    const sc = slideCache[slide.slideKey];
+    if (sc && sc.card) return sc.card;
+    return cardCache[slide.canonical] || null;
+  }
+
+  function pickDisplayFace(card, slide) {
+    if (!card || !card.faces || card.faces.length <= 1) return 0;
+    // Check if listed cardName matches a specific face name
+    const lowerTarget = slide.cardName.toLowerCase();
+    const byName = card.faces.findIndex(f => (f.name || "").toLowerCase() === lowerTarget);
+    if (byName >= 0) return byName;
+    // Check if one face's flavor matches the character
+    const byFlavor = card.faces.findIndex(f => flavorMatchesCharacter(f.flavor, slide.charName));
+    if (byFlavor >= 0) return byFlavor;
+    return slide.defaultFace < card.faces.length ? slide.defaultFace : 0;
+  }
+
+  function highlightCharacter(text, charName) {
+    let safe = escapeHtml(text);
+    const tokens = getMatchTokens(charName);
+    tokens.forEach(tok => {
+      if (tok.length < 2) return;
+      const re = new RegExp("\\b(" + escapeRegex(tok) + ")\\b", "gi");
+      safe = safe.replace(re, "<mark>$1</mark>");
+    });
+    return safe;
+  }
+
+  function preloadImage(url) {
+    if (!url || preloadedUrls.has(url)) return;
+    preloadedUrls.add(url);
+    const img = new Image();
+    img.decoding = "async";
+    img.src = url;
+  }
+
+  function renderCurrentSlide(resetFace = true) {
+    const slide = SLIDES[currentIdx];
+    const card = getSlideCardData(slide);
+
+    if (resetFace) {
+      activeFace = pickDisplayFace(card, slide);
+    }
+
+    // Character & lore text
+    charNameEl.textContent = slide.charName;
+    charDescEl.textContent = slide.charDesc;
+
+    // Multi-card dots
+    if (slide.charCardCount > 1) {
+      multiDotsEl.classList.add("visible");
+      const firstSlideIdx = CHAR_FIRST_SLIDE[slide.ci];
+      let html = '<span class="multi-count">' + (slide.cardInChar + 1) + "/" + slide.charCardCount + "</span>";
+      for (let i = 0; i < slide.charCardCount; i++) {
+        const target = firstSlideIdx + i;
+        html += '<button type="button" class="dot-btn' + (i === slide.cardInChar ? " active" : "") + '" data-jump="' + target + '" aria-label="Card ' + (i + 1) + ' of ' + slide.charCardCount + '"></button>';
+      }
+      multiDotsEl.innerHTML = html;
+    } else {
+      multiDotsEl.classList.remove("visible");
+      multiDotsEl.innerHTML = "";
+    }
+
+    // Position pill in bottom dock
+    const firstLetter = (slide.charName.replace(/^[^A-Za-z]+/, "")[0] || "#").toUpperCase();
+    posBtn.textContent = (currentIdx + 1) + " / " + SLIDES.length + " · " + firstLetter;
+
+    // Update current character Scryfall link in Tools drawer
+    const chCards = CHARACTERS[slide.ci].c.map(c => '!"' + (DFC_BACK_MAP[c] ? DFC_BACK_MAP[c].front : c) + '"');
+    openCharScryfallBtn.href = "https://scryfall.com/search?as=full&q=" + encodeURIComponent(chCards.join(" OR "));
+
+    // Save position & hash quietly
+    try { localStorage.setItem(CACHE_KEY_POS, String(currentIdx)); } catch (_) {}
+
+    if (card) {
+      const face = card.faces[activeFace] || card.faces[0];
+      const hasMultipleFaces = card.faces.length > 1;
+      flipBtn.classList.toggle("visible", hasMultipleFaces);
+
+      // Image rendering
+      if (face.img) {
+        if (cardImgEl.getAttribute("data-src") !== face.img) {
+          cardImgEl.classList.remove("loaded");
+          cardSkeletonEl.classList.remove("hidden");
+          skelNameEl.textContent = slide.cardName;
+          cardImgEl.setAttribute("data-src", face.img);
+          cardImgEl.alt = face.name + " (" + slide.charName + ")";
+          cardImgEl.src = face.img;
+        } else if (cardImgEl.complete && cardImgEl.naturalWidth > 0) {
+          cardImgEl.classList.add("loaded");
+          cardSkeletonEl.classList.add("hidden");
+        }
+      }
+
+      // Meta line
+      const scState = slideCache[slide.slideKey];
+      const resolving = inFlightSlides.has(slide.slideKey);
+      const setStr = card.set ? (card.set + (card.year ? " · " + card.year : "")) : "";
+      cardMetaEl.innerHTML = "<strong>" + escapeHtml(face.name || slide.cardName) + "</strong>" +
+        (setStr ? " &middot; " + escapeHtml(setStr) : "") +
+        (resolving ? " &middot; <em>matching print…</em>" : "");
+
+      scryfallLinkEl.href = card.uri;
+
+      // Optional plain-text flavor box (only visible when user taps Aa)
+      if (face.flavor) {
+        flavorBoxEl.innerHTML = highlightCharacter(face.flavor, slide.charName);
+      } else {
+        flavorBoxEl.innerHTML = "<span style='color:var(--text-dim);font-style:normal;'>No flavor text on this face.</span>";
+      }
+      flavorBoxEl.classList.toggle("open", flavorOpen);
+
+      // Check if we need reprint mismatch resolution for this slide
+      if (!scState && !inFlightSlides.has(slide.slideKey)) {
+        const anyFaceMatches = card.faces.some(f => flavorMatchesCharacter(f.flavor, slide.charName));
+        const hintSet = SLIDE_SET_HINTS[slide.slideKey];
+        const wrongHintSet = hintSet && card.set.toLowerCase() !== hintSet;
+        if (!anyFaceMatches || wrongHintSet) {
+          enqueueReprintResolve(slide, true);
+        } else {
+          slideCache[slide.slideKey] = { checked: true, resolved: false };
+          scheduleSave();
+        }
+      }
+    } else {
+      flipBtn.classList.remove("visible");
+      cardImgEl.classList.remove("loaded");
+      cardImgEl.removeAttribute("data-src");
+      cardImgEl.removeAttribute("src");
+      cardSkeletonEl.classList.remove("hidden");
+      skelNameEl.textContent = slide.cardName;
+      cardMetaEl.innerHTML = "<strong>" + escapeHtml(slide.cardName) + "</strong> &middot; Loading…";
+      scryfallLinkEl.href = "https://scryfall.com/search?q=!" + encodeURIComponent('"' + slide.canonical + '"');
+      flavorBoxEl.innerHTML = "<span style='color:var(--text-dim);font-style:normal;'>Loading flavor text…</span>";
+      flavorBoxEl.classList.toggle("open", flavorOpen);
+
+      fetchSingleCardImmediate(slide);
+    }
+
+    // Prefetch neighbors (±3)
+    prefetchNeighbors(currentIdx);
+  }
+
+  cardImgEl.addEventListener("load", () => {
+    cardImgEl.classList.add("loaded");
+    cardSkeletonEl.classList.add("hidden");
+  });
+
+  cardImgEl.addEventListener("error", () => {
+    skelNameEl.textContent = SLIDES[currentIdx].cardName;
+    cardSkeletonEl.classList.remove("hidden");
+  });
+
+  // ── Scryfall Fetch & Polite Rate-Limited Engine ──────────────────
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  let lastApiCall = 0;
+
+  async function politeFetch(url, options) {
+    const now = Date.now();
+    const wait = Math.max(0, 120 - (now - lastApiCall));
+    if (wait > 0) await sleep(wait);
+    lastApiCall = Date.now();
+    return fetch(url, options);
+  }
+
+  async function fetchSingleCardImmediate(slide) {
+    if (inFlightSlides.has("base::" + slide.canonical)) return;
+    inFlightSlides.add("base::" + slide.canonical);
+    try {
+      const hintSet = SLIDE_SET_HINTS[slide.slideKey];
+      const url = hintSet
+        ? "https://api.scryfall.com/cards/named?exact=" + encodeURIComponent(slide.canonical) + "&set=" + encodeURIComponent(hintSet)
+        : "https://api.scryfall.com/cards/named?exact=" + encodeURIComponent(slide.canonical);
+      let res = await politeFetch(url);
+      if (!res.ok) {
+        // Fallback: search by exact face name (handles any DFC back face cleanly)
+        res = await politeFetch("https://api.scryfall.com/cards/search?q=" + encodeURIComponent('!"' + slide.cardName + '"'));
+        if (res.ok) {
+          const j = await res.json();
+          if (j.data && j.data.length) {
+            const c = compactCard(j.data[0]);
+            cardCache[slide.canonical] = c;
+            if (hintSet) slideCache[slide.slideKey] = { checked: true, resolved: true, card: c };
+            scheduleSave();
+            updateCacheStats();
+          }
+        }
+      } else {
+        const raw = await res.json();
+        const c = compactCard(raw);
+        if (hintSet) {
+          slideCache[slide.slideKey] = { checked: true, resolved: true, card: c };
+          if (!cardCache[slide.canonical]) cardCache[slide.canonical] = c;
+        } else {
+          cardCache[slide.canonical] = c;
+        }
+        scheduleSave();
+        updateCacheStats();
+      }
+    } catch (_) {
+      // Network hiccup; user can still navigate
+    } finally {
+      inFlightSlides.delete("base::" + slide.canonical);
+      if (SLIDES[currentIdx].canonical === slide.canonical) {
+        renderCurrentSlide(true);
+      }
+    }
+  }
+
+  function enqueueReprintResolve(slide, highPriority = false) {
+    if (inFlightSlides.has(slide.slideKey) || slideCache[slide.slideKey]) return;
+    if (reprintQueue.some(item => item.slideKey === slide.slideKey)) return;
+    if (highPriority) reprintQueue.unshift(slide);
+    else reprintQueue.push(slide);
+    runReprintWorker();
+  }
+
+  async function runReprintWorker() {
+    if (reprintWorkerRunning) return;
+    reprintWorkerRunning = true;
+    while (reprintQueue.length > 0) {
+      const slide = reprintQueue.shift();
+      if (slideCache[slide.slideKey]) continue;
+      inFlightSlides.add(slide.slideKey);
+      if (SLIDES[currentIdx].slideKey === slide.slideKey) renderCurrentSlide(false);
+
+      try {
+        const hintSet = SLIDE_SET_HINTS[slide.slideKey];
+        let matched = null;
+
+        // Fast path: if explicit set hint exists, fetch that exact set directly
+        if (hintSet) {
+          const r = await politeFetch(
+            "https://api.scryfall.com/cards/named?exact=" + encodeURIComponent(slide.canonical) + "&set=" + encodeURIComponent(hintSet)
+          );
+          if (r.ok) {
+            const c = compactCard(await r.json());
+            if (c && c.faces.some(f => flavorMatchesCharacter(f.flavor, slide.charName))) {
+              matched = c;
+            }
+          }
+        }
+
+        // General path: query all English printings of this card
+        if (!matched) {
+          const q = '!"' + slide.canonical + '" unique:prints lang:en -is:artseries';
+          const r = await politeFetch("https://api.scryfall.com/cards/search?q=" + encodeURIComponent(q));
+          if (r.ok) {
+            const j = await r.json();
+            const prints = (j.data || []).map(raw => ({ raw, c: compactCard(raw) }));
+            const candidates = prints.filter(p =>
+              p.c && p.c.faces.some(f => flavorMatchesCharacter(f.flavor, slide.charName))
+            );
+            if (candidates.length > 0) {
+              // Score candidates: prefer paper, non-oversized, non-memorabilia, crisp scan
+              candidates.sort((a, b) => {
+                const score = item => {
+                  let s = 0;
+                  if (!item.raw.digital) s += 40;
+                  if (!item.raw.oversized) s += 20;
+                  if (item.raw.set_type !== "memorabilia") s += 15;
+                  if (hintSet && item.raw.set === hintSet) s += 100;
+                  if (item.raw.highres_image) s += 10;
+                  return s;
+                };
+                return score(b) - score(a);
+              });
+              matched = candidates[0].c;
+            }
+          }
+        }
+
+        if (matched) {
+          slideCache[slide.slideKey] = { checked: true, resolved: true, card: matched };
+          matched.faces.forEach(f => preloadImage(f.img));
+        } else {
+          slideCache[slide.slideKey] = { checked: true, resolved: false };
+        }
+        scheduleSave();
+        updateCacheStats();
+      } catch (_) {
+        // Leave unchecked so it can retry later
+      } finally {
+        inFlightSlides.delete(slide.slideKey);
+        if (SLIDES[currentIdx].slideKey === slide.slideKey) {
+          renderCurrentSlide(true);
+        }
+      }
+      await sleep(220);
+    }
+    reprintWorkerRunning = false;
+  }
+
+  function prefetchNeighbors(idx) {
+    const offsets = [1, -1, 2, -2, 3];
+    offsets.forEach(off => {
+      const ni = (idx + off + SLIDES.length) % SLIDES.length;
+      const s = SLIDES[ni];
+      const c = getSlideCardData(s);
+      if (c) {
+        const fIdx = pickDisplayFace(c, s);
+        if (c.faces[fIdx]) preloadImage(c.faces[fIdx].img);
+        // Queue reprint check proactively for immediate next/prev cards
+        if (Math.abs(off) <= 2 && !slideCache[s.slideKey]) {
+          const matches = c.faces.some(f => flavorMatchesCharacter(f.flavor, s.charName));
+          const hintSet = SLIDE_SET_HINTS[s.slideKey];
+          if (!matches || (hintSet && c.set.toLowerCase() !== hintSet)) {
+            enqueueReprintResolve(s, false);
+          }
+        }
+      }
+    });
+  }
+
+  // Background 75-card /cards/collection batcher
+  async function startBackgroundBatchCache() {
+    const missing = UNIQUE_CANONICAL.filter(name => !cardCache[name]);
+    if (missing.length === 0) {
+      updateCacheStats();
+      return;
+    }
+
+    // Small initial pause so Slide #1 gets full priority
+    await sleep(450);
+
+    for (let i = 0; i < missing.length; i += 75) {
+      const batch = missing.slice(i, i + 75);
+      try {
+        const res = await fetch("https://api.scryfall.com/cards/collection", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            identifiers: batch.map(name => ({ name }))
+          })
+        });
+        if (res.ok) {
+          const json = await res.json();
+          (json.data || []).forEach(raw => {
+            const c = compactCard(raw);
+            if (!c) return;
+            // Store under full name and front-face name
+            cardCache[raw.name] = c;
+            if (raw.name.includes(" // ")) {
+              const front = raw.name.split(" // ")[0];
+              cardCache[front] = c;
+            }
+          });
+          scheduleSave();
+          updateCacheStats();
+          prefetchNeighbors(currentIdx);
+          if (!getSlideCardData(SLIDES[currentIdx])) {
+            renderCurrentSlide(true);
+          }
+        }
+      } catch (_) {
+        // Soft fail; single-card fetches still work on demand
+      }
+      if (i + 75 < missing.length) await sleep(550);
+    }
+  }
+
+  // ── Navigation ───────────────────────────────────────────────────
+  function goToSlide(idx, direction = 0) {
+    currentIdx = ((idx % SLIDES.length) + SLIDES.length) % SLIDES.length;
+    if (direction !== 0) {
+      cardTrackEl.style.transition = "none";
+      cardTrackEl.style.transform = "translateX(" + (direction > 0 ? 22 : -22) + "px)";
+      requestAnimationFrame(() => {
+        cardTrackEl.style.transition = "transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)";
+        cardTrackEl.style.transform = "translateX(0)";
+      });
+    }
+    renderCurrentSlide(true);
+  }
+
+  function flashEdge(side) {
+    const el = side === "left" ? edgeLeftEl : edgeRightEl;
+    el.classList.add("active");
+    setTimeout(() => el.classList.remove("active"), 180);
+  }
+
+  prevBtn.addEventListener("click", () => goToSlide(currentIdx - 1, -1));
+  nextBtn.addEventListener("click", () => goToSlide(currentIdx + 1, 1));
+
+  flipBtn.addEventListener("click", e => {
+    e.stopPropagation();
+    const card = getSlideCardData(SLIDES[currentIdx]);
+    if (!card || card.faces.length < 2) return;
+    activeFace = (activeFace + 1) % card.faces.length;
+    renderCurrentSlide(false);
+  });
+
+  flavorToggleBtn.addEventListener("click", () => {
+    flavorOpen = !flavorOpen;
+    flavorToggleBtn.classList.toggle("active", flavorOpen);
+    flavorBoxEl.classList.toggle("open", flavorOpen);
+  });
+
+  multiDotsEl.addEventListener("click", e => {
+    const btn = e.target.closest(".dot-btn");
+    if (!btn) return;
+    const target = parseInt(btn.getAttribute("data-jump"), 10);
+    if (!Number.isNaN(target)) goToSlide(target, target > currentIdx ? 1 : -1);
+  });
+
+  // ── Unified Touch Swipe + 15% Left / 15% Right Tap Navigation ────
+  let ptrActive = false;
+  let ptrStartX = 0;
+  let ptrStartY = 0;
+  let ptrStartTime = 0;
+  let ptrDeltaX = 0;
+  let ptrSwiping = false;
+  let ptrBlocked = false;
+
+  stageEl.addEventListener("pointerdown", e => {
+    if (e.button !== undefined && e.button !== 0) return;
+    if (e.target.closest("button, a")) {
+      ptrBlocked = true;
+      return;
+    }
+    ptrBlocked = false;
+    ptrActive = true;
+    ptrSwiping = false;
+    ptrStartX = e.clientX;
+    ptrStartY = e.clientY;
+    ptrStartTime = Date.now();
+    ptrDeltaX = 0;
+    cardTrackEl.style.transition = "none";
+  });
+
+  stageEl.addEventListener("pointermove", e => {
+    if (!ptrActive || ptrBlocked) return;
+    const dx = e.clientX - ptrStartX;
+    const dy = e.clientY - ptrStartY;
+    if (!ptrSwiping) {
+      if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        ptrSwiping = true;
+      } else if (Math.abs(dy) > 16) {
+        ptrActive = false;
+        return;
+      }
+    }
+    if (ptrSwiping) {
+      ptrDeltaX = dx;
+      cardTrackEl.style.transform = "translateX(" + (dx * 0.42) + "px)";
+    }
+  });
+
+  function handlePointerEnd(e) {
+    if (!ptrActive || ptrBlocked) {
+      ptrActive = false;
+      ptrBlocked = false;
+      return;
+    }
+    const dx = e.clientX - ptrStartX;
+    const dy = e.clientY - ptrStartY;
+    const elapsed = Date.now() - ptrStartTime;
+
+    ptrActive = false;
+    cardTrackEl.style.transition = "transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)";
+    cardTrackEl.style.transform = "translateX(0)";
+
+    if (ptrSwiping) {
+      ptrSwiping = false;
+      if (dx < -48) {
+        goToSlide(currentIdx + 1, 1);
+      } else if (dx > 48) {
+        goToSlide(currentIdx - 1, -1);
+      }
+      return;
+    }
+
+    // Quick clean tap: check 15% left / 15% right edge zones
+    if (elapsed < 340 && Math.abs(dx) < 10 && Math.abs(dy) < 10) {
+      const rect = stageEl.getBoundingClientRect();
+      const relX = (e.clientX - rect.left) / rect.width;
+      if (relX <= 0.15) {
+        flashEdge("left");
+        goToSlide(currentIdx - 1, -1);
+      } else if (relX >= 0.85) {
+        flashEdge("right");
+        goToSlide(currentIdx + 1, 1);
+      }
+    }
+  }
+
+  stageEl.addEventListener("pointerup", handlePointerEnd);
+  stageEl.addEventListener("pointercancel", () => {
+    ptrActive = false;
+    ptrSwiping = false;
+    cardTrackEl.style.transition = "transform 0.2s ease";
+    cardTrackEl.style.transform = "translateX(0)";
+  });
+
+  // Keyboard shortcuts
+  document.addEventListener("keydown", e => {
+    const inInput = document.activeElement === searchInput;
+    if (e.key === "Escape") {
+      closeAllDrawers();
+      return;
+    }
+    if (inInput) return;
+    if (searchDrawer.classList.contains("open") || toolsDrawer.classList.contains("open") || tableModal.classList.contains("open")) {
+      return;
+    }
+    if (e.key === "ArrowRight" || e.key === "j" || e.key === "J") {
+      goToSlide(currentIdx + 1, 1);
+    } else if (e.key === "ArrowLeft" || e.key === "k" || e.key === "K") {
+      goToSlide(currentIdx - 1, -1);
+    } else if (e.key === "f" || e.key === "F") {
+      flipBtn.click();
+    } else if (e.key === "/") {
+      e.preventDefault();
+      openDrawer(searchDrawer);
+      setTimeout(() => searchInput.focus(), 120);
+    }
+  });
+
+  // ── Drawers & Table View ─────────────────────────────────────────
+  function openDrawer(drawer) {
+    searchDrawer.classList.remove("open");
+    toolsDrawer.classList.remove("open");
+    drawer.classList.add("open");
+    backdropEl.classList.add("open");
+    if (drawer === searchDrawer) renderIndexList();
+    if (drawer === toolsDrawer) updateCacheStats();
+  }
+
+  function closeAllDrawers() {
+    searchDrawer.classList.remove("open");
+    toolsDrawer.classList.remove("open");
+    tableModal.classList.remove("open");
+    backdropEl.classList.remove("open");
+  }
+
+  document.getElementById("openSearchBtn").addEventListener("click", () => openDrawer(searchDrawer));
+  posBtn.addEventListener("click", () => openDrawer(searchDrawer));
+  document.getElementById("openToolsBtn").addEventListener("click", () => openDrawer(toolsDrawer));
+  document.getElementById("brandBtn").addEventListener("click", () => openDrawer(toolsDrawer));
+  document.getElementById("closeSearchBtn").addEventListener("click", closeAllDrawers);
+  document.getElementById("closeToolsBtn").addEventListener("click", closeAllDrawers);
+  document.getElementById("closeTableBtn").addEventListener("click", closeAllDrawers);
+  backdropEl.addEventListener("click", closeAllDrawers);
+
+  // Build A–Z bar
+  const LETTERS = Array.from(new Set(
+    CHARACTERS.map(ch => (ch.n.replace(/^[^A-Za-z]+/, "")[0] || "#").toUpperCase())
+  )).sort();
+
+  function buildAzBar() {
+    let html = '<button type="button" class="az-btn' + (activeLetter === "" ? " active" : "") + '" data-letter="">All</button>';
+    LETTERS.forEach(L => {
+      html += '<button type="button" class="az-btn' + (activeLetter === L ? " active" : "") + '" data-letter="' + L + '">' + L + "</button>";
+    });
+    azBarEl.innerHTML = html;
+  }
+
+  azBarEl.addEventListener("click", e => {
+    const btn = e.target.closest(".az-btn");
+    if (!btn) return;
+    activeLetter = btn.getAttribute("data-letter");
+    buildAzBar();
+    renderIndexList();
+  });
+
+  filterAllBtn.addEventListener("click", () => {
+    filterMode = "all";
+    filterAllBtn.classList.add("active");
+    filterMultiBtn.classList.remove("active");
+    renderIndexList();
+  });
+
+  filterMultiBtn.addEventListener("click", () => {
+    filterMode = "multi";
+    filterMultiBtn.classList.add("active");
+    filterAllBtn.classList.remove("active");
+    renderIndexList();
+  });
+
+  searchInput.addEventListener("input", () => {
+    searchQuery = searchInput.value.trim().toLowerCase();
+    searchClearBtn.classList.toggle("visible", searchQuery.length > 0);
+    renderIndexList();
+  });
+
+  searchClearBtn.addEventListener("click", () => {
+    searchInput.value = "";
+    searchQuery = "";
+    searchClearBtn.classList.remove("visible");
+    renderIndexList();
+    searchInput.focus();
+  });
+
+  function renderIndexList() {
+    const activeCharIdx = SLIDES[currentIdx].ci;
+    const matches = [];
+
+    CHARACTERS.forEach((ch, ci) => {
+      if (filterMode === "multi" && ch.c.length < 2) return;
+      const chLetter = (ch.n.replace(/^[^A-Za-z]+/, "")[0] || "#").toUpperCase();
+      if (activeLetter && chLetter !== activeLetter) return;
+
+      if (searchQuery) {
+        const hay = (ch.n + " " + ch.d + " " + ch.c.join(" ")).toLowerCase();
+        let hit = hay.includes(searchQuery);
+        if (!hit) {
+          // Also check cached flavor text for this character
+          const start = CHAR_FIRST_SLIDE[ci];
+          for (let k = 0; k < ch.c.length; k++) {
+            const c = getSlideCardData(SLIDES[start + k]);
+            if (c && c.faces.some(f => (f.flavor || "").toLowerCase().includes(searchQuery))) {
+              hit = true;
+              break;
+            }
+          }
+        }
+        if (!hit) return;
+      }
+      matches.push({ ch, ci });
+    });
+
+    resultCountEl.textContent = matches.length + " shown";
+
+    if (matches.length === 0) {
+      indexListEl.innerHTML = '<div style="padding:28px 8px;text-align:center;color:var(--text-dim);font-size:0.86rem;">No matching characters found.</div>';
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    matches.forEach(({ ch, ci }) => {
+      const start = CHAR_FIRST_SLIDE[ci];
+      const div = document.createElement("div");
+      div.className = "idx-item" + (ci === activeCharIdx ? " current" : "");
+      div.setAttribute("data-slide", String(start));
+
+      const cardsHtml = ch.c.map((cn, k) =>
+        '<span class="idx-card-chip" data-slide="' + (start + k) + '">' + escapeHtml(cn) + "</span>"
+      ).join("");
+
+      div.innerHTML =
+        '<div class="idx-top">' +
+          '<span class="idx-name">' + escapeHtml(ch.n) + "</span>" +
+          '<span class="idx-badge">' + ch.c.length + (ch.c.length === 1 ? " card" : " cards") + "</span>" +
+        "</div>" +
+        '<div class="idx-desc">' + escapeHtml(ch.d) + "</div>" +
+        '<div class="idx-cards">' + cardsHtml + "</div>";
+
+      frag.appendChild(div);
+    });
+
+    indexListEl.innerHTML = "";
+    indexListEl.appendChild(frag);
+  }
+
+  indexListEl.addEventListener("click", e => {
+    const chip = e.target.closest(".idx-card-chip");
+    const item = e.target.closest(".idx-item");
+    const targetEl = chip || item;
+    if (!targetEl) return;
+    const idx = parseInt(targetEl.getAttribute("data-slide"), 10);
+    if (!Number.isNaN(idx)) {
+      closeAllDrawers();
+      goToSlide(idx, 0);
+    }
+  });
+
+  // Chunked Scryfall URLs (35 unique cards per URL with &as=full)
+  function buildChunkedScryfallUrls() {
+    const CHUNK_SIZE = 35;
+    let html = "";
+    for (let i = 0; i < UNIQUE_CANONICAL.length; i += CHUNK_SIZE) {
+      const slice = UNIQUE_CANONICAL.slice(i, i + CHUNK_SIZE);
+      const query = slice.map(n => '!"' + n + '"').join(" OR ");
+      const url = "https://scryfall.com/search?as=full&q=" + encodeURIComponent(query);
+      const num = Math.floor(i / CHUNK_SIZE) + 1;
+      const from = i + 1;
+      const to = Math.min(i + CHUNK_SIZE, UNIQUE_CANONICAL.length);
+      html += '<div class="chunk-row">' +
+        '<span>Batch ' + num + " (cards " + from + "&ndash;" + to + ")</span>" +
+        '<a href="' + url + '" target="_blank" rel="noopener noreferrer">Open &#8599;</a>' +
+      "</div>";
+    }
+    chunkListEl.innerHTML = html;
+  }
+
+  toggleChunksBtn.addEventListener("click", () => {
+    const open = chunkListEl.classList.toggle("open");
+    chunksChevron.textContent = open ? "\u25B4" : "\u25BE";
+  });
+
+  copyLinkBtn.addEventListener("click", async () => {
+    const slide = SLIDES[currentIdx];
+    const base = window.location.href.split("#")[0];
+    const link = base + "#card=" + encodeURIComponent(slide.slug);
+    window.history.replaceState(null, "", "#card=" + encodeURIComponent(slide.slug));
+    try {
+      await navigator.clipboard.writeText(link);
+      showToast("Link copied for " + slide.charName);
+    } catch (_) {
+      showToast("URL updated — copy from address bar");
+    }
+  });
+
+  // Compact Table View
+  let tableBuilt = false;
+  document.getElementById("openTableBtn").addEventListener("click", () => {
+    closeAllDrawers();
+    if (!tableBuilt) {
+      const tbody = document.getElementById("tableBody");
+      const rows = CHARACTERS.map((ch, ci) => {
+        const start = CHAR_FIRST_SLIDE[ci];
+        const chips = ch.c.map((cn, k) =>
+          '<span class="idx-card-chip" data-slide="' + (start + k) + '">' + escapeHtml(cn) + "</span>"
+        ).join(" ");
+        return "<tr>" +
+          "<td><strong>" + escapeHtml(ch.n) + "</strong></td>" +
+          "<td style='color:var(--text-muted);'>" + escapeHtml(ch.d) + "</td>" +
+          "<td><div class='idx-cards'>" + chips + "</div></td>" +
+        "</tr>";
+      }).join("");
+      tbody.innerHTML = rows;
+      tableBuilt = true;
+    }
+    tableModal.classList.add("open");
+  });
+
+  document.getElementById("tableBody").addEventListener("click", e => {
+    const chip = e.target.closest(".idx-card-chip");
+    if (!chip) return;
+    const idx = parseInt(chip.getAttribute("data-slide"), 10);
+    if (!Number.isNaN(idx)) {
+      closeAllDrawers();
+      goToSlide(idx, 0);
+    }
+  });
+
+  clearCacheBtn.addEventListener("click", () => {
+    try {
+      localStorage.removeItem(CACHE_KEY_CARDS);
+      localStorage.removeItem(CACHE_KEY_SLIDES);
+    } catch (_) {}
+    cardCache = {};
+    slideCache = {};
+    inFlightSlides.clear();
+    reprintQueue = [];
+    updateCacheStats();
+    showToast("Cache cleared — refreshing from Scryfall");
+    renderCurrentSlide(true);
+    startBackgroundBatchCache();
+  });
+
+  // Boot
+  buildAzBar();
+  buildChunkedScryfallUrls();
+  updateCacheStats();
+  currentIdx = initPosition();
+  renderCurrentSlide(true);
+  startBackgroundBatchCache();
+})();
+</script>
+</body>
+</html>
